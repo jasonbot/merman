@@ -406,6 +406,67 @@ pub struct LinearPaintedRoute {
     pub label: Option<merman_render_core::LayoutLabel>,
 }
 
+/// The Pele-painted shaft: the polyline smoothed into cubic corners and S-bends as Pele's
+/// render-time `routePath` does for the default curve, with the polyline's bounds and label.
+#[cfg(all(
+    any(feature = "diagram-agentflow", feature = "diagram-flowchart"),
+    feature = "layout-pele",
+    any(feature = "native-compact", feature = "test-support")
+))]
+pub struct SmoothedPaintedRoute {
+    pub commands: Vec<merman_render_core::paint_scene::ScenePathCommand>,
+    pub bounds: path_bounds::SvgPathBounds,
+    #[cfg(feature = "native-compact")]
+    pub label: Option<merman_render_core::LayoutLabel>,
+}
+
+/// Prepare a Pele route through cubic smoothing. The smoothed curve stays inside the
+/// polyline's bounds (corners cut inward, S-bends stay between their ends), so the shaft
+/// bounds come from the unsmoothed points.
+#[cfg(all(
+    any(feature = "diagram-agentflow", feature = "diagram-flowchart"),
+    feature = "layout-pele",
+    any(feature = "native-compact", feature = "test-support")
+))]
+pub(in crate::svg) fn pele_smooth_painted_route(
+    request: FlowchartEdgePathGeomRequest<'_>,
+    scratch: &mut FlowchartEdgeDataPointsScratch,
+    axis: u8,
+) -> Option<SmoothedPaintedRoute> {
+    let ctx = request.ctx;
+    if ctx.uses_elk_adapter_dom
+        || ctx.swimlane_direction.is_some()
+        || request.trace_enabled
+        || request.edge.from == request.edge.to
+        || request.key.self_loop_segment_order().is_some()
+    {
+        return None;
+    }
+    let route = prepare_edge_route(request, scratch)?;
+    let le = ctx.layout_edge(request.key)?.materialized()?;
+    let prepared = prepare_edge_paint(request, le, route, scratch);
+    let points = prepared.curve.into_route_points();
+    let shaft = LinearPaintedRoute::from_line_data(points)?;
+    let commands = super::pele::pele_smooth_route(&shaft.points, axis)?;
+    #[cfg(feature = "native-compact")]
+    let shaft = shaft.with_label(
+        le.label.clone().map(|mut label| {
+            label.x += ctx.tx - request.origin_x;
+            label.y += ctx.ty - request.origin_y;
+            label
+        }),
+        &prepared.original_label_path_points,
+        &prepared.label_path_points,
+        prepared.is_cluster_edge,
+    );
+    Some(SmoothedPaintedRoute {
+        commands,
+        bounds: shaft.bounds,
+        #[cfg(feature = "native-compact")]
+        label: shaft.label,
+    })
+}
+
 #[cfg(all(
     any(feature = "diagram-agentflow", feature = "diagram-flowchart"),
     any(feature = "layout-dagre", feature = "layout-pele"),

@@ -553,6 +553,51 @@ fn pele_compact_paints_the_solved_flowchart_layout() {
 }
 
 #[cfg(all(
+    feature = "layout-pele",
+    feature = "diagram-flowchart",
+    feature = "native-compact"
+))]
+#[test]
+fn pele_compact_smooths_route_corners_for_the_default_curve() {
+    use merman_render::svg::{SvgGeneration, SvgOutputProfile};
+
+    // No `curve` config: Pele smooths orthogonal corners into cubics at render time.
+    let parsed = parse(
+        "---\nconfig:\n  layout: pele\n  look: classic\n  htmlLabels: false\n---\nflowchart LR\nA[One] --> B{Pick}\nB -->|yes| C[Do]\nB -->|no| D[Skip]\nC --> E([End])\nD --> E",
+    );
+    let session = RenderEnvironment::deterministic().begin_session().unwrap();
+    let artifact =
+        family::prepare(&parsed, &LayoutOptions::headless_svg_defaults(), session).unwrap();
+    let svg = artifact
+        .render_svg_for_target(
+            &Default::default(),
+            &Default::default(),
+            None,
+            SvgGeneration::Full,
+            SvgOutputProfile::NativeCompact,
+        )
+        .expect("compact SVG accepts Pele's default curve");
+    let doc = roxmltree::Document::parse(svg.svg()).unwrap();
+    let edge_group = doc
+        .descendants()
+        .find(|node| node.attribute("data-scene-role") == Some("edge"))
+        .unwrap();
+    let paths: Vec<_> = edge_group
+        .children()
+        .filter(|node| node.has_tag_name("path"))
+        .collect();
+    assert_eq!(paths.len(), 5);
+    let curved = paths
+        .iter()
+        .filter(|node| node.attribute("d").unwrap().contains('C'))
+        .count();
+    assert!(
+        curved >= 4,
+        "fan-out and fan-in corners smooth into cubics: {curved} of 5 edges curved"
+    );
+}
+
+#[cfg(all(
     feature = "layout-shoal",
     feature = "diagram-flowchart",
     feature = "native-compact"

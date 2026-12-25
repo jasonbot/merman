@@ -30,6 +30,12 @@ mod intersect;
 mod layered;
 #[cfg(test)]
 mod line_with_offset;
+#[cfg(all(
+    any(feature = "diagram-agentflow", feature = "diagram-flowchart"),
+    feature = "layout-pele",
+    any(feature = "native-compact", test)
+))]
+mod pele;
 mod terminal_jogs;
 mod trace;
 #[cfg(all(
@@ -61,6 +67,12 @@ pub(super) use compute::dagre_linear_painted_route;
     feature = "native-compact"
 ))]
 pub(super) use compute::elk_straight_painted_route;
+#[cfg(all(
+    any(feature = "diagram-agentflow", feature = "diagram-flowchart"),
+    feature = "layout-pele",
+    any(feature = "native-compact", feature = "test-support")
+))]
+pub(super) use compute::{SmoothedPaintedRoute, pele_smooth_painted_route};
 pub(super) use compute::{elk_edge_curve, finish_edge_route, prepare_edge_route};
 #[cfg(feature = "layout-grid")]
 pub(super) use grid::apply_grid_line_hops;

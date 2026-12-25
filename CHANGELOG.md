@@ -9,7 +9,7 @@ The format is based on *Keep a Changelog*, and this project adheres to *Semantic
 ### Added
 
 - Rust, Web and Node can emit [DrawListBin v1](docs/rendering/DRAW_LIST.md#drawlistbin-v1-mdlb). Web and Node can stream path commands or recover the full DrawList JSON v1 object.
-- **Pele layout backend:** Flowchart and Agentflow accept `layout: pele` (Cargo feature `layout-pele`, CLI `--layout pele`) for an operation-faithful Rust port of [Pele](https://github.com/obsidianmd/pele)'s Sugiyama-style layered engine in the new zero-dependency `merman-layout-pele` crate. Differential fixtures verify coordinates bit-for-bit against Pele 1.13.0. NativeCompact (compact SVG) renders Pele-laid-out Flowchart and Agentflow, including under Auto profile selection with native themes, and the facade `LayoutBackend` gains a `Pele` variant.
+- **Pele layout backend:** Flowchart and Agentflow accept `layout: pele` (Cargo feature `layout-pele`, CLI `--layout pele`) for an operation-faithful Rust port of [Pele](https://github.com/obsidianmd/pele)'s Sugiyama-style layered engine in the new zero-dependency `merman-layout-pele` crate. Differential fixtures verify coordinates bit-for-bit against Pele 1.13.0. NativeCompact (compact SVG) renders Pele-laid-out Flowchart and Agentflow, including under Auto profile selection with native themes, and the facade `LayoutBackend` gains a `Pele` variant. Compact output also replicates Pele's render-time corner smoothing (cubic S-bends and rounded turns) for its default curve, verified against 48 differential fixtures from Pele's `routePath`.
 
 ### Changed
 

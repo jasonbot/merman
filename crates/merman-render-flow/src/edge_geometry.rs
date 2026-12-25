@@ -131,6 +131,17 @@ impl<'a> LegacyEdgeCurve<'a> {
         (self.interpolate == "linear").then_some(self.line_data)
     }
 
+    /// Gives the compact Pele caller the post-offset points for any interpolation; the Pele
+    /// arm smooths them itself instead of requiring the linear curve.
+    #[cfg(all(
+        any(feature = "diagram-agentflow", feature = "diagram-flowchart"),
+        feature = "layout-pele",
+        any(feature = "native-compact", feature = "test-support")
+    ))]
+    pub fn into_route_points(self) -> Vec<LayoutPoint> {
+        self.line_data
+    }
+
     /// Both supported ELK curves emit a line for a shaft without corners. Agentflow's cutter
     /// can retain additional collinear port contacts even for a two-point provider section.
     #[cfg(all(

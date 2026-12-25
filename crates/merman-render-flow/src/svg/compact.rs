@@ -50,6 +50,10 @@ use crate::{
     feature = "layout-pele"
 ))]
 use super::edge_geom::LinearPaintedRoute;
+#[cfg(feature = "layout-pele")]
+use super::edge_geom::{SmoothedPaintedRoute, pele_smooth_painted_route};
+#[cfg(any(feature = "layout-shoal-flat", feature = "layout-pele"))]
+use super::paint::charged_edge_route_request;
 #[cfg(any(feature = "layout-dagre", feature = "layout-pele"))]
 use super::paint::prepare_dagre_linear_edge_route;
 use super::{
@@ -61,10 +65,7 @@ use super::{
     types::{FlowchartEdgeDataPointsScratch, FlowchartRenderCtx},
 };
 #[cfg(feature = "layout-shoal-flat")]
-use super::{
-    edge_fill::FillRoute, edge_geom::paint_canonical_edge_commands,
-    paint::charged_edge_route_request,
-};
+use super::{edge_fill::FillRoute, edge_geom::paint_canonical_edge_commands};
 #[cfg(feature = "layout-elk")]
 use super::{edge_geom::elk_straight_painted_route, paint::prepare_elk_clipped_routes};
 
@@ -191,10 +192,18 @@ fn admit_request(
     let curve = config.default_edge_interpolate.as_str();
     let (supported_curve, reason) = match route {
         #[cfg(any(feature = "layout-dagre", feature = "layout-pele"))]
-        FlowchartSvgRoute::DagreParity => (
-            curve == "linear",
-            "flowchart-requires-classic-dagre-linear-svg-labels",
-        ),
+        FlowchartSvgRoute::DagreParity => {
+            // Pele smooths corners at render time for every non-linear, non-stepped curve.
+            #[cfg(feature = "layout-pele")]
+            let smooth = request.effective_config.get_str("layout") == Some("pele")
+                && !curve.starts_with("step");
+            #[cfg(not(feature = "layout-pele"))]
+            let smooth = false;
+            (
+                curve == "linear" || smooth,
+                "flowchart-requires-classic-dagre-linear-svg-labels",
+            )
+        }
         #[cfg(feature = "layout-elk")]
         FlowchartSvgRoute::ElkParity => (
             curve == "rounded",
@@ -512,6 +521,46 @@ fn mirrored_arrow_commands(
     Ok(mirrored)
 }
 
+#[cfg(feature = "layout-pele")]
+fn append_smoothed_route(
+    route: SmoothedPaintedRoute,
+    commands: &mut Vec<ScenePathCommand>,
+    meter: &OperationWorkMeter,
+    translation: Vec2,
+) -> Result<(Rect, Option<LayoutLabel>)> {
+    meter.charge_emit_work(route.commands.len())?;
+    reserve(commands, route.commands.len())?;
+    let project = |point: [f64; 2]| -> Result<[f64; 2]> {
+        let point = [point[0] + translation.x, point[1] + translation.y];
+        if !point.into_iter().all(f64::is_finite) {
+            return Err(invalid("non-finite Flowchart compact route point"));
+        }
+        // Smoothing multiplies by HANDLE (0.62), which leaves f64 noise; compact rounds
+        // route coordinates to thousandths, matching the linear painter.
+        let point = point.map(|value| (value * 1000.0).round() / 1000.0);
+        Ok(point.map(canonicalize_number))
+    };
+    for command in route.commands {
+        commands.push(match command {
+            ScenePathCommand::MoveTo(point) => ScenePathCommand::MoveTo(project(point)?),
+            ScenePathCommand::LineTo(point) => ScenePathCommand::LineTo(project(point)?),
+            ScenePathCommand::CubicTo {
+                control1,
+                control2,
+                end,
+            } => ScenePathCommand::CubicTo {
+                control1: project(control1)?,
+                control2: project(control2)?,
+                end: project(end)?,
+            },
+            _ => return Err(invalid("unexpected Flowchart compact route command")),
+        });
+    }
+    let [x0, y0] = project([route.bounds.min_x, route.bounds.min_y])?;
+    let [x1, y1] = project([route.bounds.max_x, route.bounds.max_y])?;
+    Ok((Rect::new(x0, y0, x1, y1), route.label))
+}
+
 #[cfg(any(
     feature = "layout-dagre",
     feature = "layout-elk",
@@ -671,6 +720,21 @@ fn render_scene<T>(
         .transpose()?;
 
     let config = request.render_config;
+    // Pele's renderer smooths orthogonal corners into cubics for every non-linear,
+    // non-stepped curve; compact replicates that instead of refusing them (admission
+    // already refused step* curves for Pele).
+    #[cfg(feature = "layout-pele")]
+    let pele_smooth = {
+        let curve = config.default_edge_interpolate.as_str();
+        request.effective_config.get_str("layout") == Some("pele")
+            && curve != "linear"
+            && !curve.starts_with("step")
+    };
+    #[cfg(feature = "layout-pele")]
+    let pele_axis: u8 = match request.model.direction.as_deref() {
+        Some("LR" | "RL") => 1,
+        _ => 0,
+    };
     admit_token(&config.font_family, meter)?;
     let font = parse_css_font_stack(&config.font_family)
         .ok_or_else(|| unsupported(meter, "flowchart-font-stack"))?;
@@ -810,9 +874,32 @@ fn render_scene<T>(
                 {
                     tips = [None; 2];
                 }
-                let route = prepare_dagre_linear_edge_route(ctx, edge, hierarchy, &mut scratch)?
-                    .ok_or_else(|| unsupported(meter, "flowchart-linear-painted-route"))?;
-                append_linear_route(route, &mut commands, meter, translation)?
+                #[cfg(feature = "layout-pele")]
+                {
+                    if pele_smooth {
+                        let (route_request, _) = charged_edge_route_request(ctx, edge, hierarchy)?;
+                        let route =
+                            pele_smooth_painted_route(route_request, &mut scratch, pele_axis)
+                                .ok_or_else(|| {
+                                    unsupported(meter, "flowchart-pele-smooth-painted-route")
+                                })?;
+                        append_smoothed_route(route, &mut commands, meter, translation)?
+                    } else {
+                        let route =
+                            prepare_dagre_linear_edge_route(ctx, edge, hierarchy, &mut scratch)?
+                                .ok_or_else(|| {
+                                    unsupported(meter, "flowchart-linear-painted-route")
+                                })?;
+                        append_linear_route(route, &mut commands, meter, translation)?
+                    }
+                }
+                #[cfg(not(feature = "layout-pele"))]
+                {
+                    let route =
+                        prepare_dagre_linear_edge_route(ctx, edge, hierarchy, &mut scratch)?
+                            .ok_or_else(|| unsupported(meter, "flowchart-linear-painted-route"))?;
+                    append_linear_route(route, &mut commands, meter, translation)?
+                }
             }
             #[cfg(feature = "layout-elk")]
             FlowchartSvgRoute::ElkParity => {
