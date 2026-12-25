@@ -550,6 +550,16 @@ fn pele_compact_paints_the_solved_flowchart_layout() {
         .count();
     assert_eq!(bodies, 5, "compact SVG paints every node body");
     assert!(svg.svg().contains(">yes<") && svg.svg().contains(">no<"));
+    // Edge labels keep absolute positions on the parent <text> so renderers that drop
+    // positionless text (SVGView) still paint the runs.
+    for label in doc.descendants().filter(|node| {
+        node.has_tag_name("text") && node.children().any(|c| c.has_tag_name("tspan"))
+    }) {
+        assert!(
+            label.attribute("x").is_some() && label.attribute("y").is_some(),
+            "edge label text lacks absolute x/y"
+        );
+    }
 }
 
 #[cfg(all(

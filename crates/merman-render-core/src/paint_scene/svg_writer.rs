@@ -1453,8 +1453,12 @@ impl<'a, 'id> SceneSvgWriter<'a, 'id> {
         if text.runs.is_empty() {
             return Err(invalid("missing text runs"));
         }
+        // Anchor the parent at the first run's absolute position: conformant renderers use
+        // each tspan's own x/y, but renderers that drop positionless <text> (SVGView) keep
+        // the runs visible.
+        let anchor = text.runs[0].position;
         self.open_text(
-            TextPosition(None),
+            TextPosition(Some(point([anchor[0], anchor[1] + text.runs[0].dy])?)),
             text.anchor,
             text.baseline,
             text.style,
