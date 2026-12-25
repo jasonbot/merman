@@ -356,6 +356,7 @@ fn renderer_from_config(
     }
     let svg = SvgRenderOptions {
         diagram_id: render.svg_id.as_deref().map(merman::svg::sanitize_svg_id),
+        inline_markers: render.inline_markers,
         ..SvgRenderOptions::default()
     };
 

@@ -190,6 +190,12 @@ pub(crate) struct RenderCliArgs {
     pub(crate) svg_id: Option<String>,
 
     #[cfg(feature = "svg")]
+    /// Paint compact-SVG arrowheads as explicit paths instead of <marker> references,
+    /// for renderers without marker support (androidsvg, SVGView).
+    #[arg(long, help_heading = "SVG output", hide_short_help = true)]
+    pub(crate) inline_markers: bool,
+
+    #[cfg(feature = "svg")]
     /// Stabilize rough/hand-drawn rendering where supported.
     #[arg(
         long = "hand-drawn-seed",
@@ -401,6 +407,7 @@ impl LayoutRenderCliArgs {
             container_width: self.container_width,
             container_height: self.container_height,
             svg_id: None,
+            inline_markers: false,
             hand_drawn_seed: None,
             #[cfg(feature = "native-fonts")]
             fonts: FontCliArgs::default(),

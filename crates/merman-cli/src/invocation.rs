@@ -519,6 +519,8 @@ pub(crate) struct ResolvedRenderOptions {
     pub(crate) container_width: Option<f64>,
     pub(crate) container_height: Option<f64>,
     pub(crate) svg_id: Option<String>,
+    #[cfg(feature = "svg")]
+    pub(crate) inline_markers: bool,
     pub(crate) hand_drawn_seed: Option<u64>,
 }
 

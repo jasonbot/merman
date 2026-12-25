@@ -75,6 +75,12 @@ pub(crate) struct MmdcRenderCliArgs {
     #[command(flatten)]
     pub(crate) fonts: FontCliArgs,
 
+    #[cfg(feature = "svg")]
+    /// Paint compact-SVG arrowheads as explicit paths instead of <marker> references,
+    /// for renderers without marker support (androidsvg, SVGView).
+    #[arg(long, help_heading = "SVG output", hide_short_help = true)]
+    pub(crate) inline_markers: bool,
+
     /// Math renderer override. Unspecified uses the compiled default.
     #[arg(
         long = "math-renderer",
@@ -133,6 +139,7 @@ impl Default for MmdcRenderCliArgs {
             container_width: 800.0,
             container_height: 600.0,
             svg_id: None,
+            inline_markers: false,
             hand_drawn_seed: None,
             #[cfg(feature = "native-fonts")]
             fonts: FontCliArgs::default(),

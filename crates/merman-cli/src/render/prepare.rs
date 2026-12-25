@@ -891,6 +891,8 @@ fn prepare_rustdoc_renderer(
         container_width: None,
         container_height: None,
         svg_id: Some("merman-rustdoc".to_string()),
+        #[cfg(feature = "svg")]
+        inline_markers: false,
         hand_drawn_seed: None,
     };
     let renderer =

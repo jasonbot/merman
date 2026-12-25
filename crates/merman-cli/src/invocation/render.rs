@@ -351,6 +351,7 @@ pub(super) fn normalize_mmdc(
         container_width: Some(args.render.container_width),
         container_height: Some(args.render.container_height),
         svg_id: args.render.svg_id.clone(),
+        inline_markers: args.render.inline_markers,
         hand_drawn_seed: args.render.hand_drawn_seed,
     };
 
@@ -1135,6 +1136,8 @@ pub(super) fn resolve_render_options(
         container_width: args.container_width,
         container_height: args.container_height,
         svg_id: args.svg_id,
+        #[cfg(feature = "svg")]
+        inline_markers: args.inline_markers,
         hand_drawn_seed: args.hand_drawn_seed,
     }
 }
