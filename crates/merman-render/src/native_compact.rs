@@ -91,6 +91,7 @@ pub(crate) fn with_native_compact_family_scene<T>(
             any(
                 feature = "layout-dagre",
                 feature = "layout-elk",
+                feature = "layout-pele",
                 feature = "layout-shoal-flat"
             )
         ))]
@@ -108,6 +109,7 @@ pub(crate) fn with_native_compact_family_scene<T>(
             any(
                 feature = "layout-dagre",
                 feature = "layout-elk",
+                feature = "layout-pele",
                 feature = "layout-shoal-flat"
             )
         ))]

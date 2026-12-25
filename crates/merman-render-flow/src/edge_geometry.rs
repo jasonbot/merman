@@ -125,7 +125,7 @@ impl<'a> LegacyEdgeCurve<'a> {
     /// Gives the compact Dagre caller the same post-offset points without serializing a path.
     #[cfg(all(
         any(feature = "diagram-agentflow", feature = "diagram-flowchart"),
-        feature = "layout-dagre"
+        any(feature = "layout-dagre", feature = "layout-pele")
     ))]
     pub fn into_linear_points(self) -> Option<Vec<LayoutPoint>> {
         (self.interpolate == "linear").then_some(self.line_data)

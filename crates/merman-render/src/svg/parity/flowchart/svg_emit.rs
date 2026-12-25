@@ -34,6 +34,7 @@ pub(in crate::svg::parity) fn flowchart_edge_geometry(
     any(
         feature = "layout-dagre",
         feature = "layout-elk",
+        feature = "layout-pele",
         feature = "layout-shoal-flat"
     )
 ))]

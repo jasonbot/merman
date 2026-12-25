@@ -89,6 +89,8 @@ pub enum LayoutBackend {
     /// Shoal for graph families, Architecture, Block, C4, EventModeling, and Swimlane.
     /// Enable `layout-shoal` for full coverage.
     Shoal,
+    /// Pele (Sugiyama port) for Flowchart and Agentflow. Requires `layout-pele`.
+    Pele,
     /// Mermaid Grid for graph families and Swimlane with `layout-grid` enabled.
     Grid,
     /// Mermaid Layered for graph families and Swimlane with `layout-layered` enabled.
@@ -102,6 +104,7 @@ impl LayoutBackend {
             Self::Elk => "elk",
             Self::Cytoscape => "cose-bilkent",
             Self::Shoal => "shoal",
+            Self::Pele => "pele",
             Self::Grid => "grid",
             Self::Layered => "layered",
         }

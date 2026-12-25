@@ -393,7 +393,7 @@ pub(in crate::svg) fn finish_edge_route(
     any(feature = "diagram-agentflow", feature = "diagram-flowchart"),
     any(
         all(
-            feature = "layout-dagre",
+            any(feature = "layout-dagre", feature = "layout-pele"),
             any(feature = "native-compact", feature = "test-support")
         ),
         all(feature = "layout-elk", feature = "native-compact")
@@ -408,7 +408,7 @@ pub struct LinearPaintedRoute {
 
 #[cfg(all(
     any(feature = "diagram-agentflow", feature = "diagram-flowchart"),
-    feature = "layout-dagre",
+    any(feature = "layout-dagre", feature = "layout-pele"),
     any(feature = "native-compact", feature = "test-support")
 ))]
 pub(in crate::svg) fn dagre_linear_painted_route(
@@ -505,7 +505,7 @@ pub(in crate::svg) fn elk_straight_painted_route(
     any(feature = "diagram-agentflow", feature = "diagram-flowchart"),
     any(
         all(
-            feature = "layout-dagre",
+            any(feature = "layout-dagre", feature = "layout-pele"),
             any(feature = "native-compact", feature = "test-support")
         ),
         all(feature = "layout-elk", feature = "native-compact")
@@ -565,7 +565,7 @@ impl LinearPaintedRoute {
     any(feature = "diagram-agentflow", feature = "diagram-flowchart"),
     any(
         all(
-            feature = "layout-dagre",
+            any(feature = "layout-dagre", feature = "layout-pele"),
             any(feature = "native-compact", feature = "test-support")
         ),
         all(feature = "layout-elk", feature = "native-compact")

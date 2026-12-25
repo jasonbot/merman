@@ -138,6 +138,28 @@ mod compact {
         assert!(svg.svg().contains("Wave Test Sans"));
     }
 
+    #[cfg(feature = "layout-pele")]
+    #[test]
+    fn flowchart_auto_compact_keeps_the_pele_backend_with_a_native_theme() {
+        let theme = merman::theme::BuiltinPreset::Monograph;
+        let renderer = Renderer::builder()
+            .fast_defaults()
+            .with_default_layout(LayoutBackend::Pele)
+            .with_theme_preset(theme, None)
+            .build()
+            .unwrap();
+        let linear = format!("---\nconfig:\n  flowchart:\n    curve: linear\n---\n{FLOWCHART}");
+        let svg = renderer.render_svg(&linear).unwrap();
+        assert_eq!(svg.output_profile(), NativeCompact);
+        assert_eq!(svg.theme_outcome().preset_id, Some(theme));
+        assert!(
+            svg.evidence()
+                .required_capabilities()
+                .contains(&merman::svg::RenderCapability::LayoutPele)
+        );
+        assert!(!svg.svg().contains("foreignObject"));
+    }
+
     #[test]
     fn authored_flowchart_html_alias_and_compatible_native_theme_survive_auto() {
         let renderer = Renderer::new();

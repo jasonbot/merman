@@ -2877,6 +2877,7 @@ dependencies = [
  "kurbo",
  "memchr",
  "merman-layout-elk",
+ "merman-layout-pele",
  "merman-layout-shoal",
  "merman-markup",
  "merman-model",

@@ -121,7 +121,7 @@ layout-dagre = ["dep:dugong", "merman-render-core/euclid-geometry", "merman-rend
 layout-elk = ["dep:merman-layout-elk", "merman-render-core/layout-elk"]
 layout-grid = ["merman-render-core/layout-grid"]
 layout-layered = ["merman-render-core/layout-layered"]
-layout-pele = []
+layout-pele = ["dep:merman-layout-pele"]
 layout-shoal = ["layout-shoal-flat", "merman-render-core/layout-shoal"]
 layout-shoal-flat = ["canonical-edge-paint", "dep:merman-layout-shoal", "merman-render-core/lean-shoal-bridge"]
 layout-swimlane = ["dep:merman-model", "merman-render-core/layout-swimlane"]
@@ -154,6 +154,7 @@ indexmap = { workspace = true, optional = true }
 kurbo = { workspace = true, optional = true }
 memchr = { workspace = true, optional = true }
 merman-layout-elk = { workspace = true, optional = true }
+merman-layout-pele = { workspace = true, optional = true }
 merman-layout-shoal = { workspace = true, optional = true }
 merman-markup = { workspace = true, features = ["color"], optional = true }
 merman-model = { workspace = true, features = ["presentation-data"], optional = true }

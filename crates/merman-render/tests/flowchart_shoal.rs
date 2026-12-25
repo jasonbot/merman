@@ -499,6 +499,60 @@ fn shoal_density_changes_only_implicit_flowchart_padding() {
 }
 
 #[cfg(all(
+    feature = "layout-pele",
+    feature = "diagram-flowchart",
+    feature = "native-compact"
+))]
+#[test]
+fn pele_compact_paints_the_solved_flowchart_layout() {
+    use merman_render::svg::{SvgGeneration, SvgOutputProfile};
+
+    let parsed = parse(
+        "---\nconfig:\n  layout: pele\n  look: classic\n  htmlLabels: false\n  flowchart:\n    curve: linear\n---\nflowchart LR\nA[One] --> B{Pick}\nB -->|yes| C[Do]\nB -->|no| D[Skip]\nC --> E([End])\nD --> E",
+    );
+    let session = RenderEnvironment::deterministic().begin_session().unwrap();
+    let artifact =
+        family::prepare(&parsed, &LayoutOptions::headless_svg_defaults(), session).unwrap();
+    let layout = artifact.layout_geometry_json().unwrap();
+    assert_eq!(
+        layout["layout"]["FlowchartV2"]["nodes"]
+            .as_array()
+            .unwrap()
+            .len(),
+        5
+    );
+    let svg = artifact
+        .render_svg_for_target(
+            &Default::default(),
+            &Default::default(),
+            None,
+            SvgGeneration::Full,
+            SvgOutputProfile::NativeCompact,
+        )
+        .expect("compact SVG accepts the Pele backend");
+    let doc = roxmltree::Document::parse(svg.svg()).unwrap();
+    let role_group = |role| {
+        doc.descendants()
+            .find(move |node| node.attribute("data-scene-role") == Some(role))
+            .unwrap_or_else(|| panic!("compact SVG has a {role} group"))
+    };
+    // Compact batches by role: one edge group of polylines, one node group of bodies.
+    let edges = role_group("edge")
+        .children()
+        .filter(|node| node.has_tag_name("path"))
+        .count();
+    assert_eq!(edges, 5, "compact SVG paints every edge");
+    let bodies = role_group("node")
+        .children()
+        .filter(|node| {
+            node.has_tag_name("rect") || node.has_tag_name("polygon") || node.has_tag_name("path")
+        })
+        .count();
+    assert_eq!(bodies, 5, "compact SVG paints every node body");
+    assert!(svg.svg().contains(">yes<") && svg.svg().contains(">no<"));
+}
+
+#[cfg(all(
     feature = "layout-shoal",
     feature = "diagram-flowchart",
     feature = "native-compact"

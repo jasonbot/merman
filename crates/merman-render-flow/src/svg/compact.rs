@@ -7,7 +7,11 @@ use merman_model::{
     OperationPhase,
     families::flowchart::{FlowEdgeMarker, FlowEdgeStroke, FlowEdgeVisibility},
 };
-#[cfg(any(feature = "layout-dagre", feature = "layout-elk"))]
+#[cfg(any(
+    feature = "layout-dagre",
+    feature = "layout-elk",
+    feature = "layout-pele"
+))]
 use merman_render_core::LayoutLabel;
 #[cfg(feature = "layout-shoal-flat")]
 use merman_render_core::route_paint::{RouteCommand, RoutePaintWork};
@@ -40,9 +44,13 @@ use crate::{
     projection::{FlowchartRenderEdge, FlowchartRenderEdgeRef},
 };
 
-#[cfg(any(feature = "layout-dagre", feature = "layout-elk"))]
+#[cfg(any(
+    feature = "layout-dagre",
+    feature = "layout-elk",
+    feature = "layout-pele"
+))]
 use super::edge_geom::LinearPaintedRoute;
-#[cfg(feature = "layout-dagre")]
+#[cfg(any(feature = "layout-dagre", feature = "layout-pele"))]
 use super::paint::prepare_dagre_linear_edge_route;
 use super::{
     FlowchartSvgModelRequest, FlowchartSvgRoute, FlowchartSvgServices,
@@ -182,7 +190,7 @@ fn admit_request(
     let route = request.layout.route_contract;
     let curve = config.default_edge_interpolate.as_str();
     let (supported_curve, reason) = match route {
-        #[cfg(feature = "layout-dagre")]
+        #[cfg(any(feature = "layout-dagre", feature = "layout-pele"))]
         FlowchartSvgRoute::DagreParity => (
             curve == "linear",
             "flowchart-requires-classic-dagre-linear-svg-labels",
@@ -504,7 +512,11 @@ fn mirrored_arrow_commands(
     Ok(mirrored)
 }
 
-#[cfg(any(feature = "layout-dagre", feature = "layout-elk"))]
+#[cfg(any(
+    feature = "layout-dagre",
+    feature = "layout-elk",
+    feature = "layout-pele"
+))]
 fn append_linear_route(
     route: LinearPaintedRoute,
     commands: &mut Vec<ScenePathCommand>,
@@ -792,7 +804,7 @@ fn render_scene<T>(
             meter.charge_emit_work(label_route_work)?;
         }
         let (shaft, mut label) = match ctx.layout.route_contract {
-            #[cfg(feature = "layout-dagre")]
+            #[cfg(any(feature = "layout-dagre", feature = "layout-pele"))]
             FlowchartSvgRoute::DagreParity => {
                 #[cfg(feature = "layout-shoal-flat")]
                 {

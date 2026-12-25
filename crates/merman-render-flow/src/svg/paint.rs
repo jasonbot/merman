@@ -457,7 +457,7 @@ fn canonical_route_request_leaves_point_work_to_the_copy() {
 /// rendering to refuse the request.
 #[cfg(all(
     any(feature = "diagram-agentflow", feature = "diagram-flowchart"),
-    feature = "layout-dagre",
+    any(feature = "layout-dagre", feature = "layout-pele"),
     any(feature = "native-compact", feature = "test-support")
 ))]
 pub fn prepare_dagre_linear_edge_route(
