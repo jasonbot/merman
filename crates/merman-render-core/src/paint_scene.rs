@@ -21,7 +21,10 @@ pub mod draw_list;
 #[cfg(feature = "scene-svg-writer")]
 mod svg_writer;
 #[cfg(feature = "scene-svg-writer")]
-pub use svg_writer::{write_svg, write_svg_with_edge_layers};
+pub use svg_writer::{
+    SceneSvgWriteOptions, write_svg, write_svg_with_edge_layers,
+    write_svg_with_edge_layers_and_options,
+};
 
 #[cfg(all(feature = "text-layout", feature = "root-svg"))]
 #[doc(hidden)]

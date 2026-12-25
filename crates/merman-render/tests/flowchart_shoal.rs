@@ -598,6 +598,44 @@ fn pele_compact_smooths_route_corners_for_the_default_curve() {
 }
 
 #[cfg(all(
+    feature = "layout-pele",
+    feature = "diagram-flowchart",
+    feature = "native-compact"
+))]
+#[test]
+fn pele_compact_inline_markers_paint_arrowheads_as_paths() {
+    use merman_render::svg::{SvgGeneration, SvgOutputProfile, SvgRenderOptions};
+
+    let parsed = parse(
+        "---\nconfig:\n  layout: pele\n  look: classic\n  htmlLabels: false\n  flowchart:\n    curve: linear\n---\nflowchart LR\nA[One] --> B{Pick}\nB -->|yes| C[Do]\nB -->|no| D[Skip]\nC --> E([End])\nD --> E",
+    );
+    let session = RenderEnvironment::deterministic().begin_session().unwrap();
+    let artifact =
+        family::prepare(&parsed, &LayoutOptions::headless_svg_defaults(), session).unwrap();
+    let options = SvgRenderOptions {
+        inline_markers: true,
+        ..Default::default()
+    };
+    let svg = artifact
+        .render_svg_for_target(
+            &options,
+            &Default::default(),
+            None,
+            SvgGeneration::Full,
+            SvgOutputProfile::NativeCompact,
+        )
+        .expect("compact SVG renders with inline markers");
+    assert!(!svg.svg().contains("<marker"), "{}", svg.svg());
+    assert!(!svg.svg().contains("marker-end"), "{}", svg.svg());
+    let doc = roxmltree::Document::parse(svg.svg()).unwrap();
+    let triangles = doc
+        .descendants()
+        .filter(|node| node.has_tag_name("path") && node.attribute("d").unwrap().ends_with('Z'))
+        .count();
+    assert_eq!(triangles, 5, "every edge end paints an arrowhead path");
+}
+
+#[cfg(all(
     feature = "layout-shoal",
     feature = "diagram-flowchart",
     feature = "native-compact"

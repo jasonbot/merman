@@ -12,6 +12,10 @@ pub struct SvgRenderOptions {
     /// Callers embedding multiple SVGs in one host document must provide ids that remain unique
     /// after Merman normalizes them for XML and CSS.
     pub diagram_id: Option<String>,
+    /// Paints compact-SVG markers (arrowheads) as explicit path geometry instead of `<marker>`
+    /// element references, for renderers without marker support (androidsvg, SVGView).
+    /// Placement replicates the SVG marker rules, so conformant output is unchanged.
+    pub inline_markers: bool,
 }
 
 impl Default for SvgRenderOptions {
@@ -19,6 +23,7 @@ impl Default for SvgRenderOptions {
         Self {
             viewbox_padding: 8.0,
             diagram_id: None,
+            inline_markers: false,
         }
     }
 }
@@ -224,5 +229,6 @@ pub(crate) fn normalize_svg_render_options(
     Ok(SvgRenderOptions {
         viewbox_padding: request.viewbox_padding,
         diagram_id,
+        inline_markers: request.inline_markers,
     })
 }

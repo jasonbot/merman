@@ -15,6 +15,7 @@ The format is based on *Keep a Changelog*, and this project adheres to *Semantic
 
 - Native `@mermanjs/node` builds use the dedicated `node-release` Cargo profile with `strip = "symbols"` to reduce symbol overhead in Unix `.node` files. The addon retains all features, the JavaScript API, runtime performance, and panic unwinding for `MERMAN_PANIC`.
 - Compact SVG text encodes the first-line offset as an absolute `y` and omits the default `dominant-baseline`/`alignment-baseline` attributes, so renderers without baseline/`dy` support (androidsvg, SVGView) position labels correctly. Conformant renderers produce identical output.
+- `SvgRenderOptions::inline_markers` paints compact-SVG markers (arrowheads) as explicit path geometry instead of `<marker>` element references, for renderers without marker support (androidsvg, SVGView). Placement replicates the SVG marker rules — reference point, tangent orientation, stroke-width scaling — so output matches what conformant renderers draw.
 
 ## [0.13.1] - 2026-12-19
 

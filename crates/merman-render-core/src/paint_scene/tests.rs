@@ -1989,7 +1989,8 @@ fn compact_scene_hoists_typography_but_keeps_baselines_on_text() {
         assert_eq!(group.attribute(attribute), None);
         assert_eq!(central.attribute(attribute), Some("central"));
         assert_eq!(middle.attribute(attribute), Some("middle"));
-        assert_eq!(alphabetic.attribute(attribute), Some("alphabetic"));
+        // Alphabetic is the SVG default: the writer omits the attribute.
+        assert_eq!(alphabetic.attribute(attribute), None);
         assert!(
             central
                 .children()

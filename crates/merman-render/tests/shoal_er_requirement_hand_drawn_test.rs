@@ -34,6 +34,7 @@ fn render(body: &str, look: &str, seed: u32, appearance: Appearance) -> String {
             &SvgRenderOptions {
                 diagram_id: Some("hand-drawn-test".to_owned()),
                 viewbox_padding: 0.0,
+                inline_markers: false,
             },
             &Default::default(),
         )

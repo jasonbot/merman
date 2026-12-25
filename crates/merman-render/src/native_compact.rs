@@ -25,11 +25,14 @@ pub(crate) fn render_native_compact_family_artifact(
         debug,
         false,
         |scene, layers, id| {
-            let svg = merman_render_core::paint_scene::write_svg_with_edge_layers(
+            let svg = merman_render_core::paint_scene::write_svg_with_edge_layers_and_options(
                 scene,
                 id,
                 session.work_meter(),
                 layers,
+                merman_render_core::paint_scene::SceneSvgWriteOptions {
+                    inline_markers: options.inline_markers,
+                },
             )?;
             let width = merman_render_core::number_format::canonicalize_number(
                 scene.viewport.view_box.width,
