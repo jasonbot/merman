@@ -69,6 +69,19 @@ add('tight-zigzag', 0, [[0, 0], [0, 14], [40, 14], [40, 30], [80, 30]]);
 add('corner-then-s', 1, [[200, 260], [200, 104], [148, 69]]);
 add('s-then-corners', 0, [[0, 0], [60, 44], [60, 90], [20, 90], [20, 140]]);
 
+// Stepped routes: every turn rounds with a quadratic capped at CORNER.
+const addStepped = (id, axis, points) => {
+  const route = points.flatMap(([x, y]) => [x, y, axis]);
+  const first = routePath(route.slice(), 'step', 0, 0).d;
+  const second = routePath(route.slice(), 'step', 0, 0).d;
+  if (first !== second) throw new Error(`${id}: nondeterministic`);
+  cases.push({ id, axis, points, stepped: true, d: first });
+};
+addStepped('stepped-simple', 0, [[10, 10], [10, 60], [90, 60], [90, 120]]);
+addStepped('stepped-shared-legs', 0, [[0, 0], [0, 100], [50, 100], [50, 40], [120, 40], [120, 140]]);
+addStepped('stepped-tight', 1, [[10, 10], [10, 28], [80, 28], [80, 30], [160, 30]]);
+addStepped('stepped-flat-run', 0, [[0, 0], [60, 0], [60, 0], [60, 50], [140, 50]]);
+
 writeFileSync(
   path.join(outDir, 'route_path.json'),
   JSON.stringify({ suite: 'routePath', cases }),

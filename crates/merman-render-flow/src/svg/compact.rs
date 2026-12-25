@@ -193,10 +193,10 @@ fn admit_request(
     let (supported_curve, reason) = match route {
         #[cfg(any(feature = "layout-dagre", feature = "layout-pele"))]
         FlowchartSvgRoute::DagreParity => {
-            // Pele smooths corners at render time for every non-linear, non-stepped curve.
+            // Pele smooths corners at render time for every non-linear curve
+            // (wide cubic turns and S-bends, or rounded Q corners on stepped routes).
             #[cfg(feature = "layout-pele")]
-            let smooth = request.effective_config.get_str("layout") == Some("pele")
-                && !curve.starts_with("step");
+            let smooth = request.effective_config.get_str("layout") == Some("pele");
             #[cfg(not(feature = "layout-pele"))]
             let smooth = false;
             (
@@ -720,15 +720,13 @@ fn render_scene<T>(
         .transpose()?;
 
     let config = request.render_config;
-    // Pele's renderer smooths orthogonal corners into cubics for every non-linear,
-    // non-stepped curve; compact replicates that instead of refusing them (admission
-    // already refused step* curves for Pele).
+    // Pele's renderer smooths corners at render time for every non-linear curve;
+    // compact replicates that instead of refusing them.
     #[cfg(feature = "layout-pele")]
     let pele_smooth = {
         let curve = config.default_edge_interpolate.as_str();
-        request.effective_config.get_str("layout") == Some("pele")
-            && curve != "linear"
-            && !curve.starts_with("step")
+        (request.effective_config.get_str("layout") == Some("pele") && curve != "linear")
+            .then_some(curve.starts_with("step"))
     };
     #[cfg(feature = "layout-pele")]
     let pele_axis: u8 = match request.model.direction.as_deref() {
@@ -876,7 +874,7 @@ fn render_scene<T>(
                 }
                 #[cfg(feature = "layout-pele")]
                 {
-                    if pele_smooth {
+                    if let Some(stepped) = pele_smooth {
                         let (route_request, _) = charged_edge_route_request(ctx, edge, hierarchy)?;
                         let route =
                             pele_smooth_painted_route(route_request, &mut scratch, pele_axis)

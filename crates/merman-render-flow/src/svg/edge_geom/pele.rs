@@ -16,6 +16,8 @@ use merman_render_core::paint_scene::ScenePathCommand;
 // How far the handles of a wide turn reach along its two legs. A little more than a circle's,
 // which makes the turn fuller.
 const HANDLE: f64 = 0.62;
+// The most a stepped route's corner rounds by (Pele's CORNER).
+const CORNER: f64 = 12.0;
 
 fn near(ax: f64, ay: f64, bx: f64, by: f64) -> bool {
     (ax - bx).abs() < 0.01 && (ay - by).abs() < 0.01
@@ -40,6 +42,7 @@ fn sign(value: f64) -> f64 {
 pub(in crate::svg) fn pele_smooth_route(
     points: &[LayoutPoint],
     axis: u8,
+    stepped: bool,
 ) -> Option<Vec<ScenePathCommand>> {
     let last = points.len().checked_sub(1)?;
     if last == 0 {
@@ -108,16 +111,20 @@ pub(in crate::svg) fn pele_smooth_route(
         }
         // How much of the leg before the turn and of the leg after it the turn takes: all of
         // one that ends at a node, and half of one it shares with the next turn.
-        let before = if turns(i - 1) {
+        let mut before = if turns(i - 1) {
             length(i) / 2.0
         } else {
             length(i)
         };
-        let after = if turns(i + 1) {
+        let mut after = if turns(i + 1) {
             length(i + 1) / 2.0
         } else {
             length(i + 1)
         };
+        if stepped {
+            before = before.min(after).min(CORNER);
+            after = before;
+        }
         let (ux, uy) = unit(i - 1, i);
         let (vx, vy) = unit(i, i + 1);
         let lx = x - ux * before;
@@ -127,17 +134,24 @@ pub(in crate::svg) fn pele_smooth_route(
         }
         at_x = x + vx * after;
         at_y = y + vy * after;
-        commands.push(ScenePathCommand::CubicTo {
-            control1: [
-                x - ux * before * (1.0 - HANDLE),
-                y - uy * before * (1.0 - HANDLE),
-            ],
-            control2: [
-                x + vx * after * (1.0 - HANDLE),
-                y + vy * after * (1.0 - HANDLE),
-            ],
-            end: [at_x, at_y],
-        });
+        if stepped {
+            commands.push(ScenePathCommand::QuadTo {
+                control: [x, y],
+                end: [at_x, at_y],
+            });
+        } else {
+            commands.push(ScenePathCommand::CubicTo {
+                control1: [
+                    x - ux * before * (1.0 - HANDLE),
+                    y - uy * before * (1.0 - HANDLE),
+                ],
+                control2: [
+                    x + vx * after * (1.0 - HANDLE),
+                    y + vy * after * (1.0 - HANDLE),
+                ],
+                end: [at_x, at_y],
+            });
+        }
     }
     Some(commands)
 }
@@ -158,6 +172,8 @@ mod tests {
         axis: u8,
         points: Vec<[f64; 2]>,
         d: String,
+        #[serde(default)]
+        stepped: bool,
     }
 
     // Parses the M/L/C commands Pele's routePath emits for the default curve.
@@ -204,7 +220,7 @@ mod tests {
                 .iter()
                 .map(|&[x, y]| LayoutPoint { x, y })
                 .collect();
-            let commands = pele_smooth_route(&points, case.axis).expect(&case.id);
+            let commands = pele_smooth_route(&points, case.axis, case.stepped).expect(&case.id);
             let expected = parse_d(&case.d);
             assert_eq!(commands.len(), expected.len(), "{}: command count", case.id);
             for (got, (letter, coords)) in commands.iter().zip(expected.iter()) {
@@ -224,6 +240,10 @@ mod tests {
                     } => {
                         assert_eq!(*letter, 'C', "{}", case.id);
                         [control1.as_slice(), control2.as_slice(), end.as_slice()].concat()
+                    }
+                    ScenePathCommand::QuadTo { control, end } => {
+                        assert_eq!(*letter, 'Q', "{}", case.id);
+                        [control.as_slice(), end.as_slice()].concat()
                     }
                     other => panic!("{}: unexpected command {other:?}", case.id),
                 };

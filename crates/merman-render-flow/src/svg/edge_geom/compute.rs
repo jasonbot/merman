@@ -432,6 +432,7 @@ pub(in crate::svg) fn pele_smooth_painted_route(
     request: FlowchartEdgePathGeomRequest<'_>,
     scratch: &mut FlowchartEdgeDataPointsScratch,
     axis: u8,
+    stepped: bool,
 ) -> Option<SmoothedPaintedRoute> {
     let ctx = request.ctx;
     if ctx.uses_elk_adapter_dom
@@ -447,7 +448,7 @@ pub(in crate::svg) fn pele_smooth_painted_route(
     let prepared = prepare_edge_paint(request, le, route, scratch);
     let points = prepared.curve.into_route_points();
     let shaft = LinearPaintedRoute::from_line_data(points)?;
-    let commands = super::pele::pele_smooth_route(&shaft.points, axis)?;
+    let commands = super::pele::pele_smooth_route(&shaft.points, axis, stepped)?;
     #[cfg(feature = "native-compact")]
     let shaft = shaft.with_label(
         le.label.clone().map(|mut label| {
