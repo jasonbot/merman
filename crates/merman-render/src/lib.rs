@@ -115,7 +115,7 @@ pub mod kanban;
 mod layout_backend;
 mod layout_frame;
 pub use layout_frame::ShoalLayoutFrame;
-#[cfg(feature = "layout-shoal-flat")]
+#[cfg(any(feature = "layout-pele", feature = "layout-shoal-flat"))]
 #[cfg_attr(
     not(feature = "all-diagrams"),
     allow(
@@ -360,6 +360,11 @@ pub const fn layout_layered_available() -> bool {
 /// Reports whether the experimental Shoal layout backend is compiled into this renderer.
 pub const fn layout_shoal_available() -> bool {
     cfg!(feature = "layout-shoal-flat")
+}
+
+/// Reports whether the Pele layout backend is compiled into this renderer.
+pub const fn layout_pele_available() -> bool {
+    cfg!(feature = "layout-pele")
 }
 
 /// Reports whether the built-in math renderer is present in this compiled renderer.
@@ -737,6 +742,7 @@ pub(crate) fn layout_flowchart_typed_by_engine(
         feature = "layout-dagre",
         feature = "layout-elk",
         feature = "layout-grid",
+        feature = "layout-pele",
         feature = "layout-shoal-flat"
     )),
     allow(
@@ -763,6 +769,7 @@ pub(crate) fn layout_flowchart_typed_with_render_labels_by_engine(
         feature = "layout-dagre",
         feature = "layout-elk",
         feature = "layout-grid",
+        feature = "layout-pele",
         feature = "layout-shoal-flat"
     ))]
     use layout_backend::GraphLayoutBackend;
@@ -826,6 +833,16 @@ pub(crate) fn layout_flowchart_typed_with_render_labels_by_engine(
             edge_style_plan,
             options.work_meter(),
         ),
+        #[cfg(feature = "layout-pele")]
+        GraphLayoutBackend::Pele => flowchart::pele::layout(
+            model,
+            render_label_sources,
+            class_defs,
+            effective_config,
+            options,
+            svg_label_sidecar,
+            edge_style_plan,
+        ),
         _ => Err(backend.unavailable_for(options.family_id().as_str())),
     }
 }
@@ -852,6 +869,7 @@ mod tests {
             (RenderCapability::LayoutLayered, "layout-layered"),
             (RenderCapability::Math, "math"),
             (RenderCapability::LayoutShoal, "layout-shoal"),
+            (RenderCapability::LayoutPele, "layout-pele"),
             (RenderCapability::ParitySvg, "parity-svg"),
             (RenderCapability::RoughSvg, "rough-svg"),
         ] {
@@ -883,6 +901,7 @@ mod tests {
             RenderCapability::LayoutLayered,
             RenderCapability::Math,
             RenderCapability::LayoutShoal,
+            RenderCapability::LayoutPele,
             RenderCapability::ParitySvg,
             RenderCapability::RoughSvg,
         ] {

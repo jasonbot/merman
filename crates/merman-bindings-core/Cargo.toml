@@ -134,6 +134,7 @@ layout-grid = ["svg", "merman/layout-grid"]
 layout-layered = ["svg", "merman/layout-layered"]
 layout-shoal = ["svg", "merman/layout-shoal"]
 layout-shoal-flat = ["merman/layout-shoal-flat"]
+layout-pele = ["svg", "merman/layout-pele"]
 math = ["svg", "merman/math"]
 
 [dependencies]

@@ -297,6 +297,7 @@ layout-elk = ["svg", "merman-bindings-core/layout-elk"]
 layout-grid = ["svg", "merman-bindings-core/layout-grid"]
 layout-layered = ["svg", "merman-bindings-core/layout-layered"]
 layout-shoal = ["svg", "merman-bindings-core/layout-shoal"]
+layout-pele = ["svg", "merman-bindings-core/layout-pele"]
 layout-shoal-flat = ["merman-bindings-core/layout-shoal-flat"]
 editor = [
     "analysis",

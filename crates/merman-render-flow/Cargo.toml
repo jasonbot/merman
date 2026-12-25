@@ -121,6 +121,7 @@ layout-dagre = ["dep:dugong", "merman-render-core/euclid-geometry", "merman-rend
 layout-elk = ["dep:merman-layout-elk", "merman-render-core/layout-elk"]
 layout-grid = ["merman-render-core/layout-grid"]
 layout-layered = ["merman-render-core/layout-layered"]
+layout-pele = []
 layout-shoal = ["layout-shoal-flat", "merman-render-core/layout-shoal"]
 layout-shoal-flat = ["canonical-edge-paint", "dep:merman-layout-shoal", "merman-render-core/lean-shoal-bridge"]
 layout-swimlane = ["dep:merman-model", "merman-render-core/layout-swimlane"]

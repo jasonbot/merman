@@ -19,6 +19,7 @@ use merman_render::family::RenderFamilyKind;
     feature = "diagram-swimlane",
     feature = "diagram-mindmap"
 ))]
+#[cfg(any(feature = "parity-svg", feature = "layout-dagre"))]
 use merman_render::svg::{SvgDebugOptions, SvgRenderOptions};
 use merman_render::{Error, LayoutOptions};
 
@@ -29,6 +30,7 @@ use merman_render::{Error, LayoutOptions};
     feature = "diagram-swimlane",
     feature = "diagram-mindmap"
 ))]
+#[cfg(any(feature = "parity-svg", feature = "layout-dagre"))]
 fn parse(source: &str) -> merman_model::presentation::PresentationDiagram {
     MermaidEngine::new()
         .parse_diagram_for_render_model_sync(source, ParseOptions::strict())

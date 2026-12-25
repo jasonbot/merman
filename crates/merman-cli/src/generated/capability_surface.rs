@@ -2,7 +2,7 @@
 // Source: capabilities/feature-surface-v1.json. Do not edit directly.
 
 pub const CAPABILITY_DESCRIPTOR_SCHEMA_VERSION: u32 = 1;
-pub const CAPABILITY_DESCRIPTOR_DIGEST: &str = "sha256:1adeedc1fe979f2b31914679ea4987efb72e21d5ce46124a0ac2b2a42699326c";
+pub const CAPABILITY_DESCRIPTOR_DIGEST: &str = "sha256:1a6c49b9c3f493c8fa2c86260c8d581028f36c9533749d9c13c2a91982a63296";
 
 pub const TARGET_IDS: &[&str] = &[
     "native",
@@ -23,6 +23,7 @@ pub const CAPABILITY_IDS: &[&str] = &[
     "layout-elk",
     "layout-grid",
     "layout-layered",
+    "layout-pele",
     "layout-shoal",
     "markdown",
     "math",
@@ -124,6 +125,7 @@ pub enum CapabilityKey {
     LayoutElk,
     LayoutGrid,
     LayoutLayered,
+    LayoutPele,
     LayoutShoal,
     Markdown,
     Math,
@@ -158,6 +160,7 @@ impl CapabilityKey {
         Self::LayoutElk,
         Self::LayoutGrid,
         Self::LayoutLayered,
+        Self::LayoutPele,
         Self::LayoutShoal,
         Self::Markdown,
         Self::Math,
@@ -192,6 +195,7 @@ impl CapabilityKey {
             "layout-elk" => Some(Self::LayoutElk),
             "layout-grid" => Some(Self::LayoutGrid),
             "layout-layered" => Some(Self::LayoutLayered),
+            "layout-pele" => Some(Self::LayoutPele),
             "layout-shoal" => Some(Self::LayoutShoal),
             "markdown" => Some(Self::Markdown),
             "math" => Some(Self::Math),
@@ -232,24 +236,25 @@ impl CapabilityKey {
             Self::LayoutElk => &CAPABILITIES[9],
             Self::LayoutGrid => &CAPABILITIES[10],
             Self::LayoutLayered => &CAPABILITIES[11],
-            Self::LayoutShoal => &CAPABILITIES[12],
-            Self::Markdown => &CAPABILITIES[13],
-            Self::Math => &CAPABILITIES[14],
-            Self::NativeFonts => &CAPABILITIES[15],
-            Self::NetworkIcons => &CAPABILITIES[16],
-            Self::OutlinedSvg => &CAPABILITIES[17],
-            Self::ParallelMarkdown => &CAPABILITIES[18],
-            Self::ParitySvg => &CAPABILITIES[19],
-            Self::Pdf => &CAPABILITIES[20],
-            Self::Png => &CAPABILITIES[21],
-            Self::RoughSvg => &CAPABILITIES[22],
-            Self::Rustdoc => &CAPABILITIES[23],
-            Self::ShellCompletions => &CAPABILITIES[24],
-            Self::Svg => &CAPABILITIES[25],
-            Self::SystemClock => &CAPABILITIES[26],
-            Self::SystemRandom => &CAPABILITIES[27],
-            Self::SystemTimezone => &CAPABILITIES[28],
-            Self::SystemTiming => &CAPABILITIES[29],
+            Self::LayoutPele => &CAPABILITIES[12],
+            Self::LayoutShoal => &CAPABILITIES[13],
+            Self::Markdown => &CAPABILITIES[14],
+            Self::Math => &CAPABILITIES[15],
+            Self::NativeFonts => &CAPABILITIES[16],
+            Self::NetworkIcons => &CAPABILITIES[17],
+            Self::OutlinedSvg => &CAPABILITIES[18],
+            Self::ParallelMarkdown => &CAPABILITIES[19],
+            Self::ParitySvg => &CAPABILITIES[20],
+            Self::Pdf => &CAPABILITIES[21],
+            Self::Png => &CAPABILITIES[22],
+            Self::RoughSvg => &CAPABILITIES[23],
+            Self::Rustdoc => &CAPABILITIES[24],
+            Self::ShellCompletions => &CAPABILITIES[25],
+            Self::Svg => &CAPABILITIES[26],
+            Self::SystemClock => &CAPABILITIES[27],
+            Self::SystemRandom => &CAPABILITIES[28],
+            Self::SystemTimezone => &CAPABILITIES[29],
+            Self::SystemTiming => &CAPABILITIES[30],
         }
     }
 }
@@ -287,6 +292,7 @@ impl CapabilityKey {
             Self::DrawList => 1_u64 << 27,
             Self::ParitySvg => 1_u64 << 28,
             Self::RoughSvg => 1_u64 << 29,
+            Self::LayoutPele => 1_u64 << 30,
         }
     }
 }
@@ -792,6 +798,14 @@ pub const CAPABILITIES: &[CapabilityDescriptor] = &[
         id: "layout-layered",
         kind: "engine",
         description: "Select Mermaid Layered for Flowchart, Swimlane, Agentflow, Class, ER, Mindmap, Requirement, State, and Usecase SVG layout.",
+        targets: &[TargetKey::Native, TargetKey::Web, ],
+        implications: &[CapabilityKey::Svg, ],
+    },
+    CapabilityDescriptor {
+        key: CapabilityKey::LayoutPele,
+        id: "layout-pele",
+        kind: "engine",
+        description: "Select the Pele Sugiyama layout engine for Flowchart and Agentflow SVG layout.",
         targets: &[TargetKey::Native, TargetKey::Web, ],
         implications: &[CapabilityKey::Svg, ],
     },

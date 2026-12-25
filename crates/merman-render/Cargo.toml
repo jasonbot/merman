@@ -136,6 +136,7 @@ layout-elk = ["svg-runtime", "dep:merman-layout-elk", "merman-render-core/layout
 layout-grid = ["svg-runtime", "merman-render-flow?/layout-grid", "merman-render-graph?/layout-grid"]
 layout-layered = ["svg-runtime", "merman-render-flow?/layout-layered", "merman-render-graph?/layout-layered"]
 layout-shoal = ["layout-shoal-flat", "merman-layout-shoal/default"]
+layout-pele = ["svg-runtime", "dep:merman-layout-pele", "merman-render-flow?/layout-pele"]
 layout-shoal-flat = ["dep:kurbo", "dep:merman-layout-shoal", "merman-layout-shoal/flat", "merman-render-core/lean-shoal-bridge", "merman-render-flow?/layout-shoal-flat", "merman-render-graph?/layout-shoal", "merman-render-structured?/layout-shoal"]
 math = [
     "svg-runtime",
@@ -158,6 +159,7 @@ kurbo = { workspace = true, optional = true }
 manatee = { workspace = true, optional = true }
 merman-layout-elk = { workspace = true, optional = true }
 merman-layout-shoal = { workspace = true, optional = true }
+merman-layout-pele = { workspace = true, optional = true }
 merman-theme-contract.workspace = true
 rustc-hash = { workspace = true, optional = true }
 serde.workspace = true

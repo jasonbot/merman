@@ -23,7 +23,8 @@ pub(crate) use preparation::markdown_matches_non_markdown_svg_source;
     feature = "layout-elk",
     feature = "layout-grid",
     feature = "layout-layered",
-    feature = "layout-shoal-flat"
+    feature = "layout-shoal-flat",
+    feature = "layout-pele"
 ))]
 pub(crate) use preparation::measure_flowchart_svg_label_for_layout_with_wrapping;
 pub use preparation::{

@@ -192,7 +192,8 @@ impl FlowchartSvgLabelSidecarBuilder {
         feature = "layout-elk",
         feature = "layout-grid",
         feature = "layout-layered",
-        feature = "layout-shoal-flat"
+        feature = "layout-shoal-flat",
+        feature = "layout-pele"
     ))]
     pub(crate) fn resolved_config(&self) -> Option<&ResolvedFlowConfig> {
         self.resolved_config.as_ref()

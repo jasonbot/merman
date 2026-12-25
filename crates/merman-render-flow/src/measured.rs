@@ -5,7 +5,8 @@ use std::sync::Arc;
 #[cfg(any(
     feature = "layout-grid",
     feature = "layout-layered",
-    feature = "layout-shoal-flat"
+    feature = "layout-shoal-flat",
+    feature = "layout-pele"
 ))]
 use merman_model::families::flowchart::FlowSubgraph;
 use merman_model::{
@@ -17,7 +18,8 @@ use merman_model::{
 #[cfg(any(
     feature = "layout-grid",
     feature = "layout-layered",
-    feature = "layout-shoal-flat"
+    feature = "layout-shoal-flat",
+    feature = "layout-pele"
 ))]
 use merman_render_core::text::TextMetrics;
 use merman_render_core::{
@@ -201,7 +203,7 @@ impl<'a> FlowchartMeasurement<'a> {
             })
     }
 
-    #[cfg(feature = "layout-shoal-flat")]
+    #[cfg(any(feature = "layout-shoal-flat", feature = "layout-pele"))]
     pub fn subgraph_title(
         &self,
         group: &FlowSubgraph,
@@ -293,7 +295,8 @@ impl<'a> FlowchartMeasurement<'a> {
     #[cfg(any(
         feature = "layout-grid",
         feature = "layout-layered",
-        feature = "layout-shoal-flat"
+        feature = "layout-shoal-flat",
+        feature = "layout-pele"
     ))]
     fn measure_subgraph_title(
         &self,

@@ -1,2277 +1,2313 @@
 {
-  "schema_version": 3,
-  "generated_notice": "THIRD_PARTY_NOTICES.md",
-  "license_root": "THIRD_PARTY_LICENSES",
-  "repository_lock": {
-    "path": "tools/upstreams/REPOS.lock.json",
-    "schema_version": 1
+ "schema_version": 3,
+ "generated_notice": "THIRD_PARTY_NOTICES.md",
+ "license_root": "THIRD_PARTY_LICENSES",
+ "repository_lock": {
+  "path": "tools/upstreams/REPOS.lock.json",
+  "schema_version": 1
+ },
+ "externally_managed_files": [
+  {
+   "path": "THIRD_PARTY_LICENSES/rust-cargo-dependencies.json",
+   "owner": "cargo-about normalized runtime dependency closure",
+   "required": true,
+   "format": "json"
+  }
+ ],
+ "scoped_external_materials": [
+  {
+   "artifact_scope": "web-analysis",
+   "path": "platforms/web/legal/rust-cargo-dependencies/web-analysis.json",
+   "projection_path": "THIRD_PARTY_LICENSES/rust-cargo-dependencies.json",
+   "owner": "cargo-about 0.9.3 exact web-analysis dependency closure",
+   "required": true,
+   "format": "json"
   },
-  "externally_managed_files": [
+  {
+   "artifact_scope": "web-ascii",
+   "path": "platforms/web/legal/rust-cargo-dependencies/web-ascii.json",
+   "projection_path": "THIRD_PARTY_LICENSES/rust-cargo-dependencies.json",
+   "owner": "cargo-about 0.9.3 exact web-ascii dependency closure",
+   "required": true,
+   "format": "json"
+  },
+  {
+   "artifact_scope": "web-editor",
+   "path": "platforms/web/legal/rust-cargo-dependencies/web-editor.json",
+   "projection_path": "THIRD_PARTY_LICENSES/rust-cargo-dependencies.json",
+   "owner": "cargo-about 0.9.3 exact web-editor dependency closure",
+   "required": true,
+   "format": "json"
+  },
+  {
+   "artifact_scope": "web-full",
+   "path": "platforms/web/legal/rust-cargo-dependencies/web-full.json",
+   "projection_path": "THIRD_PARTY_LICENSES/rust-cargo-dependencies.json",
+   "owner": "cargo-about 0.9.3 exact web-full dependency closure",
+   "required": true,
+   "format": "json"
+  },
+  {
+   "artifact_scope": "web-render",
+   "path": "platforms/web/legal/rust-cargo-dependencies/web-render.json",
+   "projection_path": "THIRD_PARTY_LICENSES/rust-cargo-dependencies.json",
+   "owner": "cargo-about 0.9.3 exact web-render dependency closure",
+   "required": true,
+   "format": "json"
+  }
+ ],
+ "artifact_scopes": [
+  {
+   "id": "sdk-native-standard",
+   "description": "Native C standard SDK, including its ASCII and PDF notices.",
+   "extends": [
+    "sdk-standard",
+    "ascii-render",
+    "pdf-export"
+   ],
+   "components": []
+  },
+  {
+   "id": "sdk-native-math",
+   "description": "Native C math SDK, including its ASCII and PDF notices.",
+   "extends": [
+    "sdk-math",
+    "ascii-render",
+    "pdf-export"
+   ],
+   "components": []
+  },
+  {
+   "id": "sdk-native-full",
+   "description": "Native C full SDK, including its ASCII and PDF notices.",
+   "extends": [
+    "sdk-full",
+    "ascii-render",
+    "pdf-export"
+   ],
+   "components": []
+  },
+  {
+   "id": "sdk-standard",
+   "description": "WASI standard SDK legal closure, including the PNG renderer and bundled font.",
+   "extends": [
+    "rust-render-base",
+    "raster-export"
+   ],
+   "components": [
+    "sdk-cousine"
+   ]
+  },
+  {
+   "id": "sdk-math",
+   "description": "WASI math SDK legal closure, including RaTeX and its fonts.",
+   "extends": [
+    "sdk-standard",
+    "ratex-render"
+   ],
+   "components": []
+  },
+  {
+   "id": "sdk-full",
+   "description": "WASI full SDK legal closure, including RaTeX and ELK.",
+   "extends": [
+    "sdk-math",
+    "elk-render"
+   ],
+   "components": []
+  },
+  {
+   "id": "rust-render-base",
+   "description": "Headless parser and renderer artifacts without optional ELK, RaTeX, ASCII, or Typst transport features.",
+   "extends": [],
+   "components": [
+    "cose-base-v1",
+    "cose-base-v2",
+    "cytoscape",
+    "cytoscape-cose-bilkent",
+    "cytoscape-fcose",
+    "d3-hierarchy",
+    "d3-path",
+    "d3-sankey",
+    "d3-shape",
+    "dagre",
+    "dompurify",
+    "fmin",
+    "graphlib",
+    "layout-base-v1",
+    "layout-base-v2",
+    "mermaid",
+    "non-layered-tidy-tree-layout",
+    "rough-rs",
+    "roughjs",
+    "roxmltree-ego-tree",
+    "sanitize-url",
+    "unicode-linebreak",
+    "venn-js",
+    "zenuml-core"
+   ]
+  },
+  {
+   "id": "elk-render",
+   "description": "Render artifacts that include the source-translated Eclipse ELK layered implementation.",
+   "extends": [
+    "rust-render-base"
+   ],
+   "components": [
+    "eclipse-elk",
+    "elkjs"
+   ]
+  },
+  {
+   "id": "ratex-render",
+   "description": "Render artifacts that link RaTeX and embed the KaTeX TrueType font payload.",
+   "extends": [
+    "rust-render-base"
+   ],
+   "components": [
+    "katex-fonts",
+    "ratex"
+   ]
+  },
+  {
+   "id": "raster-export",
+   "description": "Raster output using the Merman resvg and usvg forks.",
+   "extends": [],
+   "components": [
+    "resvg",
+    "resvg-iir-blur",
+    "roxmltree-ego-tree",
+    "usvg"
+   ]
+  },
+  {
+   "id": "pdf-export",
+   "description": "PDF output using the Merman Krilla and krilla-svg forks with embedded ICC profiles and resvg filter rasterization.",
+   "extends": [
+    "raster-export"
+   ],
+   "components": [
+    "krilla",
+    "krilla-icc-profiles",
+    "krilla-svg"
+   ]
+  },
+  {
+   "id": "ascii-render",
+   "description": "ASCII rendering source, copied fixtures, and behavior references.",
+   "extends": [],
+   "components": [
+    "beautiful-mermaid",
+    "grok-build",
+    "mermaid",
+    "mermaid-ascii",
+    "mermaid-rs-renderer"
+   ]
+  },
+  {
+   "id": "web-analysis",
+   "description": "Browser analysis artifacts containing the Merman core parser, sanitizer, diagram detection, and diagnostics without renderer or ASCII components.",
+   "extends": [],
+   "components": [
+    "dompurify",
+    "mermaid",
+    "sanitize-url",
+    "zenuml-core"
+   ]
+  },
+  {
+   "id": "web-ascii",
+   "description": "Browser ASCII artifacts combining the core parser legal closure with the ASCII renderer's copied fixtures and behavior references.",
+   "extends": [
+    "ascii-render",
+    "web-analysis"
+   ],
+   "components": []
+  },
+  {
+   "id": "web-editor",
+   "description": "Browser editor artifacts built on the analysis and core-parser legal closure without SVG or ASCII rendering components.",
+   "extends": [
+    "web-analysis"
+   ],
+   "components": []
+  },
+  {
+   "id": "web-render",
+   "description": "Complete browser SVG renderer with math, Cytoscape and ELK, without analysis, ASCII, or editor APIs.",
+   "extends": [
+    "elk-render",
+    "ratex-render"
+   ],
+   "components": []
+  },
+  {
+   "id": "typst-publish",
+   "description": "The Typst WASM publish profile with Cytoscape, Dagre, Shoal, and wasm-minimal-protocol, excluding ELK and RaTeX.",
+   "extends": [
+    "rust-render-base"
+   ],
+   "components": [
+    "wasm-minimal-protocol"
+   ]
+  },
+  {
+   "id": "cli-default",
+   "description": "The source-default CLI feature closure including ELK without RaTeX math/font support.",
+   "extends": [
+    "elk-render",
+    "raster-export",
+    "pdf-export"
+   ],
+   "components": []
+  },
+  {
+   "id": "cli-release",
+   "description": "The published complete CLI release closure, including explicit ELK and RaTeX math/font support.",
+   "extends": [
+    "elk-render",
+    "ratex-render",
+    "raster-export",
+    "pdf-export"
+   ],
+   "components": []
+  },
+  {
+   "id": "web-full",
+   "description": "Browser SDK including ASCII, Cytoscape, ELK and RaTeX math/font support.",
+   "extends": [
+    "ascii-render",
+    "elk-render",
+    "ratex-render"
+   ],
+   "components": []
+  },
+  {
+   "id": "playground-reference",
+   "description": "Third-party projects loaded by or used as behavioral evidence for the deployed Playground.",
+   "extends": [],
+   "components": [
+    "d3-path",
+    "d3-sankey",
+    "d3-shape",
+    "dompurify",
+    "elkjs",
+    "mermaid",
+    "non-layered-tidy-tree-layout",
+    "roughjs",
+    "sanitize-url",
+    "venn-js",
+    "zenuml-core"
+   ]
+  },
+  {
+   "id": "tree-sitter-mermaid-source",
+   "description": "The independently versioned Tree-sitter Mermaid language source package and its pinned syntax and compatibility references.",
+   "extends": [],
+   "components": [
+    "monaqa-tree-sitter-mermaid",
+    "pappasam-tree-sitter-mermaid",
+    "singularity-tree-sitter-mermaid",
+    "tree-sitter-generator",
+    "tree-sitter-templates",
+    "tree-sitter-mermaid-mermaid-12-new-families",
+    "tree-sitter-mermaid-mermaid-baseline",
+    "tree-sitter-mermaid-zenuml-baseline"
+   ]
+  },
+  {
+   "id": "source-archive",
+   "description": "Conservative repository source archive inventory covering every translated, copied, linked, embedded, fixture, and behavior-reference component recorded here.",
+   "extends": [
+    "ascii-render",
+    "cli-default",
+    "tree-sitter-mermaid-source",
+    "typst-publish"
+   ],
+   "components": [
+    "pele"
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "beautiful-mermaid",
+   "name": "beautiful-mermaid",
+   "version": "1.1.3",
+   "source": {
+    "repository": "https://github.com/lukilabs/beautiful-mermaid",
+    "ref": "main",
+    "commit": "2ac8bbbb060ca0a65a6a21f3200bd99b1587b488",
+    "path": "."
+   },
+   "relationships": [
+    "behavior-reference"
+   ],
+   "local_paths": [
+    "crates/merman-ascii",
+    "crates/merman-ascii-core",
+    "crates/merman-ascii-graph",
+    "crates/merman-ascii-sequence",
+    "crates/merman-ascii-structured"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
     {
-      "path": "THIRD_PARTY_LICENSES/rust-cargo-dependencies.json",
-      "owner": "cargo-about normalized runtime dependency closure",
-      "required": true,
-      "format": "json"
+     "path": "THIRD_PARTY_LICENSES/beautiful-mermaid/LICENSE",
+     "sha256": "f05f5a4009eae7fadfd4a55f77ffe10948f621982d56076667e68afbb54de894",
+     "source_url": "https://raw.githubusercontent.com/lukilabs/beautiful-mermaid/2ac8bbbb060ca0a65a6a21f3200bd99b1587b488/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
     }
-  ],
-  "scoped_external_materials": [
+   ],
+   "locks": [
     {
-      "artifact_scope": "web-analysis",
-      "path": "platforms/web/legal/rust-cargo-dependencies/web-analysis.json",
-      "projection_path": "THIRD_PARTY_LICENSES/rust-cargo-dependencies.json",
-      "owner": "cargo-about 0.9.3 exact web-analysis dependency closure",
-      "required": true,
-      "format": "json"
-    },
-    {
-      "artifact_scope": "web-ascii",
-      "path": "platforms/web/legal/rust-cargo-dependencies/web-ascii.json",
-      "projection_path": "THIRD_PARTY_LICENSES/rust-cargo-dependencies.json",
-      "owner": "cargo-about 0.9.3 exact web-ascii dependency closure",
-      "required": true,
-      "format": "json"
-    },
-    {
-      "artifact_scope": "web-editor",
-      "path": "platforms/web/legal/rust-cargo-dependencies/web-editor.json",
-      "projection_path": "THIRD_PARTY_LICENSES/rust-cargo-dependencies.json",
-      "owner": "cargo-about 0.9.3 exact web-editor dependency closure",
-      "required": true,
-      "format": "json"
-    },
-    {
-      "artifact_scope": "web-full",
-      "path": "platforms/web/legal/rust-cargo-dependencies/web-full.json",
-      "projection_path": "THIRD_PARTY_LICENSES/rust-cargo-dependencies.json",
-      "owner": "cargo-about 0.9.3 exact web-full dependency closure",
-      "required": true,
-      "format": "json"
-    },
-    {
-      "artifact_scope": "web-render",
-      "path": "platforms/web/legal/rust-cargo-dependencies/web-render.json",
-      "projection_path": "THIRD_PARTY_LICENSES/rust-cargo-dependencies.json",
-      "owner": "cargo-about 0.9.3 exact web-render dependency closure",
-      "required": true,
-      "format": "json"
+     "type": "repository",
+     "repository_id": "beautiful-mermaid"
     }
-  ],
-  "artifact_scopes": [
+   ],
+   "notice": "The ASCII renderer uses this implementation as a behavior and presentation reference; its parser is not embedded."
+  },
+  {
+   "id": "cose-base-v1",
+   "name": "cose-base 1.x",
+   "version": "1.0.3",
+   "source": {
+    "repository": "https://github.com/iVis-at-Bilkent/cose-base.git",
+    "ref": "v1.0.3",
+    "commit": "914bfe712991534af1d8b795d6f262687edc2563",
+    "path": "."
+   },
+   "relationships": [
+    "modified",
+    "translated"
+   ],
+   "local_paths": [
+    "crates/manatee"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
     {
-      "id": "sdk-native-standard",
-      "description": "Native C standard SDK, including its ASCII and PDF notices.",
-      "extends": [
-        "sdk-standard",
-        "ascii-render",
-        "pdf-export"
-      ],
-      "components": []
-    },
-    {
-      "id": "sdk-native-math",
-      "description": "Native C math SDK, including its ASCII and PDF notices.",
-      "extends": [
-        "sdk-math",
-        "ascii-render",
-        "pdf-export"
-      ],
-      "components": []
-    },
-    {
-      "id": "sdk-native-full",
-      "description": "Native C full SDK, including its ASCII and PDF notices.",
-      "extends": [
-        "sdk-full",
-        "ascii-render",
-        "pdf-export"
-      ],
-      "components": []
-    },
-    {
-      "id": "sdk-standard",
-      "description": "WASI standard SDK legal closure, including the PNG renderer and bundled font.",
-      "extends": [
-        "rust-render-base",
-        "raster-export"
-      ],
-      "components": [
-        "sdk-cousine"
-      ]
-    },
-    {
-      "id": "sdk-math",
-      "description": "WASI math SDK legal closure, including RaTeX and its fonts.",
-      "extends": [
-        "sdk-standard",
-        "ratex-render"
-      ],
-      "components": []
-    },
-    {
-      "id": "sdk-full",
-      "description": "WASI full SDK legal closure, including RaTeX and ELK.",
-      "extends": [
-        "sdk-math",
-        "elk-render"
-      ],
-      "components": []
-    },
-    {
-      "id": "rust-render-base",
-      "description": "Headless parser and renderer artifacts without optional ELK, RaTeX, ASCII, or Typst transport features.",
-      "extends": [],
-      "components": [
-        "cose-base-v1",
-        "cose-base-v2",
-        "cytoscape",
-        "cytoscape-cose-bilkent",
-        "cytoscape-fcose",
-        "d3-hierarchy",
-        "d3-path",
-        "d3-sankey",
-        "d3-shape",
-        "dagre",
-        "dompurify",
-        "fmin",
-        "graphlib",
-        "layout-base-v1",
-        "layout-base-v2",
-        "mermaid",
-        "non-layered-tidy-tree-layout",
-        "rough-rs",
-        "roughjs",
-        "roxmltree-ego-tree",
-        "sanitize-url",
-        "unicode-linebreak",
-        "venn-js",
-        "zenuml-core"
-      ]
-    },
-    {
-      "id": "elk-render",
-      "description": "Render artifacts that include the source-translated Eclipse ELK layered implementation.",
-      "extends": [
-        "rust-render-base"
-      ],
-      "components": [
-        "eclipse-elk",
-        "elkjs"
-      ]
-    },
-    {
-      "id": "ratex-render",
-      "description": "Render artifacts that link RaTeX and embed the KaTeX TrueType font payload.",
-      "extends": [
-        "rust-render-base"
-      ],
-      "components": [
-        "katex-fonts",
-        "ratex"
-      ]
-    },
-    {
-      "id": "raster-export",
-      "description": "Raster output using the Merman resvg and usvg forks.",
-      "extends": [],
-      "components": [
-        "resvg",
-        "resvg-iir-blur",
-        "roxmltree-ego-tree",
-        "usvg"
-      ]
-    },
-    {
-      "id": "pdf-export",
-      "description": "PDF output using the Merman Krilla and krilla-svg forks with embedded ICC profiles and resvg filter rasterization.",
-      "extends": [
-        "raster-export"
-      ],
-      "components": [
-        "krilla",
-        "krilla-icc-profiles",
-        "krilla-svg"
-      ]
-    },
-    {
-      "id": "ascii-render",
-      "description": "ASCII rendering source, copied fixtures, and behavior references.",
-      "extends": [],
-      "components": [
-        "beautiful-mermaid",
-        "grok-build",
-        "mermaid",
-        "mermaid-ascii",
-        "mermaid-rs-renderer"
-      ]
-    },
-    {
-      "id": "web-analysis",
-      "description": "Browser analysis artifacts containing the Merman core parser, sanitizer, diagram detection, and diagnostics without renderer or ASCII components.",
-      "extends": [],
-      "components": [
-        "dompurify",
-        "mermaid",
-        "sanitize-url",
-        "zenuml-core"
-      ]
-    },
-    {
-      "id": "web-ascii",
-      "description": "Browser ASCII artifacts combining the core parser legal closure with the ASCII renderer's copied fixtures and behavior references.",
-      "extends": [
-        "ascii-render",
-        "web-analysis"
-      ],
-      "components": []
-    },
-    {
-      "id": "web-editor",
-      "description": "Browser editor artifacts built on the analysis and core-parser legal closure without SVG or ASCII rendering components.",
-      "extends": [
-        "web-analysis"
-      ],
-      "components": []
-    },
-    {
-      "id": "web-render",
-      "description": "Complete browser SVG renderer with math, Cytoscape and ELK, without analysis, ASCII, or editor APIs.",
-      "extends": [
-        "elk-render",
-        "ratex-render"
-      ],
-      "components": []
-    },
-    {
-      "id": "typst-publish",
-      "description": "The Typst WASM publish profile with Cytoscape, Dagre, Shoal, and wasm-minimal-protocol, excluding ELK and RaTeX.",
-      "extends": [
-        "rust-render-base"
-      ],
-      "components": [
-        "wasm-minimal-protocol"
-      ]
-    },
-    {
-      "id": "cli-default",
-      "description": "The source-default CLI feature closure including ELK without RaTeX math/font support.",
-      "extends": [
-        "elk-render",
-        "raster-export",
-        "pdf-export"
-      ],
-      "components": []
-    },
-    {
-      "id": "cli-release",
-      "description": "The published complete CLI release closure, including explicit ELK and RaTeX math/font support.",
-      "extends": [
-        "elk-render",
-        "ratex-render",
-        "raster-export",
-        "pdf-export"
-      ],
-      "components": []
-    },
-    {
-      "id": "web-full",
-      "description": "Browser SDK including ASCII, Cytoscape, ELK and RaTeX math/font support.",
-      "extends": [
-        "ascii-render",
-        "elk-render",
-        "ratex-render"
-      ],
-      "components": []
-    },
-    {
-      "id": "playground-reference",
-      "description": "Third-party projects loaded by or used as behavioral evidence for the deployed Playground.",
-      "extends": [],
-      "components": [
-        "d3-path",
-        "d3-sankey",
-        "d3-shape",
-        "dompurify",
-        "elkjs",
-        "mermaid",
-        "non-layered-tidy-tree-layout",
-        "roughjs",
-        "sanitize-url",
-        "venn-js",
-        "zenuml-core"
-      ]
-    },
-    {
-      "id": "tree-sitter-mermaid-source",
-      "description": "The independently versioned Tree-sitter Mermaid language source package and its pinned syntax and compatibility references.",
-      "extends": [],
-      "components": [
-        "monaqa-tree-sitter-mermaid",
-        "pappasam-tree-sitter-mermaid",
-        "singularity-tree-sitter-mermaid",
-        "tree-sitter-generator",
-        "tree-sitter-templates",
-        "tree-sitter-mermaid-mermaid-12-new-families",
-        "tree-sitter-mermaid-mermaid-baseline",
-        "tree-sitter-mermaid-zenuml-baseline"
-      ]
-    },
-    {
-      "id": "source-archive",
-      "description": "Conservative repository source archive inventory covering every translated, copied, linked, embedded, fixture, and behavior-reference component recorded here.",
-      "extends": [
-        "ascii-render",
-        "cli-default",
-        "tree-sitter-mermaid-source",
-        "typst-publish"
-      ],
-      "components": []
+     "path": "THIRD_PARTY_LICENSES/cose-base-v1/LICENSE",
+     "sha256": "5fb3cf4a14c3c5af6e473a192df8bca10c77754e3a0c6492c79fb92a76a5478a",
+     "source_url": "https://raw.githubusercontent.com/iVis-at-Bilkent/cose-base/914bfe712991534af1d8b795d6f262687edc2563/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
     }
-  ],
-  "components": [
+   ],
+   "locks": [
     {
-      "id": "beautiful-mermaid",
-      "name": "beautiful-mermaid",
-      "version": "1.1.3",
-      "source": {
-        "repository": "https://github.com/lukilabs/beautiful-mermaid",
-        "ref": "main",
-        "commit": "2ac8bbbb060ca0a65a6a21f3200bd99b1587b488",
-        "path": "."
-      },
-      "relationships": [
-        "behavior-reference"
-      ],
-      "local_paths": [
-        "crates/merman-ascii",
-        "crates/merman-ascii-core",
-        "crates/merman-ascii-graph",
-        "crates/merman-ascii-sequence",
-        "crates/merman-ascii-structured"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/beautiful-mermaid/LICENSE",
-          "sha256": "f05f5a4009eae7fadfd4a55f77ffe10948f621982d56076667e68afbb54de894",
-          "source_url": "https://raw.githubusercontent.com/lukilabs/beautiful-mermaid/2ac8bbbb060ca0a65a6a21f3200bd99b1587b488/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "repository",
-          "repository_id": "beautiful-mermaid"
-        }
-      ],
-      "notice": "The ASCII renderer uses this implementation as a behavior and presentation reference; its parser is not embedded."
-    },
-    {
-      "id": "cose-base-v1",
-      "name": "cose-base 1.x",
-      "version": "1.0.3",
-      "source": {
-        "repository": "https://github.com/iVis-at-Bilkent/cose-base.git",
-        "ref": "v1.0.3",
-        "commit": "914bfe712991534af1d8b795d6f262687edc2563",
-        "path": "."
-      },
-      "relationships": [
-        "modified",
-        "translated"
-      ],
-      "local_paths": [
-        "crates/manatee"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/cose-base-v1/LICENSE",
-          "sha256": "5fb3cf4a14c3c5af6e473a192df8bca10c77754e3a0c6492c79fb92a76a5478a",
-          "source_url": "https://raw.githubusercontent.com/iVis-at-Bilkent/cose-base/914bfe712991534af1d8b795d6f262687edc2563/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "repository",
-          "repository_id": "cose-base"
-        }
-      ],
-      "notice": "Manatee contains Rust translations and adaptations of CoSE layout behavior from this baseline."
-    },
-    {
-      "id": "cose-base-v2",
-      "name": "cose-base 2.x",
-      "version": "2.2.0",
-      "source": {
-        "repository": "https://github.com/iVis-at-Bilkent/cose-base.git",
-        "ref": "v2.2.0",
-        "commit": "37f07ed2b8803211ec6c74110574cc47c156a136",
-        "path": "."
-      },
-      "relationships": [
-        "modified",
-        "translated"
-      ],
-      "local_paths": [
-        "crates/manatee"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/cose-base-v2/LICENSE",
-          "sha256": "5fb3cf4a14c3c5af6e473a192df8bca10c77754e3a0c6492c79fb92a76a5478a",
-          "source_url": "https://raw.githubusercontent.com/iVis-at-Bilkent/cose-base/37f07ed2b8803211ec6c74110574cc47c156a136/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "repository",
-          "repository_id": "cose-base-v2"
-        }
-      ],
-      "notice": "Manatee contains Rust translations and adaptations of the newer CoSE base behavior from this baseline."
-    },
-    {
-      "id": "cytoscape",
-      "name": "Cytoscape.js",
-      "version": "3.34.4",
-      "source": {
-        "repository": "https://github.com/cytoscape/cytoscape.js.git",
-        "ref": "v3.34.4",
-        "commit": "e394aa858b0699a67be8f9ab426823ae1aae7813",
-        "path": "."
-      },
-      "relationships": [
-        "behavior-reference",
-        "translated"
-      ],
-      "local_paths": [
-        "crates/manatee",
-        "crates/merman-render-graph/src/architecture/renderer/fcose.rs",
-        "crates/merman-render-graph/src/architecture/renderer/metrics.rs",
-        "crates/merman-render-graph/src/architecture/renderer/mod.rs"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/cytoscape/LICENSE",
-          "sha256": "eb319c6e6f233607f71e8e2f450391751883cfc0eeb3ca7ef574c13d1d9c2203",
-          "source_url": "https://raw.githubusercontent.com/cytoscape/cytoscape.js/e394aa858b0699a67be8f9ab426823ae1aae7813/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "repository",
-          "repository_id": "cytoscape"
-        }
-      ],
-      "notice": "Architecture layout and styling use source-backed Cytoscape behavior and defaults."
-    },
-    {
-      "id": "cytoscape-cose-bilkent",
-      "name": "cytoscape.js-cose-bilkent",
-      "version": "4.1.0",
-      "source": {
-        "repository": "https://github.com/iVis-at-Bilkent/cytoscape.js-cose-bilkent.git",
-        "ref": "v4.1.0",
-        "commit": "999090a8438b4f14788d636ef4fd7a5355e29e8c",
-        "path": "."
-      },
-      "relationships": [
-        "modified",
-        "translated"
-      ],
-      "local_paths": [
-        "crates/manatee"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/cytoscape-cose-bilkent/LICENSE",
-          "sha256": "440fc58a56a12814e417d2b341da89b050da052dc75bdb235607d37ec5fe74ef",
-          "source_url": "https://raw.githubusercontent.com/cytoscape/cytoscape.js-cose-bilkent/999090a8438b4f14788d636ef4fd7a5355e29e8c/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "repository",
-          "repository_id": "cytoscape-cose-bilkent"
-        }
-      ],
-      "notice": "Manatee includes source-backed CoSE-Bilkent layout behavior translated to Rust."
-    },
-    {
-      "id": "cytoscape-fcose",
-      "name": "cytoscape.js-fcose",
-      "version": "2.2.0",
-      "source": {
-        "repository": "https://github.com/iVis-at-Bilkent/cytoscape.js-fcose.git",
-        "ref": "v2.2.0",
-        "commit": "78afcf96512a409abc903699277ad616c02dfad9",
-        "path": "."
-      },
-      "relationships": [
-        "modified",
-        "translated"
-      ],
-      "local_paths": [
-        "crates/manatee",
-        "crates/merman-render-graph/src/architecture/renderer/fcose.rs"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/cytoscape-fcose/LICENSE",
-          "sha256": "2837634f403949215760fcdd2fa1ed0c64875d02099ecc8318c704b852f1421d",
-          "source_url": "https://raw.githubusercontent.com/iVis-at-Bilkent/cytoscape.js-fcose/78afcf96512a409abc903699277ad616c02dfad9/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "repository",
-          "repository_id": "cytoscape-fcose"
-        }
-      ],
-      "notice": "The headless Architecture layout is a modified Rust implementation of FCoSE behavior."
-    },
-    {
-      "id": "d3-hierarchy",
-      "name": "d3-hierarchy",
-      "version": "3.1.2",
-      "source": {
-        "repository": "https://github.com/d3/d3-hierarchy.git",
-        "ref": "v3.1.2",
-        "commit": "7bea49efdc1093b28a8d60d2f8717d8a17803564",
-        "path": "src"
-      },
-      "relationships": [
-        "modified",
-        "translated"
-      ],
-      "local_paths": [
-        "crates/merman-render-charts/src/treemap/layout.rs"
-      ],
-      "license_expression": "ISC",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/d3-hierarchy/LICENSE",
-          "sha256": "e008c5e25a6be382593089c29bfabbc553c6378eee02895aec46ce396cc404ee",
-          "source_url": "https://raw.githubusercontent.com/d3/d3-hierarchy/7bea49efdc1093b28a8d60d2f8717d8a17803564/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "pinned-source",
-          "evidence": "The v3.1.2 Git tag and npm gitHead agree with the d3-hierarchy version in the pinned Mermaid 12.3.0 pnpm lock."
-        }
-      ],
-      "notice": "The Treemap layout translates D3 hierarchy traversal, squarify, dice, and slice algorithms in Rust with operation work accounting."
-    },
-    {
-      "id": "d3-path",
-      "name": "d3-path",
-      "version": "3.1.1",
-      "source": {
-        "repository": "https://github.com/d3/d3-path.git",
-        "ref": "v3.1.1",
-        "commit": "b9ab34592535861e44ce9db03de4db2c2c9c866a",
-        "path": "src/path.js"
-      },
-      "relationships": [
-        "modified",
-        "translated"
-      ],
-      "local_paths": [
-        "crates/merman-render-charts/src/pie/geometry.rs",
-        "crates/merman-render-core/src/svg_edge_parity/path_numbers.rs",
-        "crates/merman-render/src/svg/parity/util.rs"
-      ],
-      "license_expression": "ISC",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/d3-path/LICENSE",
-          "sha256": "f5dff44740d51a1849b4d16b657eccf60577fb5d28d8ee46d33dcc780a11f94a",
-          "source_url": "https://raw.githubusercontent.com/d3/d3-path/b9ab34592535861e44ce9db03de4db2c2c9c866a/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "npm",
-          "path": "playground/package-lock.json",
-          "package_path": "node_modules/d3-path",
-          "version": "3.1.1",
-          "integrity": "sha512-jsbgV8zIT38ReB9O7X7gcLndTQRONSqNNd+oGIaTBdUug4r5jFmp0N6RY9R5GWbdUDucn0qoTGyfjapT4tDhcg=="
-        }
-      ],
-      "notice": "The Pie SVG renderer translates D3 path rounding and arc serialization, including the 3.1.1 correction for rounded coincident endpoints of large arcs."
-    },
-    {
-      "id": "d3-sankey",
-      "name": "d3-sankey",
-      "version": "0.12.3",
-      "source": {
-        "repository": "https://github.com/d3/d3-sankey.git",
-        "ref": "v0.12.3",
-        "commit": "bb7233ea0004669878d922e55fe83084ef3cb555",
-        "path": "src/sankey.js"
-      },
-      "relationships": [
-        "modified",
-        "translated"
-      ],
-      "local_paths": [
-        "crates/merman-render-charts/src/sankey/layout.rs"
-      ],
-      "license_expression": "BSD-3-Clause",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/d3-sankey/LICENSE",
-          "sha256": "2bf785e778d67a4f5266cffcd4f2cc5bb98cde73791666e7efeb8002ba32dfa5",
-          "source_url": "https://raw.githubusercontent.com/d3/d3-sankey/bb7233ea0004669878d922e55fe83084ef3cb555/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "npm",
-          "path": "playground/package-lock.json",
-          "package_path": "node_modules/d3-sankey",
-          "version": "0.12.3",
-          "integrity": "sha512-nQhsBRmM19Ax5xEIPLMY9ZmJ/cDvd1BG3UVvt5h3WRxKg5zGRbvnteTyWAbzeSvlh3tW7ZEmq4VwR5mB3tutmQ=="
-        }
-      ],
-      "notice": "The Sankey layout translates D3's link alignment, relaxation, and collision resolution in Rust."
-    },
-    {
-      "id": "d3-shape",
-      "name": "d3-shape",
-      "version": "3.2.0",
-      "source": {
-        "repository": "https://github.com/d3/d3-shape.git",
-        "ref": "npm:d3-shape@3.2.0",
-        "commit": "8ec82658454750cfa29efb1e0ea514e3dd9b2297",
-        "path": "src/curve"
-      },
-      "relationships": [
-        "modified",
-        "translated"
-      ],
-      "local_paths": [
-        "crates/merman-render-charts/src/pie/geometry.rs",
-        "crates/merman-render-core/src/svg_edge_parity/curve.rs"
-      ],
-      "license_expression": "ISC",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/d3-shape/LICENSE",
-          "sha256": "faa682e3e430941f958d26180458f5934a62f58dac4d70ccdd15608c15d0f884",
-          "source_url": "https://raw.githubusercontent.com/d3/d3-shape/8ec82658454750cfa29efb1e0ea514e3dd9b2297/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "npm",
-          "path": "playground/package-lock.json",
-          "package_path": "node_modules/d3-shape",
-          "version": "3.2.1",
-          "integrity": "sha512-dm2o+lbKdzg9tY7GEag/dB9hcbodLfwkE/DkvqbELJXaMz0yKzWWhZqhbI7CKubukA7HnRyz0avdtvi7EPxPvw=="
-        }
-      ],
-      "notice": "The SVG parity layer translates D3 curve algorithms, including basis, natural, step, cardinal, bump, and Catmull-Rom variants. The current reference graph uses d3-shape 3.2.1, whose curve source is unchanged from this translation baseline."
-    },
-    {
-      "id": "dagre",
-      "name": "Dagre",
-      "version": "2.0.2",
-      "source": {
-        "repository": "https://github.com/dagrejs/dagre.git",
-        "ref": "v2.0.2",
-        "commit": "ba986662394f8f3ed608717194e5958f3386ce01",
-        "path": "lib"
-      },
-      "relationships": [
-        "modified",
-        "translated"
-      ],
-      "local_paths": [
-        "crates/dugong"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/dagre/LICENSE",
-          "sha256": "6a349742a6cb219d5a2fc8d0844f6d89a6efc62e20c664450d884fc7ff2d6015",
-          "source_url": "https://raw.githubusercontent.com/dagrejs/dagre/ba986662394f8f3ed608717194e5958f3386ce01/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "repository",
-          "repository_id": "dagre"
-        }
-      ],
-      "notice": "Dugong is a modified Rust translation of Dagre's directed graph layout pipeline."
-    },
-    {
-      "id": "dompurify",
-      "name": "DOMPurify",
-      "version": "3.5.1",
-      "source": {
-        "repository": "https://github.com/cure53/DOMPurify.git",
-        "ref": "3.5.1",
-        "commit": "64db587148c15e3c7be227f360e0c6d2f139e536",
-        "path": "."
-      },
-      "relationships": [
-        "generated",
-        "translated"
-      ],
-      "local_paths": [
-        "crates/merman-markup/src/generated/dompurify_defaults.rs"
-      ],
-      "license_expression": "(Apache-2.0 OR MPL-2.0)",
-      "selected_license": "Apache-2.0",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/dompurify/LICENSE",
-          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-          "source_url": "https://raw.githubusercontent.com/Cure53/DOMPurify/64db587148c15e3c7be227f360e0c6d2f139e536/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "repository",
-          "repository_id": "dompurify"
-        }
-      ],
-      "notice": "Merman selects DOMPurify's Apache-2.0 option for generated sanitizer defaults; the exact upstream Apache-2.0 license file is preserved."
-    },
-    {
-      "id": "eclipse-elk",
-      "name": "Eclipse Layout Kernel",
-      "version": "0.12.0",
-      "source": {
-        "repository": "https://github.com/eclipse-elk/elk.git",
-        "ref": "v0.12.0",
-        "commit": "323312916048544e4e594eab3303cdb0d01e2929",
-        "path": "plugins"
-      },
-      "relationships": [
-        "modified",
-        "translated"
-      ],
-      "local_paths": [
-        "crates/merman-elk-layered",
-        "crates/merman-layout-elk"
-      ],
-      "license_expression": "(EPL-2.0 OR GPL-3.0-or-later)",
-      "selected_license": "EPL-2.0",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/eclipse-elk/LICENSE.md",
-          "sha256": "22080908c4e8696d8ea137db9c51b0dd67c19a4440b3be689b9d06d397aa88fd",
-          "source_url": "https://raw.githubusercontent.com/eclipse-elk/elk/323312916048544e4e594eab3303cdb0d01e2929/LICENSE.md",
-          "source_path": "LICENSE.md",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "pinned-source",
-          "evidence": "crates/merman-elk-layered/MERMAID_12_3_DELTA.md records the historical v0.9.1 derivation at 62d5909f96fad541bc101ad52dabaece6b7eab7e and the v0.12.0 Java source comparison at 323312916048544e4e594eab3303cdb0d01e2929, with supported behavior ports checked against published elkjs@0.12.0 observations."
-        }
-      ],
-      "notice": "The merman-elk-layered crate contains modified Rust source translations of Eclipse ELK layered, Box, Force, Stress, Mr. Tree, Radial, Rectangle Packing, and SPOrE overlap-removal algorithms, including common and core layout utilities. The historical derivation is v0.9.1 at 62d5909f96fad541bc101ad52dabaece6b7eab7e. Supported behavior ports from the v0.12.0 source comparison are documented in crates/merman-elk-layered/MERMAID_12_3_DELTA.md and checked against the published elkjs@0.12.0 behavior oracle. The Java tag is a source comparison point, not a proven unique Java build input of that npm package; elkjs CI checks out Eclipse ELK master. Merman retains its EPL-2.0 selection and preserves the current source license, including its conditional GPL-3.0-or-later secondary-license option."
-    },
-    {
-      "id": "elkjs",
-      "name": "elkjs",
-      "version": "0.12.1",
-      "source": {
-        "repository": "https://github.com/kieler/elkjs.git",
-        "ref": "0.12.1",
-        "commit": "624ae90aa37110033a8af59c5ccbb292708b4317",
-        "path": "."
-      },
-      "relationships": [
-        "behavior-reference"
-      ],
-      "local_paths": [
-        "crates/merman-layout-elk",
-        "playground"
-      ],
-      "license_expression": "(EPL-2.0 OR GPL-3.0-or-later)",
-      "selected_license": "EPL-2.0",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/elkjs/LICENSE.md",
-          "sha256": "637e81f4a1b6b4079535c499fca05e238cf7605c1ff5b76d60d7da7ce96700c9",
-          "source_url": "https://raw.githubusercontent.com/kieler/elkjs/624ae90aa37110033a8af59c5ccbb292708b4317/LICENSE.md",
-          "source_path": "LICENSE.md",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "repository",
-          "repository_id": "elkjs"
-        },
-        {
-          "type": "npm",
-          "path": "playground/package-lock.json",
-          "package_path": "node_modules/elkjs",
-          "version": "0.12.1",
-          "integrity": "sha512-IhMYKHE4S2vtx0QrhBP3lYOIKDeIiJXBrdq9MGYkuB8ZHqhrBnHNfSUndjXFewrX1CPK8chwq+2NA0K0hliYuw=="
-        }
-      ],
-      "notice": "Mermaid's ELK adapter behavior is compared against the published elkjs@0.12.1 JavaScript distribution. Its source tag and npm publish gitHead identify the elkjs wrapper; the tag's CI checks out Eclipse ELK master and does not prove a unique Java source commit for the npm build. The separate Eclipse ELK v0.12.0 and v0.12.1 source comparisons and historical v0.9.1 port derivation are recorded in crates/merman-elk-layered/MERMAID_12_3_DELTA.md. Merman selects EPL-2.0 from the declared EPL-2.0 OR GPL-3.0-or-later options and preserves the exact license with its conditional secondary-license notice."
-    },
-    {
-      "id": "fmin",
-      "name": "fmin",
-      "version": "0.0.4",
-      "source": {
-        "repository": "https://github.com/benfred/fmin.git",
-        "ref": "npm:fmin@0.0.4",
-        "commit": "6b155c9f4a6ecf73ea5d71666da8e5dcd418b18b",
-        "path": "."
-      },
-      "relationships": [
-        "modified",
-        "translated"
-      ],
-      "local_paths": [
-        "crates/merman-render-charts/src/venn/solver.rs"
-      ],
-      "license_expression": "BSD-3-Clause",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/fmin/LICENSE",
-          "sha256": "e4503e78185bff178d3ee91835f082d05771da1b3a2d795f17e03a40251bab77",
-          "source_url": "https://raw.githubusercontent.com/benfred/fmin/6b155c9f4a6ecf73ea5d71666da8e5dcd418b18b/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "pinned-source",
-          "evidence": "npm fmin@0.0.4 publish gitHead"
-        }
-      ],
-      "notice": "The Venn layout kernel translates the fmin Nelder-Mead and conjugate-gradient optimization behavior."
-    },
-    {
-      "id": "graphlib",
-      "name": "Graphlib",
-      "version": "2.2.4",
-      "source": {
-        "repository": "https://github.com/dagrejs/graphlib.git",
-        "ref": "v2.2.4",
-        "commit": "380d5efa1f4ab0904539f046bdba583d14ac2add",
-        "path": "lib"
-      },
-      "relationships": [
-        "modified",
-        "translated"
-      ],
-      "local_paths": [
-        "crates/dugong-graphlib"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/graphlib/LICENSE",
-          "sha256": "6a349742a6cb219d5a2fc8d0844f6d89a6efc62e20c664450d884fc7ff2d6015",
-          "source_url": "https://raw.githubusercontent.com/dagrejs/graphlib/380d5efa1f4ab0904539f046bdba583d14ac2add/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "repository",
-          "repository_id": "graphlib"
-        }
-      ],
-      "notice": "dugong-graphlib is a modified Rust translation of the graph model used by Dagre."
-    },
-    {
-      "id": "grok-build",
-      "name": "Grok terminal Mermaid (xai-grok-markdown)",
-      "version": "0.1.0",
-      "source": {
-        "repository": "https://github.com/xai-org/grok-build",
-        "ref": "2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8",
-        "commit": "2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8",
-        "path": "crates/codegen/xai-grok-markdown/src/mermaid.rs"
-      },
-      "relationships": [
-        "behavior-reference"
-      ],
-      "local_paths": [
-        "crates/merman-ascii",
-        "crates/merman-ascii-core",
-        "crates/merman-ascii-graph",
-        "crates/merman-ascii-sequence",
-        "crates/merman-ascii-structured"
-      ],
-      "license_expression": "Apache-2.0",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/grok-build/LICENSE",
-          "sha256": "116f7778b9802e569b7fa3a532b17bd80eb13c67837def01eed093d4ea472f28",
-          "source_url": "https://raw.githubusercontent.com/xai-org/grok-build/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "repository",
-          "repository_id": "grok-build"
-        }
-      ],
-      "notice": "Grok's Apache-2.0 terminal Mermaid module is a behavior and presentation reference for terminal graph rendering. No Grok renderer, parser, test, or fixture implementation is included in distributed Merman artifacts. The separate MIT-licensed third_party/mermaid-to-svg component does not license this terminal module."
-    },
-    {
-      "id": "katex-fonts",
-      "name": "KaTeX fonts bundled by ratex-katex-fonts",
-      "version": "ratex-katex-fonts@0.1.16",
-      "source": {
-        "repository": "https://github.com/erweixin/RaTeX.git",
-        "ref": "crates.io:ratex-katex-fonts@0.1.16",
-        "commit": "9085bdd60c67d5fa1efeb1f46e9b3dcebebf7e54",
-        "path": "crates/ratex-katex-fonts/fonts"
-      },
-      "relationships": [
-        "embedded"
-      ],
-      "local_paths": [
-        "Cargo.lock",
-        "crates/merman-render-core/Cargo.toml"
-      ],
-      "license_expression": "OFL-1.1",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/katex-fonts/FONT_NOTICE.txt",
-          "sha256": "752ba9eff7a281f5ad789528ea078b46149b10e72296625108c26a94695ad03e",
-          "source_url": "https://crates.io/api/v1/crates/ratex-katex-fonts/0.1.16/download",
-          "source_path": "fonts/FONT_NOTICE.txt",
-          "role": "notice"
-        },
-        {
-          "path": "THIRD_PARTY_LICENSES/katex-fonts/OFL.txt",
-          "sha256": "f19c674290e5dc79f02e8efe16139ab56a06a7128876f5b1579ffd0db5bc897e",
-          "source_url": "https://crates.io/api/v1/crates/ratex-katex-fonts/0.1.16/download",
-          "source_path": "fonts/OFL.txt",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "cargo",
-          "path": "Cargo.lock",
-          "package": "ratex-katex-fonts",
-          "version": "0.1.16",
-          "checksum": "575eb89e2ab455fe9618b5f06d1838dff40064642d8ec454fedf14852d2ed0a3"
-        }
-      ],
-      "notice": "The RaTeX SVG backend embeds twenty KaTeX TrueType fonts; those font bytes are licensed under OFL-1.1 rather than RaTeX's MIT code license."
-    },
-    {
-      "id": "krilla",
-      "name": "Krilla",
-      "version": "0.8.2 with CID font subset naming backport",
-      "source": {
-        "repository": "https://github.com/LaurenzV/krilla",
-        "ref": "crates.io:krilla@0.8.2",
-        "commit": "3ffdf0588cf98050aad6edba51ca70162e1fb5b5",
-        "path": "crates/krilla"
-      },
-      "relationships": [
-        "copied",
-        "modified",
-        "linked"
-      ],
-      "local_paths": [
-        "vendor/krilla"
-      ],
-      "license_expression": "Apache-2.0 OR MIT",
-      "selected_license": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/krilla/LICENSE-APACHE",
-          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-          "source_url": "https://raw.githubusercontent.com/LaurenzV/krilla/3ffdf0588cf98050aad6edba51ca70162e1fb5b5/LICENSE_APACHE",
-          "source_path": "LICENSE_APACHE",
-          "role": "license"
-        },
-        {
-          "path": "THIRD_PARTY_LICENSES/krilla/LICENSE-MIT",
-          "sha256": "9d1eb142840c7acfd5511b4dd298cece3f0053f5809228906445cd8a3365592f",
-          "source_url": "https://raw.githubusercontent.com/LaurenzV/krilla/3ffdf0588cf98050aad6edba51ca70162e1fb5b5/LICENSE_MIT",
-          "source_path": "LICENSE_MIT",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "pinned-file",
-          "path": "vendor/krilla/UPSTREAM.md",
-          "sha256": "ef94bc0579909e68478bf33cd50090f3b04bbcd61864bb63220e48ad0446ab20"
-        }
-      ],
-      "notice": "Merman PDF builds link the Krilla 0.8.2 fork, which assigns distinct names to CID font subsets."
-    },
-    {
-      "id": "krilla-icc-profiles",
-      "name": "Compact ICC Profiles bundled by Krilla",
-      "version": "krilla@0.8.2",
-      "source": {
-        "repository": "https://github.com/LaurenzV/krilla",
-        "ref": "crates.io:krilla@0.8.2",
-        "commit": "3ffdf0588cf98050aad6edba51ca70162e1fb5b5",
-        "path": "crates/krilla/icc"
-      },
-      "relationships": [
-        "copied",
-        "embedded"
-      ],
-      "local_paths": [
-        "vendor/krilla/icc"
-      ],
-      "license_expression": "CC0-1.0",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/krilla/LICENSE-ICC",
-          "sha256": "469d87b5fa48f8aaf69e25f4fcac3a309c97dbb7d561b917638abdb640e004d9",
-          "source_url": "https://raw.githubusercontent.com/LaurenzV/krilla/3ffdf0588cf98050aad6edba51ca70162e1fb5b5/crates/krilla/icc/LICENSE",
-          "source_path": "crates/krilla/icc/LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "pinned-file",
-          "path": "vendor/krilla/UPSTREAM.md",
-          "sha256": "ef94bc0579909e68478bf33cd50090f3b04bbcd61864bb63220e48ad0446ab20"
-        }
-      ],
-      "notice": "Krilla includes Compact ICC Profiles for grayscale and RGB PDF output, distributed under CC0-1.0."
-    },
-    {
-      "id": "krilla-svg",
-      "name": "krilla-svg",
-      "version": "0.8.1 with shared font instance support",
-      "source": {
-        "repository": "https://github.com/LaurenzV/krilla",
-        "ref": "crates.io:krilla-svg@0.8.1",
-        "commit": "3ffdf0588cf98050aad6edba51ca70162e1fb5b5",
-        "path": "crates/krilla-svg"
-      },
-      "relationships": [
-        "copied",
-        "modified",
-        "linked"
-      ],
-      "local_paths": [
-        "vendor/krilla-svg"
-      ],
-      "license_expression": "Apache-2.0 OR MIT",
-      "selected_license": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/krilla/LICENSE-APACHE",
-          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-          "source_url": "https://raw.githubusercontent.com/LaurenzV/krilla/3ffdf0588cf98050aad6edba51ca70162e1fb5b5/LICENSE_APACHE",
-          "source_path": "LICENSE_APACHE",
-          "role": "license"
-        },
-        {
-          "path": "THIRD_PARTY_LICENSES/krilla/LICENSE-MIT",
-          "sha256": "9d1eb142840c7acfd5511b4dd298cece3f0053f5809228906445cd8a3365592f",
-          "source_url": "https://raw.githubusercontent.com/LaurenzV/krilla/3ffdf0588cf98050aad6edba51ca70162e1fb5b5/LICENSE_MIT",
-          "source_path": "LICENSE_MIT",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "pinned-file",
-          "path": "vendor/krilla-svg/UPSTREAM.md",
-          "sha256": "5f9ef60fd5c88bdf8df8a06b61b46342f8305c49825cefcb7b9d73e31f7c5fbe"
-        }
-      ],
-      "notice": "The Merman PDF adapter consumes the same SVG tree and resolved font instances as the rasterizer."
-    },
-    {
-      "id": "layout-base-v1",
-      "name": "layout-base 1.x",
-      "version": "1.0.2",
-      "source": {
-        "repository": "https://github.com/iVis-at-Bilkent/layout-base.git",
-        "ref": "v1.0.2",
-        "commit": "836898aa4a88e2794774997d7128b383108a3d5a",
-        "path": "."
-      },
-      "relationships": [
-        "modified",
-        "translated"
-      ],
-      "local_paths": [
-        "crates/manatee"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/layout-base-v1/LICENSE",
-          "sha256": "eabb762d8a95109a39c9be3247325529a5239a7aca327d909c3ccdc41f3a06bf",
-          "source_url": "https://raw.githubusercontent.com/iVis-at-Bilkent/layout-base/836898aa4a88e2794774997d7128b383108a3d5a/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "repository",
-          "repository_id": "layout-base"
-        }
-      ],
-      "notice": "Manatee translates shared layout-base geometry, graph, and force-layout primitives from this baseline."
-    },
-    {
-      "id": "layout-base-v2",
-      "name": "layout-base 2.x",
-      "version": "2.0.1",
-      "source": {
-        "repository": "https://github.com/iVis-at-Bilkent/layout-base.git",
-        "ref": "v2.0.1",
-        "commit": "3f7549940feef31416cc35ef8256282ebc4d1ecd",
-        "path": "."
-      },
-      "relationships": [
-        "modified",
-        "translated"
-      ],
-      "local_paths": [
-        "crates/manatee"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/layout-base-v2/LICENSE",
-          "sha256": "eabb762d8a95109a39c9be3247325529a5239a7aca327d909c3ccdc41f3a06bf",
-          "source_url": "https://raw.githubusercontent.com/iVis-at-Bilkent/layout-base/3f7549940feef31416cc35ef8256282ebc4d1ecd/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "repository",
-          "repository_id": "layout-base-v2"
-        }
-      ],
-      "notice": "Manatee also follows the newer layout-base behavior selected by the FCoSE dependency graph."
-    },
-    {
-      "id": "mermaid",
-      "name": "Mermaid",
-      "version": "12.4.1",
-      "source": {
-        "repository": "https://github.com/mermaid-js/mermaid.git",
-        "ref": "mermaid@12.4.1",
-        "commit": "9667c1be1b0735890aa3d2663b4bc3a9cd5be613",
-        "path": "packages/mermaid"
-      },
-      "relationships": [
-        "behavior-reference",
-        "copied",
-        "fixtures",
-        "generated",
-        "modified",
-        "translated"
-      ],
-      "local_paths": [
-        "crates/merman-core/src",
-        "crates/merman-core-flow/src",
-        "crates/merman-core-graph/src",
-        "crates/merman-core-preprocess/src",
-        "crates/merman-core-sequence/src",
-        "crates/merman-core-structured/src",
-        "crates/merman-model/src",
-        "crates/merman-markup/src",
-        "crates/merman-render/src",
-        "crates/merman-render-charts/src",
-        "crates/merman-render-core/src",
-        "crates/merman-render-flow/src",
-        "crates/merman-render-graph/src",
-        "crates/merman-render-sequence/src",
-        "crates/merman-render-structured/src",
-        "fixtures"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/mermaid/LICENSE",
-          "sha256": "ec9fb67dcb25eccc416ed56e1aab819222c805a2a4bfe4cb19e7556bf2ffde80",
-          "source_url": "https://raw.githubusercontent.com/mermaid-js/mermaid/9667c1be1b0735890aa3d2663b4bc3a9cd5be613/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "repository",
-          "repository_id": "mermaid"
-        }
-      ],
-      "notice": "Merman independently implements Mermaid-compatible behavior while translating selected algorithms, generating defaults, copying architecture icon data, and retaining upstream fixtures and snapshots."
-    },
-    {
-      "id": "mermaid-ascii",
-      "name": "mermaid-ascii",
-      "version": "git-6fffb8e",
-      "source": {
-        "repository": "https://github.com/AlexanderGrooff/mermaid-ascii",
-        "ref": "master",
-        "commit": "6fffb8e2714acab2c4cb41c78894fabbc62cee56",
-        "path": "."
-      },
-      "relationships": [
-        "fixtures",
-        "modified",
-        "translated"
-      ],
-      "local_paths": [
-        "crates/merman-ascii",
-        "crates/merman-ascii-core",
-        "crates/merman-ascii-graph",
-        "crates/merman-ascii-sequence",
-        "crates/merman-ascii-structured",
-        "crates/merman-ascii/tests/testdata/mermaid-ascii"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/mermaid-ascii/LICENSE",
-          "sha256": "2568bfc33918af28d45f8ba672c93c8fbdcdfbc430b8ba86228b8ea1c2469b31",
-          "source_url": "https://raw.githubusercontent.com/AlexanderGrooff/mermaid-ascii/6fffb8e2714acab2c4cb41c78894fabbc62cee56/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "repository",
-          "repository_id": "mermaid-ascii"
-        }
-      ],
-      "notice": "The ASCII renderer translates algorithms and retains a documented set of copied upstream fixtures from this source."
-    },
-    {
-      "id": "mermaid-rs-renderer",
-      "name": "mermaid-rs-renderer",
-      "version": "0.2.0",
-      "source": {
-        "repository": "https://github.com/1jehuang/mermaid-rs-renderer",
-        "ref": "master",
-        "commit": "859253415e69dce28bd65cd5a7c1d1ae8b39f4a1",
-        "path": "."
-      },
-      "relationships": [
-        "behavior-reference"
-      ],
-      "local_paths": [
-        "crates/merman-ascii",
-        "crates/merman-ascii-core",
-        "crates/merman-ascii-graph",
-        "crates/merman-ascii-sequence",
-        "crates/merman-ascii-structured"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/mermaid-rs-renderer/LICENSE",
-          "sha256": "57ed7943c34463678a150769d4a4f6c95d2a190fe2c1977f74bc883492c94b86",
-          "source_url": "https://raw.githubusercontent.com/1jehuang/mermaid-rs-renderer/859253415e69dce28bd65cd5a7c1d1ae8b39f4a1/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "repository",
-          "repository_id": "mermaid-rs-renderer"
-        }
-      ],
-      "notice": "This Rust renderer is retained as an ASCII and headless rendering behavior reference."
-    },
-    {
-      "id": "non-layered-tidy-tree-layout",
-      "name": "non-layered-tidy-tree-layout",
-      "version": "2.0.2",
-      "source": {
-        "repository": "https://github.com/stetrevor/non-layered-tidy-tree-layout.git",
-        "ref": "v2.0.2",
-        "commit": "63852fb7646eb079ce0e1976044d54545de273e8",
-        "path": "src"
-      },
-      "relationships": [
-        "modified",
-        "translated"
-      ],
-      "local_paths": [
-        "crates/merman-render-graph/src/mindmap/tidy_tree.rs"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/non-layered-tidy-tree-layout/LICENSE",
-          "sha256": "9e618475934f16f1966a1f47cacea53ec0e8fbf7cb0054a5063b9446794a25df",
-          "source_url": "https://raw.githubusercontent.com/stetrevor/non-layered-tidy-tree-layout/63852fb7646eb079ce0e1976044d54545de273e8/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "repository",
-          "repository_id": "non-layered-tidy-tree-layout"
-        }
-      ],
-      "notice": "Merman's Mindmap tidy-tree layout is a modified Rust translation of the non-layered tidy-tree contour and threading algorithm bundled by Mermaid's tidy-tree adapter."
-    },
-    {
-      "id": "ratex",
-      "name": "RaTeX",
-      "version": "0.1.16",
-      "source": {
-        "repository": "https://github.com/erweixin/RaTeX.git",
-        "ref": "crates.io:ratex-*@0.1.16",
-        "commit": "9085bdd60c67d5fa1efeb1f46e9b3dcebebf7e54",
-        "path": "crates"
-      },
-      "relationships": [
-        "linked"
-      ],
-      "local_paths": [
-        "Cargo.lock",
-        "crates/merman-render-core/src/math/prepared.rs"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/ratex/LICENSE",
-          "sha256": "f65e10eaa978c50a58c5e792110b4be5014b865edcb2ade49076bfcc98fa92b0",
-          "source_url": "https://raw.githubusercontent.com/erweixin/RaTeX/9085bdd60c67d5fa1efeb1f46e9b3dcebebf7e54/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        },
-        {
-          "path": "THIRD_PARTY_LICENSES/ratex/THIRD_PARTY_NOTICES.txt",
-          "sha256": "e3cf753ddd8012543a3297b62b4cf5450db1d5a3ae7ddd7afae593db927c2980",
-          "source_url": "https://raw.githubusercontent.com/erweixin/RaTeX/9085bdd60c67d5fa1efeb1f46e9b3dcebebf7e54/THIRD_PARTY_NOTICES.txt",
-          "source_path": "THIRD_PARTY_NOTICES.txt",
-          "role": "notice"
-        }
-      ],
-      "locks": [
-        {
-          "type": "cargo",
-          "path": "Cargo.lock",
-          "package": "ratex-font",
-          "version": "0.1.16",
-          "checksum": "1c3599bafdf0e0637d1bb9cf97c01528eaa46fab0c6810c3959c2da5f66b2242"
-        },
-        {
-          "type": "cargo",
-          "path": "Cargo.lock",
-          "package": "ratex-font-loader",
-          "version": "0.1.16",
-          "checksum": "81c91c7c9f70754d505f1073e79531ebc3cdc7d9b77e2e8709b59cd7ba9b8995"
-        },
-        {
-          "type": "cargo",
-          "path": "Cargo.lock",
-          "package": "ratex-katex-fonts",
-          "version": "0.1.16",
-          "checksum": "575eb89e2ab455fe9618b5f06d1838dff40064642d8ec454fedf14852d2ed0a3"
-        },
-        {
-          "type": "cargo",
-          "path": "Cargo.lock",
-          "package": "ratex-layout",
-          "version": "0.1.16",
-          "checksum": "667f0b07c558d07d77c53208d90a5bd1918cbe5f76c1c36f3547bf08bc3d625a"
-        },
-        {
-          "type": "cargo",
-          "path": "Cargo.lock",
-          "package": "ratex-lexer",
-          "version": "0.1.16",
-          "checksum": "1d0fb77ea76a6f650f382f9660949cddc8afd695901f1c9293f92175a3d9e62f"
-        },
-        {
-          "type": "cargo",
-          "path": "Cargo.lock",
-          "package": "ratex-parser",
-          "version": "0.1.16",
-          "checksum": "1dbc57077b89566bde9fc17f468b83d6b17df90930874f8a3d0e7ef988f1ae9c"
-        },
-        {
-          "type": "cargo",
-          "path": "Cargo.lock",
-          "package": "ratex-svg",
-          "version": "0.1.16",
-          "checksum": "e4b27a22f977b0a1bd63d0e24f5b2d94d45baad4ae4e5534a1cd03835cb84561"
-        },
-        {
-          "type": "cargo",
-          "path": "Cargo.lock",
-          "package": "ratex-types",
-          "version": "0.1.16",
-          "checksum": "74b856c4a2c1d4b9669a10f03b207f97e16a53119bf607501732b97b5c87007f"
-        },
-        {
-          "type": "cargo",
-          "path": "Cargo.lock",
-          "package": "ratex-unicode-font",
-          "version": "0.1.16",
-          "checksum": "3b6ff8cf7f5e091b741bad835485932287f47edbdff21bed6b1b6f575ac1bd72"
-        }
-      ],
-      "notice": "Optional math rendering links the RaTeX 0.1.16 crate family; its separately licensed embedded fonts are recorded as their own component."
-    },
-    {
-      "id": "resvg",
-      "name": "resvg",
-      "version": "0.50.0 with Merman usvg integration",
-      "source": {
-        "repository": "https://github.com/linebender/resvg",
-        "ref": "v0.50.0",
-        "commit": "5bdbae64eefadc4bf0caa56dcf91702037929086",
-        "path": "crates/resvg"
-      },
-      "relationships": [
-        "copied",
-        "modified",
-        "linked"
-      ],
-      "local_paths": [
-        "vendor/resvg"
-      ],
-      "license_expression": "Apache-2.0 OR MIT",
-      "selected_license": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/usvg/LICENSE-APACHE",
-          "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
-          "source_url": "https://raw.githubusercontent.com/linebender/resvg/5bdbae64eefadc4bf0caa56dcf91702037929086/crates/resvg/LICENSE-APACHE",
-          "source_path": "crates/resvg/LICENSE-APACHE",
-          "role": "license"
-        },
-        {
-          "path": "THIRD_PARTY_LICENSES/usvg/LICENSE-MIT",
-          "sha256": "f5d934dc281b44e0003ee461ac740b18b6629a454decd872c774d34e4ee0b21d",
-          "source_url": "https://raw.githubusercontent.com/linebender/resvg/5bdbae64eefadc4bf0caa56dcf91702037929086/crates/resvg/LICENSE-MIT",
-          "source_path": "crates/resvg/LICENSE-MIT",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "pinned-file",
-          "path": "vendor/resvg/UPSTREAM.md",
-          "sha256": "ba2956c7f3aa593e13594b54658ac51e7c999bd19fe4837b4b0ff6fbc7608457"
-        }
-      ],
-      "notice": "The Merman SVG rasterizer links the Merman usvg fork to share SVG tree and font identities."
-    },
-    {
-      "id": "resvg-iir-blur",
-      "name": "Pascal Getreuer's Gaussian convolution in resvg",
-      "version": "gaussian_20131215, as adapted in resvg 0.50.0",
-      "source": {
-        "repository": "https://github.com/linebender/resvg",
-        "ref": "v0.50.0",
-        "commit": "5bdbae64eefadc4bf0caa56dcf91702037929086",
-        "path": "crates/resvg/src/filter/iir_blur.rs"
-      },
-      "relationships": [
-        "copied",
-        "modified",
-        "linked"
-      ],
-      "local_paths": [
-        "vendor/resvg/src/filter/iir_blur.rs"
-      ],
-      "license_expression": "BSD-2-Clause",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/resvg-iir-blur/LICENSE",
-          "sha256": "a9371cfa1c4d8146817a501ef944663b8a40ee684f767b21ccb1c7047ac7cf00",
-          "source_url": "https://www.ipol.im/pub/art/2013/87/gaussian_20131215.tgz",
-          "source_path": "gaussian_20131215/BSD_simplified.txt",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "pinned-file",
-          "path": "vendor/resvg/LICENSE-BSD-2-Clause",
-          "sha256": "a9371cfa1c4d8146817a501ef944663b8a40ee684f767b21ccb1c7047ac7cf00"
-        }
-      ],
-      "notice": "The resvg IIR Gaussian blur credits Pascal Getreuer's Simplified BSD implementation. The copyright notice from `gaussian_conv_am.c` and the license from `BSD_simplified.txt` come from the [original Gaussian convolution source archive](https://www.ipol.im/pub/art/2013/87/gaussian_20131215.tgz)."
-    },
-    {
-      "id": "rough-rs",
-      "name": "rough-rs roughr",
-      "version": "0.12.0",
-      "source": {
-        "repository": "https://github.com/orhanbalci/rough-rs.git",
-        "ref": "roughr@0.12.0",
-        "commit": "b1c2d96c944da4e74275aa09892be14e2d54445a",
-        "path": "roughr"
-      },
-      "relationships": [
-        "copied",
-        "modified"
-      ],
-      "local_paths": [
-        "crates/roughr"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/rough-rs/LICENSE",
-          "sha256": "0bef4264af5b4af4de4b01700f27afb7bdaf7498949692ff272ebf24489b0531",
-          "source_url": "https://raw.githubusercontent.com/orhanbalci/rough-rs/b1c2d96c944da4e74275aa09892be14e2d54445a/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "pinned-source",
-          "evidence": "roughr@0.12.0 peeled Git tag and the original local fork commit"
-        }
-      ],
-      "notice": "roughr-merman is a modified in-tree fork of the rough-rs roughr crate."
-    },
-    {
-      "id": "roughjs",
-      "name": "Rough.js",
-      "version": "4.6.6",
-      "source": {
-        "repository": "https://github.com/pshihn/rough.git",
-        "ref": "npm:roughjs@4.6.6",
-        "commit": "56a2762171b1294d643501e8d14f120db6b27bd7",
-        "path": "src"
-      },
-      "relationships": [
-        "behavior-reference",
-        "translated"
-      ],
-      "local_paths": [
-        "crates/roughr"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/roughjs/LICENSE",
-          "sha256": "dca9a392272606ac748ac0976a2a1133f14eef841c27beaa51a844d53c56a09d",
-          "source_url": "https://raw.githubusercontent.com/pshihn/rough/56a2762171b1294d643501e8d14f120db6b27bd7/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "npm",
-          "path": "playground/package-lock.json",
-          "package_path": "node_modules/roughjs",
-          "version": "4.6.6",
-          "integrity": "sha512-ZUz/69+SYpFN/g/lUlo2FXcIjRkSu3nDarreVdGGndHEBJ6cXPdKguS8JGxwj5HA5xIbVKSmLgr5b3AWxtRfvQ=="
-        }
-      ],
-      "notice": "The roughr fork aligns its randomization and drawing-operation semantics with Rough.js as used by Mermaid."
-    },
-    {
-      "id": "sdk-cousine",
-      "name": "Cousine SDK fallback fonts",
-      "version": "google-fonts@62e55e586fc0c29d428ee47b7c359cd33143f93d",
-      "source": {
-        "repository": "https://github.com/google/fonts.git",
-        "ref": "62e55e586fc0c29d428ee47b7c359cd33143f93d",
-        "commit": "62e55e586fc0c29d428ee47b7c359cd33143f93d",
-        "path": "ofl/cousine"
-      },
-      "relationships": [
-        "embedded"
-      ],
-      "local_paths": [
-        "crates/merman-export/assets/fonts"
-      ],
-      "license_expression": "OFL-1.1",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/sdk-cousine/OFL.txt",
-          "sha256": "b81c4d4dc0a9f72c9155e78187316e016e2012a8102468804173dc61468b906d",
-          "source_url": "https://raw.githubusercontent.com/google/fonts/62e55e586fc0c29d428ee47b7c359cd33143f93d/ofl/cousine/OFL.txt",
-          "source_path": "ofl/cousine/OFL.txt",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "pinned-source",
-          "evidence": "crates/merman-export/assets/fonts/manifest.json"
-        }
-      ],
-      "notice": "The optional bundled-fonts capability embeds unmodified Cousine Regular, Bold and Italic under OFL-1.1. The runtime font manifest pins source identity and exact bytes."
-    },
-    {
-      "id": "sanitize-url",
-      "name": "sanitize-url",
-      "version": "7.1.2",
-      "source": {
-        "repository": "https://github.com/braintree/sanitize-url.git",
-        "ref": "v7.1.2",
-        "commit": "206cb8b942b10dad28dd3d31db3bf39e3fcdd7aa",
-        "path": "src"
-      },
-      "relationships": [
-        "modified",
-        "translated"
-      ],
-      "local_paths": [
-        "crates/merman-markup/src/url.rs"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/sanitize-url/LICENSE",
-          "sha256": "0984740e0c3d725c8044dec7edcefe1dbce180ef5a7bc710c251e19607000158",
-          "source_url": "https://raw.githubusercontent.com/braintree/sanitize-url/206cb8b942b10dad28dd3d31db3bf39e3fcdd7aa/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "repository",
-          "repository_id": "sanitize-url"
-        }
-      ],
-      "notice": "Merman's URL sanitization behavior is a source-backed Rust translation of sanitize-url."
-    },
-    {
-      "id": "unicode-linebreak",
-      "name": "unicode-linebreak",
-      "version": "0.1.5",
-      "source": {
-        "repository": "https://github.com/axelf4/unicode-linebreak",
-        "ref": "v0.1.5",
-        "commit": "829adeed3c07ed160c1c721b61806eb902a4c1f0",
-        "path": "."
-      },
-      "relationships": [
-        "copied",
-        "modified"
-      ],
-      "local_paths": [
-        "crates/merman-unicode-linebreak"
-      ],
-      "license_expression": "Apache-2.0",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/unicode-linebreak/LICENSE",
-          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
-          "source_url": "https://raw.githubusercontent.com/axelf4/unicode-linebreak/829adeed3c07ed160c1c721b61806eb902a4c1f0/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "pinned-file",
-          "path": "crates/merman-unicode-linebreak/UPSTREAM.json",
-          "sha256": "4eaeabeaf071ea342cbc92ddac9f2d255adb13c76dbda640c7a97d0ad5028874"
-        },
-        {
-          "type": "pinned-file",
-          "path": "crates/merman-unicode-linebreak/src/shared.rs",
-          "sha256": "e0c98ea10f78491f567e2a18bcb41b3f0ae01ce587d8b3a16ce0dc1097919109"
-        },
-        {
-          "type": "pinned-file",
-          "path": "crates/merman-unicode-linebreak/src/tables.rs",
-          "sha256": "1821b437dfb31164ce8180af3937ca42270f1edf963a2d2e41cbaaf999553c94"
-        },
-        {
-          "type": "pinned-file",
-          "path": "crates/merman-unicode-linebreak/LICENSE",
-          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
-        }
-      ],
-      "notice": "merman-unicode-linebreak is an Apache-2.0 fork of unicode-linebreak 0.1.5, preserving its published Unicode 15.0 generated tables and extending character iteration for cooperative cancellation. UPSTREAM.json records the exact v0.1.5 Git revision and crates.io archive SHA-256 3b09c83c3c29d37506a3e260c08c03743a6bb66a9cd432c6934ab501a190571f."
-    },
-    {
-      "id": "venn-js",
-      "name": "@upsetjs/venn.js",
-      "version": "2.0.0",
-      "source": {
-        "repository": "https://github.com/upsetjs/venn.js.git",
-        "ref": "v2.0.0",
-        "commit": "350c835aab4a92a7570963c28f725cf9f6e5f258",
-        "path": "src"
-      },
-      "relationships": [
-        "modified",
-        "translated"
-      ],
-      "local_paths": [
-        "crates/merman-render-charts/src/venn/solver.rs",
-        "crates/merman-render-charts/src/venn/theme/css_binding.rs"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/venn-js/LICENSE",
-          "sha256": "6a3508febf2cfccfee96597394543a6154a4bb0b1f91f28404be42c09e9fcb54",
-          "source_url": "https://raw.githubusercontent.com/upsetjs/venn.js/350c835aab4a92a7570963c28f725cf9f6e5f258/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "npm",
-          "path": "playground/package-lock.json",
-          "package_path": "node_modules/@upsetjs/venn.js",
-          "version": "2.0.0",
-          "integrity": "sha512-WbBhLrooyePuQ1VZxrJjtLvTc4NVfpOyKx0sKqioq9bX1C1m7Jgykkn8gLrtwumBioXIqam8DLxp88Adbue6Hw=="
-        }
-      ],
-      "notice": "The Venn family uses a modified Rust translation of the venn.js geometry and layout kernel."
-    },
-    {
-      "id": "wasm-minimal-protocol",
-      "name": "wasm-minimal-protocol",
-      "version": "0.2.1",
-      "source": {
-        "repository": "https://github.com/typst-community/wasm-minimal-protocol.git",
-        "ref": "wasm-minimal-protocol-0.2.1",
-        "commit": "b595eb790d9926dd91afc37d98c2e1fd3102cb2a",
-        "path": "crates/macro"
-      },
-      "relationships": [
-        "linked"
-      ],
-      "local_paths": [
-        "Cargo.lock",
-        "crates/merman-typst-plugin"
-      ],
-      "license_expression": "Unlicense",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/wasm-minimal-protocol/LICENSE",
-          "sha256": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
-          "source_url": "https://raw.githubusercontent.com/typst-community/wasm-minimal-protocol/b595eb790d9926dd91afc37d98c2e1fd3102cb2a/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "cargo",
-          "path": "Cargo.lock",
-          "package": "wasm-minimal-protocol",
-          "version": "0.2.1",
-          "checksum": "3a68dc57cf1a4c4e99a8dbe5a7d76f37bfd7db89860b6797c027027acf6da50a"
-        }
-      ],
-      "notice": "The Typst WASM transport links wasm-minimal-protocol; its upstream license file is the Unlicense text."
-    },
-    {
-      "id": "tree-sitter-generator",
-      "name": "Tree-sitter",
-      "version": "0.27.2",
-      "source": {
-        "repository": "https://github.com/tree-sitter/tree-sitter.git",
-        "ref": "v0.27.2",
-        "commit": "3fb7be49145acfb07e33b61ed5689e2b6771b2e9",
-        "path": "."
-      },
-      "relationships": [
-        "copied",
-        "generated"
-      ],
-      "local_paths": [
-        "distribution/tree-sitter-mermaid"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/tree-sitter/LICENSE",
-          "sha256": "c5cfb43042b6b72045f4ba997834d0a7786d2793d91680868b5815b39f14fc78",
-          "source_url": "https://raw.githubusercontent.com/tree-sitter/tree-sitter/3fb7be49145acfb07e33b61ed5689e2b6771b2e9/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "repository",
-          "repository_id": "tree-sitter"
-        }
-      ],
-      "notice": "The language package uses the pinned generator and copies its generated support headers."
-    },
-    {
-      "id": "tree-sitter-templates",
-      "name": "Tree-sitter binding templates",
-      "version": "0.26.12",
-      "source": {
-        "repository": "https://github.com/tree-sitter/tree-sitter.git",
-        "ref": "v0.26.12",
-        "commit": "808e4b1fc06e269a107c4bd8bd936cc6fde18b00",
-        "path": "."
-      },
-      "relationships": [
-        "copied",
-        "modified"
-      ],
-      "local_paths": [
-        "distribution/tree-sitter-mermaid"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/tree-sitter/LICENSE",
-          "sha256": "c5cfb43042b6b72045f4ba997834d0a7786d2793d91680868b5815b39f14fc78",
-          "source_url": "https://raw.githubusercontent.com/tree-sitter/tree-sitter/808e4b1fc06e269a107c4bd8bd936cc6fde18b00/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "repository",
-          "repository_id": "tree-sitter-templates"
-        }
-      ],
-      "notice": "The language package retains modified C, Rust, and Node binding templates and the WASM build helper from Tree-sitter 0.26.12."
-    },
-    {
-      "id": "tree-sitter-mermaid-mermaid-baseline",
-      "name": "Mermaid (tree-sitter-mermaid baseline)",
-      "version": "11.16.1",
-      "source": {
-        "repository": "https://github.com/mermaid-js/mermaid.git",
-        "ref": "mermaid@11.16.1",
-        "commit": "7ecca0cd7f1658ef74f4e7e91f925724ef403bbf",
-        "path": "packages/mermaid"
-      },
-      "relationships": [
-        "behavior-reference",
-        "fixtures",
-        "translated"
-      ],
-      "local_paths": [
-        "distribution/tree-sitter-mermaid"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/mermaid/LICENSE",
-          "sha256": "ec9fb67dcb25eccc416ed56e1aab819222c805a2a4bfe4cb19e7556bf2ffde80",
-          "source_url": "https://raw.githubusercontent.com/mermaid-js/mermaid/7ecca0cd7f1658ef74f4e7e91f925724ef403bbf/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "pinned-file",
-          "path": "distribution/tree-sitter-mermaid/metadata/provenance.json",
-          "sha256": "113d3510e5ca70b259d36a0c6a8786d84d9f390987cfa749bcbaf874bf4a7d3b"
-        },
-        {
-          "type": "pinned-file",
-          "path": "distribution/tree-sitter-mermaid/metadata/derivations.json",
-          "sha256": "84de9f753fc4dfce6c6e19851652c46515190ef37d9ec931339ce20f92e317ab"
-        },
-        {
-          "type": "pinned-file",
-          "path": "distribution/tree-sitter-mermaid/test/fixtures/family-roots.json",
-          "sha256": "f01908fa91e368a074cba098296b595e283bb39df946c50038748606d656333d"
-        }
-      ],
-      "notice": "The language package retains the exact Mermaid 11.16.1 syntax baseline for its original 35 diagram families and their representative fixtures. Agentflow and Usecase additions are attributed separately to Mermaid 12.0.0; this component intentionally does not move with the repository baseline."
-    },
-    {
-      "id": "tree-sitter-mermaid-mermaid-12-new-families",
-      "name": "Mermaid (tree-sitter-mermaid Agentflow and Usecase additions)",
-      "version": "12.0.0",
-      "source": {
-        "repository": "https://github.com/mermaid-js/mermaid.git",
-        "ref": "mermaid@12.0.0",
-        "commit": "98a0945418c76238f15df2afaddbba4272656c3b",
-        "path": "packages/mermaid"
-      },
-      "relationships": [
-        "behavior-reference",
-        "fixtures",
-        "translated"
-      ],
-      "local_paths": [
-        "distribution/tree-sitter-mermaid/grammar/families/agentflow.js",
-        "distribution/tree-sitter-mermaid/grammar/families/usecase.js",
-        "distribution/tree-sitter-mermaid/test/corpus/families/agentflow.txt",
-        "distribution/tree-sitter-mermaid/test/corpus/families/usecase.txt",
-        "distribution/tree-sitter-mermaid/test/fixtures/family-roots.json"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/mermaid/LICENSE",
-          "sha256": "ec9fb67dcb25eccc416ed56e1aab819222c805a2a4bfe4cb19e7556bf2ffde80",
-          "source_url": "https://raw.githubusercontent.com/mermaid-js/mermaid/98a0945418c76238f15df2afaddbba4272656c3b/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "pinned-file",
-          "path": "distribution/tree-sitter-mermaid/metadata/provenance.json",
-          "sha256": "113d3510e5ca70b259d36a0c6a8786d84d9f390987cfa749bcbaf874bf4a7d3b"
-        },
-        {
-          "type": "pinned-file",
-          "path": "distribution/tree-sitter-mermaid/metadata/derivations.json",
-          "sha256": "84de9f753fc4dfce6c6e19851652c46515190ef37d9ec931339ce20f92e317ab"
-        },
-        {
-          "type": "pinned-file",
-          "path": "distribution/tree-sitter-mermaid/test/fixtures/family-roots.json",
-          "sha256": "f01908fa91e368a074cba098296b595e283bb39df946c50038748606d656333d"
-        }
-      ],
-      "notice": "The language package translates Agentflow and Usecase syntax from the pinned Mermaid 12.0.0 source and carries source-backed editor corpus cases. Existing diagram-family derivations retain their separately recorded Mermaid 11.16.1 source identity."
-    },
-    {
-      "id": "tree-sitter-mermaid-zenuml-baseline",
-      "name": "ZenUML Core (tree-sitter-mermaid baseline)",
-      "version": "3.50.1",
-      "source": {
-        "repository": "https://github.com/mermaid-js/zenuml-core.git",
-        "ref": "v3.50.1",
-        "commit": "38404ccc14243ed54ab45b804b2eb6f2ca73af36",
-        "path": "."
-      },
-      "relationships": [
-        "behavior-reference",
-        "fixtures",
-        "translated"
-      ],
-      "local_paths": [
-        "distribution/tree-sitter-mermaid"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/zenuml-core/LICENSE",
-          "sha256": "d4a77cbf1dc0975cd4be7266972dc6d3a6c6d68d43235384d6e4b6f12934e978",
-          "source_url": "https://raw.githubusercontent.com/mermaid-js/zenuml-core/38404ccc14243ed54ab45b804b2eb6f2ca73af36/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "pinned-file",
-          "path": "distribution/tree-sitter-mermaid/metadata/provenance.json",
-          "sha256": "113d3510e5ca70b259d36a0c6a8786d84d9f390987cfa749bcbaf874bf4a7d3b"
-        },
-        {
-          "type": "pinned-file",
-          "path": "distribution/tree-sitter-mermaid/metadata/derivations.json",
-          "sha256": "84de9f753fc4dfce6c6e19851652c46515190ef37d9ec931339ce20f92e317ab"
-        },
-        {
-          "type": "pinned-file",
-          "path": "distribution/tree-sitter-mermaid/test/fixtures/family-roots.json",
-          "sha256": "f01908fa91e368a074cba098296b595e283bb39df946c50038748606d656333d"
-        }
-      ],
-      "notice": "The language package follows the exact ZenUML Core 3.50.1 companion baseline and carries its representative wrapper fixture; this component intentionally does not move with the repository baseline."
-    },
-    {
-      "id": "monaqa-tree-sitter-mermaid",
-      "name": "monaqa/tree-sitter-mermaid",
-      "version": "0.0.2",
-      "source": {
-        "repository": "https://github.com/monaqa/tree-sitter-mermaid.git",
-        "ref": "master",
-        "commit": "90ae195b31933ceb9d079abfa8a3ad0a36fee4cc",
-        "path": "."
-      },
-      "relationships": [
-        "behavior-reference"
-      ],
-      "local_paths": [
-        "distribution/tree-sitter-mermaid"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/tree-sitter-mermaid-monaqa/LICENSE",
-          "sha256": "40e46efcec726e70cc95c553ac377674f0a5d2eec6089483ba237af7dae4c54c",
-          "source_url": "https://raw.githubusercontent.com/monaqa/tree-sitter-mermaid/90ae195b31933ceb9d079abfa8a3ad0a36fee4cc/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "repository",
-          "repository_id": "monaqa-tree-sitter-mermaid"
-        }
-      ],
-      "notice": "The language package uses this grammar as the fixed downstream editor compatibility reference; it is not the public CST schema authority."
-    },
-    {
-      "id": "pappasam-tree-sitter-mermaid",
-      "name": "pappasam/tree-sitter-mermaid",
-      "version": "0.1.0",
-      "source": {
-        "repository": "https://github.com/pappasam/tree-sitter-mermaid.git",
-        "ref": "main",
-        "commit": "1a11e2d8cf11afcfdb768f537c1a9bde294c24f9",
-        "path": "."
-      },
-      "relationships": [
-        "behavior-reference",
-        "modified"
-      ],
-      "local_paths": [
-        "distribution/tree-sitter-mermaid"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/tree-sitter-mermaid-pappasam/LICENSE",
-          "sha256": "66f5a051ab96d2bb3ecccf32f6db1d97245dfcee2f0563de3e3267e827717061",
-          "source_url": "https://raw.githubusercontent.com/pappasam/tree-sitter-mermaid/1a11e2d8cf11afcfdb768f537c1a9bde294c24f9/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "repository",
-          "repository_id": "pappasam-tree-sitter-mermaid"
-        },
-        {
-          "type": "pinned-file",
-          "path": "distribution/tree-sitter-mermaid/metadata/derivations.json",
-          "sha256": "84de9f753fc4dfce6c6e19851652c46515190ef37d9ec931339ce20f92e317ab"
-        }
-      ],
-      "notice": "The language package modifies selected grammar helpers and Flowchart/Mindmap seeds; metadata/derivations.json records each local path and source range."
-    },
-    {
-      "id": "singularity-tree-sitter-mermaid",
-      "name": "singularity-parser-mermaid",
-      "version": "0.9.1",
-      "source": {
-        "repository": "https://github.com/singularity-ng/singularity-parser-mermaid.git",
-        "ref": "main",
-        "commit": "f5ac2752fbf0f74f9c836014b87e511303d2abae",
-        "path": "."
-      },
-      "relationships": [
-        "behavior-reference"
-      ],
-      "local_paths": [
-        "distribution/tree-sitter-mermaid"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/tree-sitter-mermaid-singularity/LICENSE",
-          "sha256": "601f9a3a5d582af11bd0386a3352435f8765b1d35bee882e5dc7ebb29cf3b540",
-          "source_url": "https://raw.githubusercontent.com/singularity-ng/singularity-parser-mermaid/f5ac2752fbf0f74f9c836014b87e511303d2abae/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "repository",
-          "repository_id": "singularity-tree-sitter-mermaid"
-        }
-      ],
-      "notice": "The language package retains this implementation as an additional behavior reference for grammar and query coverage."
-    },
-    {
-      "id": "zenuml-core",
-      "name": "ZenUML Core",
-      "version": "3.50.1",
-      "source": {
-        "repository": "https://github.com/mermaid-js/zenuml-core.git",
-        "ref": "v3.50.1",
-        "commit": "38404ccc14243ed54ab45b804b2eb6f2ca73af36",
-        "path": "."
-      },
-      "relationships": [
-        "behavior-reference",
-        "copied",
-        "modified",
-        "translated"
-      ],
-      "local_paths": [
-        "crates/merman-core-sequence/src/zenuml",
-        "crates/merman-render-sequence/assets/zenuml",
-        "crates/merman-render-sequence/src/zenuml"
-      ],
-      "license_expression": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/zenuml-core/LICENSE",
-          "sha256": "d4a77cbf1dc0975cd4be7266972dc6d3a6c6d68d43235384d6e4b6f12934e978",
-          "source_url": "https://raw.githubusercontent.com/mermaid-js/zenuml-core/38404ccc14243ed54ab45b804b2eb6f2ca73af36/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "repository",
-          "repository_id": "zenuml-core"
-        },
-        {
-          "type": "npm",
-          "path": "playground/package-lock.json",
-          "package_path": "node_modules/@zenuml/core",
-          "version": "3.50.1",
-          "integrity": "sha512-Q18BXvIfhRuGw0JfO4e+pltG04Phhv2E7n35EWTNSZKKH/HEkyE4Sh7KERb9dqaOfjOdRdKvLG0YekjK3fcDXw=="
-        }
-      ],
-      "notice": "Merman's ZenUML grammar, model, renderer, emoji/icon data, and behavior probes follow the admitted ZenUML Core 3.50.1 source baseline."
-    },
-    {
-      "id": "roxmltree-ego-tree",
-      "name": "ego-tree code in roxmltree",
-      "version": "roxmltree 0.21.2",
-      "source": {
-        "repository": "https://github.com/RazrFalcon/roxmltree",
-        "ref": "crates.io:roxmltree@0.21.2",
-        "commit": "b04f75f6a0d17c6248de3eb1b1013bf1bbac44ae",
-        "path": "src/lib.rs"
-      },
-      "relationships": [
-        "linked"
-      ],
-      "local_paths": [
-        "Cargo.lock",
-        "crates/merman-render/Cargo.toml",
-        "crates/merman-render-core/Cargo.toml",
-        "crates/merman-render-graph/Cargo.toml",
-        "vendor/usvg/Cargo.toml"
-      ],
-      "license_expression": "ISC",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/roxmltree-ego-tree/LICENSE-ISC",
-          "sha256": "c6a4ae2a0565d17ac7fccae808275596fc5959ffdf507107d001bc4669189e45",
-          "source_url": "https://raw.githubusercontent.com/causal-agent/ego-tree/v0.6.3/LICENSE",
-          "source_path": "LICENSE",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "cargo",
-          "path": "Cargo.lock",
-          "package": "roxmltree",
-          "version": "0.21.2",
-          "checksum": "9da7f59328b09405b181fee1018925fad50f157afb43c0c0f5c522c256dd5907"
-        }
-      ],
-      "notice": "roxmltree identifies its tree structure as derived from ego-tree under ISC. This notice supplements the roxmltree crate licenses listed in the Rust dependency report."
-    },
-    {
-      "id": "usvg",
-      "name": "usvg",
-      "version": "0.50.0 with contextual fallback and font instances",
-      "source": {
-        "repository": "https://github.com/linebender/resvg",
-        "ref": "v0.50.0",
-        "commit": "5bdbae64eefadc4bf0caa56dcf91702037929086",
-        "path": "crates/usvg"
-      },
-      "relationships": [
-        "copied",
-        "modified",
-        "linked"
-      ],
-      "local_paths": [
-        "vendor/usvg"
-      ],
-      "license_expression": "Apache-2.0 OR MIT",
-      "selected_license": "MIT",
-      "license_files": [
-        {
-          "path": "THIRD_PARTY_LICENSES/usvg/LICENSE-APACHE",
-          "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
-          "source_url": "https://raw.githubusercontent.com/linebender/resvg/5bdbae64eefadc4bf0caa56dcf91702037929086/crates/usvg/LICENSE-APACHE",
-          "source_path": "crates/usvg/LICENSE-APACHE",
-          "role": "license"
-        },
-        {
-          "path": "THIRD_PARTY_LICENSES/usvg/LICENSE-MIT",
-          "sha256": "f5d934dc281b44e0003ee461ac740b18b6629a454decd872c774d34e4ee0b21d",
-          "source_url": "https://raw.githubusercontent.com/linebender/resvg/5bdbae64eefadc4bf0caa56dcf91702037929086/crates/usvg/LICENSE-MIT",
-          "source_path": "crates/usvg/LICENSE-MIT",
-          "role": "license"
-        }
-      ],
-      "locks": [
-        {
-          "type": "pinned-file",
-          "path": "vendor/usvg/UPSTREAM.md",
-          "sha256": "0674b0963895def3d9683b353a098dae286bba0f286b37d614fba5c359f0f275"
-        }
-      ],
-      "notice": "The Merman SVG parser retains the selected native font instance in shaping, outlines, and export evidence."
+     "type": "repository",
+     "repository_id": "cose-base"
     }
-  ]
+   ],
+   "notice": "Manatee contains Rust translations and adaptations of CoSE layout behavior from this baseline."
+  },
+  {
+   "id": "cose-base-v2",
+   "name": "cose-base 2.x",
+   "version": "2.2.0",
+   "source": {
+    "repository": "https://github.com/iVis-at-Bilkent/cose-base.git",
+    "ref": "v2.2.0",
+    "commit": "37f07ed2b8803211ec6c74110574cc47c156a136",
+    "path": "."
+   },
+   "relationships": [
+    "modified",
+    "translated"
+   ],
+   "local_paths": [
+    "crates/manatee"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/cose-base-v2/LICENSE",
+     "sha256": "5fb3cf4a14c3c5af6e473a192df8bca10c77754e3a0c6492c79fb92a76a5478a",
+     "source_url": "https://raw.githubusercontent.com/iVis-at-Bilkent/cose-base/37f07ed2b8803211ec6c74110574cc47c156a136/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "repository",
+     "repository_id": "cose-base-v2"
+    }
+   ],
+   "notice": "Manatee contains Rust translations and adaptations of the newer CoSE base behavior from this baseline."
+  },
+  {
+   "id": "cytoscape",
+   "name": "Cytoscape.js",
+   "version": "3.34.4",
+   "source": {
+    "repository": "https://github.com/cytoscape/cytoscape.js.git",
+    "ref": "v3.34.4",
+    "commit": "e394aa858b0699a67be8f9ab426823ae1aae7813",
+    "path": "."
+   },
+   "relationships": [
+    "behavior-reference",
+    "translated"
+   ],
+   "local_paths": [
+    "crates/manatee",
+    "crates/merman-render-graph/src/architecture/renderer/fcose.rs",
+    "crates/merman-render-graph/src/architecture/renderer/metrics.rs",
+    "crates/merman-render-graph/src/architecture/renderer/mod.rs"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/cytoscape/LICENSE",
+     "sha256": "eb319c6e6f233607f71e8e2f450391751883cfc0eeb3ca7ef574c13d1d9c2203",
+     "source_url": "https://raw.githubusercontent.com/cytoscape/cytoscape.js/e394aa858b0699a67be8f9ab426823ae1aae7813/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "repository",
+     "repository_id": "cytoscape"
+    }
+   ],
+   "notice": "Architecture layout and styling use source-backed Cytoscape behavior and defaults."
+  },
+  {
+   "id": "cytoscape-cose-bilkent",
+   "name": "cytoscape.js-cose-bilkent",
+   "version": "4.1.0",
+   "source": {
+    "repository": "https://github.com/iVis-at-Bilkent/cytoscape.js-cose-bilkent.git",
+    "ref": "v4.1.0",
+    "commit": "999090a8438b4f14788d636ef4fd7a5355e29e8c",
+    "path": "."
+   },
+   "relationships": [
+    "modified",
+    "translated"
+   ],
+   "local_paths": [
+    "crates/manatee"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/cytoscape-cose-bilkent/LICENSE",
+     "sha256": "440fc58a56a12814e417d2b341da89b050da052dc75bdb235607d37ec5fe74ef",
+     "source_url": "https://raw.githubusercontent.com/cytoscape/cytoscape.js-cose-bilkent/999090a8438b4f14788d636ef4fd7a5355e29e8c/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "repository",
+     "repository_id": "cytoscape-cose-bilkent"
+    }
+   ],
+   "notice": "Manatee includes source-backed CoSE-Bilkent layout behavior translated to Rust."
+  },
+  {
+   "id": "cytoscape-fcose",
+   "name": "cytoscape.js-fcose",
+   "version": "2.2.0",
+   "source": {
+    "repository": "https://github.com/iVis-at-Bilkent/cytoscape.js-fcose.git",
+    "ref": "v2.2.0",
+    "commit": "78afcf96512a409abc903699277ad616c02dfad9",
+    "path": "."
+   },
+   "relationships": [
+    "modified",
+    "translated"
+   ],
+   "local_paths": [
+    "crates/manatee",
+    "crates/merman-render-graph/src/architecture/renderer/fcose.rs"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/cytoscape-fcose/LICENSE",
+     "sha256": "2837634f403949215760fcdd2fa1ed0c64875d02099ecc8318c704b852f1421d",
+     "source_url": "https://raw.githubusercontent.com/iVis-at-Bilkent/cytoscape.js-fcose/78afcf96512a409abc903699277ad616c02dfad9/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "repository",
+     "repository_id": "cytoscape-fcose"
+    }
+   ],
+   "notice": "The headless Architecture layout is a modified Rust implementation of FCoSE behavior."
+  },
+  {
+   "id": "d3-hierarchy",
+   "name": "d3-hierarchy",
+   "version": "3.1.2",
+   "source": {
+    "repository": "https://github.com/d3/d3-hierarchy.git",
+    "ref": "v3.1.2",
+    "commit": "7bea49efdc1093b28a8d60d2f8717d8a17803564",
+    "path": "src"
+   },
+   "relationships": [
+    "modified",
+    "translated"
+   ],
+   "local_paths": [
+    "crates/merman-render-charts/src/treemap/layout.rs"
+   ],
+   "license_expression": "ISC",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/d3-hierarchy/LICENSE",
+     "sha256": "e008c5e25a6be382593089c29bfabbc553c6378eee02895aec46ce396cc404ee",
+     "source_url": "https://raw.githubusercontent.com/d3/d3-hierarchy/7bea49efdc1093b28a8d60d2f8717d8a17803564/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "pinned-source",
+     "evidence": "The v3.1.2 Git tag and npm gitHead agree with the d3-hierarchy version in the pinned Mermaid 12.3.0 pnpm lock."
+    }
+   ],
+   "notice": "The Treemap layout translates D3 hierarchy traversal, squarify, dice, and slice algorithms in Rust with operation work accounting."
+  },
+  {
+   "id": "d3-path",
+   "name": "d3-path",
+   "version": "3.1.1",
+   "source": {
+    "repository": "https://github.com/d3/d3-path.git",
+    "ref": "v3.1.1",
+    "commit": "b9ab34592535861e44ce9db03de4db2c2c9c866a",
+    "path": "src/path.js"
+   },
+   "relationships": [
+    "modified",
+    "translated"
+   ],
+   "local_paths": [
+    "crates/merman-render-charts/src/pie/geometry.rs",
+    "crates/merman-render-core/src/svg_edge_parity/path_numbers.rs",
+    "crates/merman-render/src/svg/parity/util.rs"
+   ],
+   "license_expression": "ISC",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/d3-path/LICENSE",
+     "sha256": "f5dff44740d51a1849b4d16b657eccf60577fb5d28d8ee46d33dcc780a11f94a",
+     "source_url": "https://raw.githubusercontent.com/d3/d3-path/b9ab34592535861e44ce9db03de4db2c2c9c866a/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "npm",
+     "path": "playground/package-lock.json",
+     "package_path": "node_modules/d3-path",
+     "version": "3.1.1",
+     "integrity": "sha512-jsbgV8zIT38ReB9O7X7gcLndTQRONSqNNd+oGIaTBdUug4r5jFmp0N6RY9R5GWbdUDucn0qoTGyfjapT4tDhcg=="
+    }
+   ],
+   "notice": "The Pie SVG renderer translates D3 path rounding and arc serialization, including the 3.1.1 correction for rounded coincident endpoints of large arcs."
+  },
+  {
+   "id": "d3-sankey",
+   "name": "d3-sankey",
+   "version": "0.12.3",
+   "source": {
+    "repository": "https://github.com/d3/d3-sankey.git",
+    "ref": "v0.12.3",
+    "commit": "bb7233ea0004669878d922e55fe83084ef3cb555",
+    "path": "src/sankey.js"
+   },
+   "relationships": [
+    "modified",
+    "translated"
+   ],
+   "local_paths": [
+    "crates/merman-render-charts/src/sankey/layout.rs"
+   ],
+   "license_expression": "BSD-3-Clause",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/d3-sankey/LICENSE",
+     "sha256": "2bf785e778d67a4f5266cffcd4f2cc5bb98cde73791666e7efeb8002ba32dfa5",
+     "source_url": "https://raw.githubusercontent.com/d3/d3-sankey/bb7233ea0004669878d922e55fe83084ef3cb555/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "npm",
+     "path": "playground/package-lock.json",
+     "package_path": "node_modules/d3-sankey",
+     "version": "0.12.3",
+     "integrity": "sha512-nQhsBRmM19Ax5xEIPLMY9ZmJ/cDvd1BG3UVvt5h3WRxKg5zGRbvnteTyWAbzeSvlh3tW7ZEmq4VwR5mB3tutmQ=="
+    }
+   ],
+   "notice": "The Sankey layout translates D3's link alignment, relaxation, and collision resolution in Rust."
+  },
+  {
+   "id": "d3-shape",
+   "name": "d3-shape",
+   "version": "3.2.0",
+   "source": {
+    "repository": "https://github.com/d3/d3-shape.git",
+    "ref": "npm:d3-shape@3.2.0",
+    "commit": "8ec82658454750cfa29efb1e0ea514e3dd9b2297",
+    "path": "src/curve"
+   },
+   "relationships": [
+    "modified",
+    "translated"
+   ],
+   "local_paths": [
+    "crates/merman-render-charts/src/pie/geometry.rs",
+    "crates/merman-render-core/src/svg_edge_parity/curve.rs"
+   ],
+   "license_expression": "ISC",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/d3-shape/LICENSE",
+     "sha256": "faa682e3e430941f958d26180458f5934a62f58dac4d70ccdd15608c15d0f884",
+     "source_url": "https://raw.githubusercontent.com/d3/d3-shape/8ec82658454750cfa29efb1e0ea514e3dd9b2297/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "npm",
+     "path": "playground/package-lock.json",
+     "package_path": "node_modules/d3-shape",
+     "version": "3.2.1",
+     "integrity": "sha512-dm2o+lbKdzg9tY7GEag/dB9hcbodLfwkE/DkvqbELJXaMz0yKzWWhZqhbI7CKubukA7HnRyz0avdtvi7EPxPvw=="
+    }
+   ],
+   "notice": "The SVG parity layer translates D3 curve algorithms, including basis, natural, step, cardinal, bump, and Catmull-Rom variants. The current reference graph uses d3-shape 3.2.1, whose curve source is unchanged from this translation baseline."
+  },
+  {
+   "id": "dagre",
+   "name": "Dagre",
+   "version": "2.0.2",
+   "source": {
+    "repository": "https://github.com/dagrejs/dagre.git",
+    "ref": "v2.0.2",
+    "commit": "ba986662394f8f3ed608717194e5958f3386ce01",
+    "path": "lib"
+   },
+   "relationships": [
+    "modified",
+    "translated"
+   ],
+   "local_paths": [
+    "crates/dugong"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/dagre/LICENSE",
+     "sha256": "6a349742a6cb219d5a2fc8d0844f6d89a6efc62e20c664450d884fc7ff2d6015",
+     "source_url": "https://raw.githubusercontent.com/dagrejs/dagre/ba986662394f8f3ed608717194e5958f3386ce01/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "repository",
+     "repository_id": "dagre"
+    }
+   ],
+   "notice": "Dugong is a modified Rust translation of Dagre's directed graph layout pipeline."
+  },
+  {
+   "id": "dompurify",
+   "name": "DOMPurify",
+   "version": "3.5.1",
+   "source": {
+    "repository": "https://github.com/cure53/DOMPurify.git",
+    "ref": "3.5.1",
+    "commit": "64db587148c15e3c7be227f360e0c6d2f139e536",
+    "path": "."
+   },
+   "relationships": [
+    "generated",
+    "translated"
+   ],
+   "local_paths": [
+    "crates/merman-markup/src/generated/dompurify_defaults.rs"
+   ],
+   "license_expression": "(Apache-2.0 OR MPL-2.0)",
+   "selected_license": "Apache-2.0",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/dompurify/LICENSE",
+     "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+     "source_url": "https://raw.githubusercontent.com/Cure53/DOMPurify/64db587148c15e3c7be227f360e0c6d2f139e536/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "repository",
+     "repository_id": "dompurify"
+    }
+   ],
+   "notice": "Merman selects DOMPurify's Apache-2.0 option for generated sanitizer defaults; the exact upstream Apache-2.0 license file is preserved."
+  },
+  {
+   "id": "eclipse-elk",
+   "name": "Eclipse Layout Kernel",
+   "version": "0.12.0",
+   "source": {
+    "repository": "https://github.com/eclipse-elk/elk.git",
+    "ref": "v0.12.0",
+    "commit": "323312916048544e4e594eab3303cdb0d01e2929",
+    "path": "plugins"
+   },
+   "relationships": [
+    "modified",
+    "translated"
+   ],
+   "local_paths": [
+    "crates/merman-elk-layered",
+    "crates/merman-layout-elk"
+   ],
+   "license_expression": "(EPL-2.0 OR GPL-3.0-or-later)",
+   "selected_license": "EPL-2.0",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/eclipse-elk/LICENSE.md",
+     "sha256": "22080908c4e8696d8ea137db9c51b0dd67c19a4440b3be689b9d06d397aa88fd",
+     "source_url": "https://raw.githubusercontent.com/eclipse-elk/elk/323312916048544e4e594eab3303cdb0d01e2929/LICENSE.md",
+     "source_path": "LICENSE.md",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "pinned-source",
+     "evidence": "crates/merman-elk-layered/MERMAID_12_3_DELTA.md records the historical v0.9.1 derivation at 62d5909f96fad541bc101ad52dabaece6b7eab7e and the v0.12.0 Java source comparison at 323312916048544e4e594eab3303cdb0d01e2929, with supported behavior ports checked against published elkjs@0.12.0 observations."
+    }
+   ],
+   "notice": "The merman-elk-layered crate contains modified Rust source translations of Eclipse ELK layered, Box, Force, Stress, Mr. Tree, Radial, Rectangle Packing, and SPOrE overlap-removal algorithms, including common and core layout utilities. The historical derivation is v0.9.1 at 62d5909f96fad541bc101ad52dabaece6b7eab7e. Supported behavior ports from the v0.12.0 source comparison are documented in crates/merman-elk-layered/MERMAID_12_3_DELTA.md and checked against the published elkjs@0.12.0 behavior oracle. The Java tag is a source comparison point, not a proven unique Java build input of that npm package; elkjs CI checks out Eclipse ELK master. Merman retains its EPL-2.0 selection and preserves the current source license, including its conditional GPL-3.0-or-later secondary-license option."
+  },
+  {
+   "id": "elkjs",
+   "name": "elkjs",
+   "version": "0.12.1",
+   "source": {
+    "repository": "https://github.com/kieler/elkjs.git",
+    "ref": "0.12.1",
+    "commit": "624ae90aa37110033a8af59c5ccbb292708b4317",
+    "path": "."
+   },
+   "relationships": [
+    "behavior-reference"
+   ],
+   "local_paths": [
+    "crates/merman-layout-elk",
+    "playground"
+   ],
+   "license_expression": "(EPL-2.0 OR GPL-3.0-or-later)",
+   "selected_license": "EPL-2.0",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/elkjs/LICENSE.md",
+     "sha256": "637e81f4a1b6b4079535c499fca05e238cf7605c1ff5b76d60d7da7ce96700c9",
+     "source_url": "https://raw.githubusercontent.com/kieler/elkjs/624ae90aa37110033a8af59c5ccbb292708b4317/LICENSE.md",
+     "source_path": "LICENSE.md",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "repository",
+     "repository_id": "elkjs"
+    },
+    {
+     "type": "npm",
+     "path": "playground/package-lock.json",
+     "package_path": "node_modules/elkjs",
+     "version": "0.12.1",
+     "integrity": "sha512-IhMYKHE4S2vtx0QrhBP3lYOIKDeIiJXBrdq9MGYkuB8ZHqhrBnHNfSUndjXFewrX1CPK8chwq+2NA0K0hliYuw=="
+    }
+   ],
+   "notice": "Mermaid's ELK adapter behavior is compared against the published elkjs@0.12.1 JavaScript distribution. Its source tag and npm publish gitHead identify the elkjs wrapper; the tag's CI checks out Eclipse ELK master and does not prove a unique Java source commit for the npm build. The separate Eclipse ELK v0.12.0 and v0.12.1 source comparisons and historical v0.9.1 port derivation are recorded in crates/merman-elk-layered/MERMAID_12_3_DELTA.md. Merman selects EPL-2.0 from the declared EPL-2.0 OR GPL-3.0-or-later options and preserves the exact license with its conditional secondary-license notice."
+  },
+  {
+   "id": "fmin",
+   "name": "fmin",
+   "version": "0.0.4",
+   "source": {
+    "repository": "https://github.com/benfred/fmin.git",
+    "ref": "npm:fmin@0.0.4",
+    "commit": "6b155c9f4a6ecf73ea5d71666da8e5dcd418b18b",
+    "path": "."
+   },
+   "relationships": [
+    "modified",
+    "translated"
+   ],
+   "local_paths": [
+    "crates/merman-render-charts/src/venn/solver.rs"
+   ],
+   "license_expression": "BSD-3-Clause",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/fmin/LICENSE",
+     "sha256": "e4503e78185bff178d3ee91835f082d05771da1b3a2d795f17e03a40251bab77",
+     "source_url": "https://raw.githubusercontent.com/benfred/fmin/6b155c9f4a6ecf73ea5d71666da8e5dcd418b18b/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "pinned-source",
+     "evidence": "npm fmin@0.0.4 publish gitHead"
+    }
+   ],
+   "notice": "The Venn layout kernel translates the fmin Nelder-Mead and conjugate-gradient optimization behavior."
+  },
+  {
+   "id": "graphlib",
+   "name": "Graphlib",
+   "version": "2.2.4",
+   "source": {
+    "repository": "https://github.com/dagrejs/graphlib.git",
+    "ref": "v2.2.4",
+    "commit": "380d5efa1f4ab0904539f046bdba583d14ac2add",
+    "path": "lib"
+   },
+   "relationships": [
+    "modified",
+    "translated"
+   ],
+   "local_paths": [
+    "crates/dugong-graphlib"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/graphlib/LICENSE",
+     "sha256": "6a349742a6cb219d5a2fc8d0844f6d89a6efc62e20c664450d884fc7ff2d6015",
+     "source_url": "https://raw.githubusercontent.com/dagrejs/graphlib/380d5efa1f4ab0904539f046bdba583d14ac2add/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "repository",
+     "repository_id": "graphlib"
+    }
+   ],
+   "notice": "dugong-graphlib is a modified Rust translation of the graph model used by Dagre."
+  },
+  {
+   "id": "grok-build",
+   "name": "Grok terminal Mermaid (xai-grok-markdown)",
+   "version": "0.1.0",
+   "source": {
+    "repository": "https://github.com/xai-org/grok-build",
+    "ref": "2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8",
+    "commit": "2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8",
+    "path": "crates/codegen/xai-grok-markdown/src/mermaid.rs"
+   },
+   "relationships": [
+    "behavior-reference"
+   ],
+   "local_paths": [
+    "crates/merman-ascii",
+    "crates/merman-ascii-core",
+    "crates/merman-ascii-graph",
+    "crates/merman-ascii-sequence",
+    "crates/merman-ascii-structured"
+   ],
+   "license_expression": "Apache-2.0",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/grok-build/LICENSE",
+     "sha256": "116f7778b9802e569b7fa3a532b17bd80eb13c67837def01eed093d4ea472f28",
+     "source_url": "https://raw.githubusercontent.com/xai-org/grok-build/2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "repository",
+     "repository_id": "grok-build"
+    }
+   ],
+   "notice": "Grok's Apache-2.0 terminal Mermaid module is a behavior and presentation reference for terminal graph rendering. No Grok renderer, parser, test, or fixture implementation is included in distributed Merman artifacts. The separate MIT-licensed third_party/mermaid-to-svg component does not license this terminal module."
+  },
+  {
+   "id": "katex-fonts",
+   "name": "KaTeX fonts bundled by ratex-katex-fonts",
+   "version": "ratex-katex-fonts@0.1.16",
+   "source": {
+    "repository": "https://github.com/erweixin/RaTeX.git",
+    "ref": "crates.io:ratex-katex-fonts@0.1.16",
+    "commit": "9085bdd60c67d5fa1efeb1f46e9b3dcebebf7e54",
+    "path": "crates/ratex-katex-fonts/fonts"
+   },
+   "relationships": [
+    "embedded"
+   ],
+   "local_paths": [
+    "Cargo.lock",
+    "crates/merman-render-core/Cargo.toml"
+   ],
+   "license_expression": "OFL-1.1",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/katex-fonts/FONT_NOTICE.txt",
+     "sha256": "752ba9eff7a281f5ad789528ea078b46149b10e72296625108c26a94695ad03e",
+     "source_url": "https://crates.io/api/v1/crates/ratex-katex-fonts/0.1.16/download",
+     "source_path": "fonts/FONT_NOTICE.txt",
+     "role": "notice"
+    },
+    {
+     "path": "THIRD_PARTY_LICENSES/katex-fonts/OFL.txt",
+     "sha256": "f19c674290e5dc79f02e8efe16139ab56a06a7128876f5b1579ffd0db5bc897e",
+     "source_url": "https://crates.io/api/v1/crates/ratex-katex-fonts/0.1.16/download",
+     "source_path": "fonts/OFL.txt",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "cargo",
+     "path": "Cargo.lock",
+     "package": "ratex-katex-fonts",
+     "version": "0.1.16",
+     "checksum": "575eb89e2ab455fe9618b5f06d1838dff40064642d8ec454fedf14852d2ed0a3"
+    }
+   ],
+   "notice": "The RaTeX SVG backend embeds twenty KaTeX TrueType fonts; those font bytes are licensed under OFL-1.1 rather than RaTeX's MIT code license."
+  },
+  {
+   "id": "krilla",
+   "name": "Krilla",
+   "version": "0.8.2 with CID font subset naming backport",
+   "source": {
+    "repository": "https://github.com/LaurenzV/krilla",
+    "ref": "crates.io:krilla@0.8.2",
+    "commit": "3ffdf0588cf98050aad6edba51ca70162e1fb5b5",
+    "path": "crates/krilla"
+   },
+   "relationships": [
+    "copied",
+    "modified",
+    "linked"
+   ],
+   "local_paths": [
+    "vendor/krilla"
+   ],
+   "license_expression": "Apache-2.0 OR MIT",
+   "selected_license": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/krilla/LICENSE-APACHE",
+     "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+     "source_url": "https://raw.githubusercontent.com/LaurenzV/krilla/3ffdf0588cf98050aad6edba51ca70162e1fb5b5/LICENSE_APACHE",
+     "source_path": "LICENSE_APACHE",
+     "role": "license"
+    },
+    {
+     "path": "THIRD_PARTY_LICENSES/krilla/LICENSE-MIT",
+     "sha256": "9d1eb142840c7acfd5511b4dd298cece3f0053f5809228906445cd8a3365592f",
+     "source_url": "https://raw.githubusercontent.com/LaurenzV/krilla/3ffdf0588cf98050aad6edba51ca70162e1fb5b5/LICENSE_MIT",
+     "source_path": "LICENSE_MIT",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "pinned-file",
+     "path": "vendor/krilla/UPSTREAM.md",
+     "sha256": "ef94bc0579909e68478bf33cd50090f3b04bbcd61864bb63220e48ad0446ab20"
+    }
+   ],
+   "notice": "Merman PDF builds link the Krilla 0.8.2 fork, which assigns distinct names to CID font subsets."
+  },
+  {
+   "id": "krilla-icc-profiles",
+   "name": "Compact ICC Profiles bundled by Krilla",
+   "version": "krilla@0.8.2",
+   "source": {
+    "repository": "https://github.com/LaurenzV/krilla",
+    "ref": "crates.io:krilla@0.8.2",
+    "commit": "3ffdf0588cf98050aad6edba51ca70162e1fb5b5",
+    "path": "crates/krilla/icc"
+   },
+   "relationships": [
+    "copied",
+    "embedded"
+   ],
+   "local_paths": [
+    "vendor/krilla/icc"
+   ],
+   "license_expression": "CC0-1.0",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/krilla/LICENSE-ICC",
+     "sha256": "469d87b5fa48f8aaf69e25f4fcac3a309c97dbb7d561b917638abdb640e004d9",
+     "source_url": "https://raw.githubusercontent.com/LaurenzV/krilla/3ffdf0588cf98050aad6edba51ca70162e1fb5b5/crates/krilla/icc/LICENSE",
+     "source_path": "crates/krilla/icc/LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "pinned-file",
+     "path": "vendor/krilla/UPSTREAM.md",
+     "sha256": "ef94bc0579909e68478bf33cd50090f3b04bbcd61864bb63220e48ad0446ab20"
+    }
+   ],
+   "notice": "Krilla includes Compact ICC Profiles for grayscale and RGB PDF output, distributed under CC0-1.0."
+  },
+  {
+   "id": "krilla-svg",
+   "name": "krilla-svg",
+   "version": "0.8.1 with shared font instance support",
+   "source": {
+    "repository": "https://github.com/LaurenzV/krilla",
+    "ref": "crates.io:krilla-svg@0.8.1",
+    "commit": "3ffdf0588cf98050aad6edba51ca70162e1fb5b5",
+    "path": "crates/krilla-svg"
+   },
+   "relationships": [
+    "copied",
+    "modified",
+    "linked"
+   ],
+   "local_paths": [
+    "vendor/krilla-svg"
+   ],
+   "license_expression": "Apache-2.0 OR MIT",
+   "selected_license": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/krilla/LICENSE-APACHE",
+     "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+     "source_url": "https://raw.githubusercontent.com/LaurenzV/krilla/3ffdf0588cf98050aad6edba51ca70162e1fb5b5/LICENSE_APACHE",
+     "source_path": "LICENSE_APACHE",
+     "role": "license"
+    },
+    {
+     "path": "THIRD_PARTY_LICENSES/krilla/LICENSE-MIT",
+     "sha256": "9d1eb142840c7acfd5511b4dd298cece3f0053f5809228906445cd8a3365592f",
+     "source_url": "https://raw.githubusercontent.com/LaurenzV/krilla/3ffdf0588cf98050aad6edba51ca70162e1fb5b5/LICENSE_MIT",
+     "source_path": "LICENSE_MIT",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "pinned-file",
+     "path": "vendor/krilla-svg/UPSTREAM.md",
+     "sha256": "5f9ef60fd5c88bdf8df8a06b61b46342f8305c49825cefcb7b9d73e31f7c5fbe"
+    }
+   ],
+   "notice": "The Merman PDF adapter consumes the same SVG tree and resolved font instances as the rasterizer."
+  },
+  {
+   "id": "layout-base-v1",
+   "name": "layout-base 1.x",
+   "version": "1.0.2",
+   "source": {
+    "repository": "https://github.com/iVis-at-Bilkent/layout-base.git",
+    "ref": "v1.0.2",
+    "commit": "836898aa4a88e2794774997d7128b383108a3d5a",
+    "path": "."
+   },
+   "relationships": [
+    "modified",
+    "translated"
+   ],
+   "local_paths": [
+    "crates/manatee"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/layout-base-v1/LICENSE",
+     "sha256": "eabb762d8a95109a39c9be3247325529a5239a7aca327d909c3ccdc41f3a06bf",
+     "source_url": "https://raw.githubusercontent.com/iVis-at-Bilkent/layout-base/836898aa4a88e2794774997d7128b383108a3d5a/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "repository",
+     "repository_id": "layout-base"
+    }
+   ],
+   "notice": "Manatee translates shared layout-base geometry, graph, and force-layout primitives from this baseline."
+  },
+  {
+   "id": "layout-base-v2",
+   "name": "layout-base 2.x",
+   "version": "2.0.1",
+   "source": {
+    "repository": "https://github.com/iVis-at-Bilkent/layout-base.git",
+    "ref": "v2.0.1",
+    "commit": "3f7549940feef31416cc35ef8256282ebc4d1ecd",
+    "path": "."
+   },
+   "relationships": [
+    "modified",
+    "translated"
+   ],
+   "local_paths": [
+    "crates/manatee"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/layout-base-v2/LICENSE",
+     "sha256": "eabb762d8a95109a39c9be3247325529a5239a7aca327d909c3ccdc41f3a06bf",
+     "source_url": "https://raw.githubusercontent.com/iVis-at-Bilkent/layout-base/3f7549940feef31416cc35ef8256282ebc4d1ecd/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "repository",
+     "repository_id": "layout-base-v2"
+    }
+   ],
+   "notice": "Manatee also follows the newer layout-base behavior selected by the FCoSE dependency graph."
+  },
+  {
+   "id": "mermaid",
+   "name": "Mermaid",
+   "version": "12.4.1",
+   "source": {
+    "repository": "https://github.com/mermaid-js/mermaid.git",
+    "ref": "mermaid@12.4.1",
+    "commit": "9667c1be1b0735890aa3d2663b4bc3a9cd5be613",
+    "path": "packages/mermaid"
+   },
+   "relationships": [
+    "behavior-reference",
+    "copied",
+    "fixtures",
+    "generated",
+    "modified",
+    "translated"
+   ],
+   "local_paths": [
+    "crates/merman-core/src",
+    "crates/merman-core-flow/src",
+    "crates/merman-core-graph/src",
+    "crates/merman-core-preprocess/src",
+    "crates/merman-core-sequence/src",
+    "crates/merman-core-structured/src",
+    "crates/merman-model/src",
+    "crates/merman-markup/src",
+    "crates/merman-render/src",
+    "crates/merman-render-charts/src",
+    "crates/merman-render-core/src",
+    "crates/merman-render-flow/src",
+    "crates/merman-render-graph/src",
+    "crates/merman-render-sequence/src",
+    "crates/merman-render-structured/src",
+    "fixtures"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/mermaid/LICENSE",
+     "sha256": "ec9fb67dcb25eccc416ed56e1aab819222c805a2a4bfe4cb19e7556bf2ffde80",
+     "source_url": "https://raw.githubusercontent.com/mermaid-js/mermaid/9667c1be1b0735890aa3d2663b4bc3a9cd5be613/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "repository",
+     "repository_id": "mermaid"
+    }
+   ],
+   "notice": "Merman independently implements Mermaid-compatible behavior while translating selected algorithms, generating defaults, copying architecture icon data, and retaining upstream fixtures and snapshots."
+  },
+  {
+   "id": "mermaid-ascii",
+   "name": "mermaid-ascii",
+   "version": "git-6fffb8e",
+   "source": {
+    "repository": "https://github.com/AlexanderGrooff/mermaid-ascii",
+    "ref": "master",
+    "commit": "6fffb8e2714acab2c4cb41c78894fabbc62cee56",
+    "path": "."
+   },
+   "relationships": [
+    "fixtures",
+    "modified",
+    "translated"
+   ],
+   "local_paths": [
+    "crates/merman-ascii",
+    "crates/merman-ascii-core",
+    "crates/merman-ascii-graph",
+    "crates/merman-ascii-sequence",
+    "crates/merman-ascii-structured",
+    "crates/merman-ascii/tests/testdata/mermaid-ascii"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/mermaid-ascii/LICENSE",
+     "sha256": "2568bfc33918af28d45f8ba672c93c8fbdcdfbc430b8ba86228b8ea1c2469b31",
+     "source_url": "https://raw.githubusercontent.com/AlexanderGrooff/mermaid-ascii/6fffb8e2714acab2c4cb41c78894fabbc62cee56/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "repository",
+     "repository_id": "mermaid-ascii"
+    }
+   ],
+   "notice": "The ASCII renderer translates algorithms and retains a documented set of copied upstream fixtures from this source."
+  },
+  {
+   "id": "mermaid-rs-renderer",
+   "name": "mermaid-rs-renderer",
+   "version": "0.2.0",
+   "source": {
+    "repository": "https://github.com/1jehuang/mermaid-rs-renderer",
+    "ref": "master",
+    "commit": "859253415e69dce28bd65cd5a7c1d1ae8b39f4a1",
+    "path": "."
+   },
+   "relationships": [
+    "behavior-reference"
+   ],
+   "local_paths": [
+    "crates/merman-ascii",
+    "crates/merman-ascii-core",
+    "crates/merman-ascii-graph",
+    "crates/merman-ascii-sequence",
+    "crates/merman-ascii-structured"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/mermaid-rs-renderer/LICENSE",
+     "sha256": "57ed7943c34463678a150769d4a4f6c95d2a190fe2c1977f74bc883492c94b86",
+     "source_url": "https://raw.githubusercontent.com/1jehuang/mermaid-rs-renderer/859253415e69dce28bd65cd5a7c1d1ae8b39f4a1/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "repository",
+     "repository_id": "mermaid-rs-renderer"
+    }
+   ],
+   "notice": "This Rust renderer is retained as an ASCII and headless rendering behavior reference."
+  },
+  {
+   "id": "non-layered-tidy-tree-layout",
+   "name": "non-layered-tidy-tree-layout",
+   "version": "2.0.2",
+   "source": {
+    "repository": "https://github.com/stetrevor/non-layered-tidy-tree-layout.git",
+    "ref": "v2.0.2",
+    "commit": "63852fb7646eb079ce0e1976044d54545de273e8",
+    "path": "src"
+   },
+   "relationships": [
+    "modified",
+    "translated"
+   ],
+   "local_paths": [
+    "crates/merman-render-graph/src/mindmap/tidy_tree.rs"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/non-layered-tidy-tree-layout/LICENSE",
+     "sha256": "9e618475934f16f1966a1f47cacea53ec0e8fbf7cb0054a5063b9446794a25df",
+     "source_url": "https://raw.githubusercontent.com/stetrevor/non-layered-tidy-tree-layout/63852fb7646eb079ce0e1976044d54545de273e8/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "repository",
+     "repository_id": "non-layered-tidy-tree-layout"
+    }
+   ],
+   "notice": "Merman's Mindmap tidy-tree layout is a modified Rust translation of the non-layered tidy-tree contour and threading algorithm bundled by Mermaid's tidy-tree adapter."
+  },
+  {
+   "id": "ratex",
+   "name": "RaTeX",
+   "version": "0.1.16",
+   "source": {
+    "repository": "https://github.com/erweixin/RaTeX.git",
+    "ref": "crates.io:ratex-*@0.1.16",
+    "commit": "9085bdd60c67d5fa1efeb1f46e9b3dcebebf7e54",
+    "path": "crates"
+   },
+   "relationships": [
+    "linked"
+   ],
+   "local_paths": [
+    "Cargo.lock",
+    "crates/merman-render-core/src/math/prepared.rs"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/ratex/LICENSE",
+     "sha256": "f65e10eaa978c50a58c5e792110b4be5014b865edcb2ade49076bfcc98fa92b0",
+     "source_url": "https://raw.githubusercontent.com/erweixin/RaTeX/9085bdd60c67d5fa1efeb1f46e9b3dcebebf7e54/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    },
+    {
+     "path": "THIRD_PARTY_LICENSES/ratex/THIRD_PARTY_NOTICES.txt",
+     "sha256": "e3cf753ddd8012543a3297b62b4cf5450db1d5a3ae7ddd7afae593db927c2980",
+     "source_url": "https://raw.githubusercontent.com/erweixin/RaTeX/9085bdd60c67d5fa1efeb1f46e9b3dcebebf7e54/THIRD_PARTY_NOTICES.txt",
+     "source_path": "THIRD_PARTY_NOTICES.txt",
+     "role": "notice"
+    }
+   ],
+   "locks": [
+    {
+     "type": "cargo",
+     "path": "Cargo.lock",
+     "package": "ratex-font",
+     "version": "0.1.16",
+     "checksum": "1c3599bafdf0e0637d1bb9cf97c01528eaa46fab0c6810c3959c2da5f66b2242"
+    },
+    {
+     "type": "cargo",
+     "path": "Cargo.lock",
+     "package": "ratex-font-loader",
+     "version": "0.1.16",
+     "checksum": "81c91c7c9f70754d505f1073e79531ebc3cdc7d9b77e2e8709b59cd7ba9b8995"
+    },
+    {
+     "type": "cargo",
+     "path": "Cargo.lock",
+     "package": "ratex-katex-fonts",
+     "version": "0.1.16",
+     "checksum": "575eb89e2ab455fe9618b5f06d1838dff40064642d8ec454fedf14852d2ed0a3"
+    },
+    {
+     "type": "cargo",
+     "path": "Cargo.lock",
+     "package": "ratex-layout",
+     "version": "0.1.16",
+     "checksum": "667f0b07c558d07d77c53208d90a5bd1918cbe5f76c1c36f3547bf08bc3d625a"
+    },
+    {
+     "type": "cargo",
+     "path": "Cargo.lock",
+     "package": "ratex-lexer",
+     "version": "0.1.16",
+     "checksum": "1d0fb77ea76a6f650f382f9660949cddc8afd695901f1c9293f92175a3d9e62f"
+    },
+    {
+     "type": "cargo",
+     "path": "Cargo.lock",
+     "package": "ratex-parser",
+     "version": "0.1.16",
+     "checksum": "1dbc57077b89566bde9fc17f468b83d6b17df90930874f8a3d0e7ef988f1ae9c"
+    },
+    {
+     "type": "cargo",
+     "path": "Cargo.lock",
+     "package": "ratex-svg",
+     "version": "0.1.16",
+     "checksum": "e4b27a22f977b0a1bd63d0e24f5b2d94d45baad4ae4e5534a1cd03835cb84561"
+    },
+    {
+     "type": "cargo",
+     "path": "Cargo.lock",
+     "package": "ratex-types",
+     "version": "0.1.16",
+     "checksum": "74b856c4a2c1d4b9669a10f03b207f97e16a53119bf607501732b97b5c87007f"
+    },
+    {
+     "type": "cargo",
+     "path": "Cargo.lock",
+     "package": "ratex-unicode-font",
+     "version": "0.1.16",
+     "checksum": "3b6ff8cf7f5e091b741bad835485932287f47edbdff21bed6b1b6f575ac1bd72"
+    }
+   ],
+   "notice": "Optional math rendering links the RaTeX 0.1.16 crate family; its separately licensed embedded fonts are recorded as their own component."
+  },
+  {
+   "id": "resvg",
+   "name": "resvg",
+   "version": "0.50.0 with Merman usvg integration",
+   "source": {
+    "repository": "https://github.com/linebender/resvg",
+    "ref": "v0.50.0",
+    "commit": "5bdbae64eefadc4bf0caa56dcf91702037929086",
+    "path": "crates/resvg"
+   },
+   "relationships": [
+    "copied",
+    "modified",
+    "linked"
+   ],
+   "local_paths": [
+    "vendor/resvg"
+   ],
+   "license_expression": "Apache-2.0 OR MIT",
+   "selected_license": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/usvg/LICENSE-APACHE",
+     "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+     "source_url": "https://raw.githubusercontent.com/linebender/resvg/5bdbae64eefadc4bf0caa56dcf91702037929086/crates/resvg/LICENSE-APACHE",
+     "source_path": "crates/resvg/LICENSE-APACHE",
+     "role": "license"
+    },
+    {
+     "path": "THIRD_PARTY_LICENSES/usvg/LICENSE-MIT",
+     "sha256": "f5d934dc281b44e0003ee461ac740b18b6629a454decd872c774d34e4ee0b21d",
+     "source_url": "https://raw.githubusercontent.com/linebender/resvg/5bdbae64eefadc4bf0caa56dcf91702037929086/crates/resvg/LICENSE-MIT",
+     "source_path": "crates/resvg/LICENSE-MIT",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "pinned-file",
+     "path": "vendor/resvg/UPSTREAM.md",
+     "sha256": "ba2956c7f3aa593e13594b54658ac51e7c999bd19fe4837b4b0ff6fbc7608457"
+    }
+   ],
+   "notice": "The Merman SVG rasterizer links the Merman usvg fork to share SVG tree and font identities."
+  },
+  {
+   "id": "resvg-iir-blur",
+   "name": "Pascal Getreuer's Gaussian convolution in resvg",
+   "version": "gaussian_20131215, as adapted in resvg 0.50.0",
+   "source": {
+    "repository": "https://github.com/linebender/resvg",
+    "ref": "v0.50.0",
+    "commit": "5bdbae64eefadc4bf0caa56dcf91702037929086",
+    "path": "crates/resvg/src/filter/iir_blur.rs"
+   },
+   "relationships": [
+    "copied",
+    "modified",
+    "linked"
+   ],
+   "local_paths": [
+    "vendor/resvg/src/filter/iir_blur.rs"
+   ],
+   "license_expression": "BSD-2-Clause",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/resvg-iir-blur/LICENSE",
+     "sha256": "a9371cfa1c4d8146817a501ef944663b8a40ee684f767b21ccb1c7047ac7cf00",
+     "source_url": "https://www.ipol.im/pub/art/2013/87/gaussian_20131215.tgz",
+     "source_path": "gaussian_20131215/BSD_simplified.txt",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "pinned-file",
+     "path": "vendor/resvg/LICENSE-BSD-2-Clause",
+     "sha256": "a9371cfa1c4d8146817a501ef944663b8a40ee684f767b21ccb1c7047ac7cf00"
+    }
+   ],
+   "notice": "The resvg IIR Gaussian blur credits Pascal Getreuer's Simplified BSD implementation. The copyright notice from `gaussian_conv_am.c` and the license from `BSD_simplified.txt` come from the [original Gaussian convolution source archive](https://www.ipol.im/pub/art/2013/87/gaussian_20131215.tgz)."
+  },
+  {
+   "id": "rough-rs",
+   "name": "rough-rs roughr",
+   "version": "0.12.0",
+   "source": {
+    "repository": "https://github.com/orhanbalci/rough-rs.git",
+    "ref": "roughr@0.12.0",
+    "commit": "b1c2d96c944da4e74275aa09892be14e2d54445a",
+    "path": "roughr"
+   },
+   "relationships": [
+    "copied",
+    "modified"
+   ],
+   "local_paths": [
+    "crates/roughr"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/rough-rs/LICENSE",
+     "sha256": "0bef4264af5b4af4de4b01700f27afb7bdaf7498949692ff272ebf24489b0531",
+     "source_url": "https://raw.githubusercontent.com/orhanbalci/rough-rs/b1c2d96c944da4e74275aa09892be14e2d54445a/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "pinned-source",
+     "evidence": "roughr@0.12.0 peeled Git tag and the original local fork commit"
+    }
+   ],
+   "notice": "roughr-merman is a modified in-tree fork of the rough-rs roughr crate."
+  },
+  {
+   "id": "roughjs",
+   "name": "Rough.js",
+   "version": "4.6.6",
+   "source": {
+    "repository": "https://github.com/pshihn/rough.git",
+    "ref": "npm:roughjs@4.6.6",
+    "commit": "56a2762171b1294d643501e8d14f120db6b27bd7",
+    "path": "src"
+   },
+   "relationships": [
+    "behavior-reference",
+    "translated"
+   ],
+   "local_paths": [
+    "crates/roughr"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/roughjs/LICENSE",
+     "sha256": "dca9a392272606ac748ac0976a2a1133f14eef841c27beaa51a844d53c56a09d",
+     "source_url": "https://raw.githubusercontent.com/pshihn/rough/56a2762171b1294d643501e8d14f120db6b27bd7/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "npm",
+     "path": "playground/package-lock.json",
+     "package_path": "node_modules/roughjs",
+     "version": "4.6.6",
+     "integrity": "sha512-ZUz/69+SYpFN/g/lUlo2FXcIjRkSu3nDarreVdGGndHEBJ6cXPdKguS8JGxwj5HA5xIbVKSmLgr5b3AWxtRfvQ=="
+    }
+   ],
+   "notice": "The roughr fork aligns its randomization and drawing-operation semantics with Rough.js as used by Mermaid."
+  },
+  {
+   "id": "sdk-cousine",
+   "name": "Cousine SDK fallback fonts",
+   "version": "google-fonts@62e55e586fc0c29d428ee47b7c359cd33143f93d",
+   "source": {
+    "repository": "https://github.com/google/fonts.git",
+    "ref": "62e55e586fc0c29d428ee47b7c359cd33143f93d",
+    "commit": "62e55e586fc0c29d428ee47b7c359cd33143f93d",
+    "path": "ofl/cousine"
+   },
+   "relationships": [
+    "embedded"
+   ],
+   "local_paths": [
+    "crates/merman-export/assets/fonts"
+   ],
+   "license_expression": "OFL-1.1",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/sdk-cousine/OFL.txt",
+     "sha256": "b81c4d4dc0a9f72c9155e78187316e016e2012a8102468804173dc61468b906d",
+     "source_url": "https://raw.githubusercontent.com/google/fonts/62e55e586fc0c29d428ee47b7c359cd33143f93d/ofl/cousine/OFL.txt",
+     "source_path": "ofl/cousine/OFL.txt",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "pinned-source",
+     "evidence": "crates/merman-export/assets/fonts/manifest.json"
+    }
+   ],
+   "notice": "The optional bundled-fonts capability embeds unmodified Cousine Regular, Bold and Italic under OFL-1.1. The runtime font manifest pins source identity and exact bytes."
+  },
+  {
+   "id": "sanitize-url",
+   "name": "sanitize-url",
+   "version": "7.1.2",
+   "source": {
+    "repository": "https://github.com/braintree/sanitize-url.git",
+    "ref": "v7.1.2",
+    "commit": "206cb8b942b10dad28dd3d31db3bf39e3fcdd7aa",
+    "path": "src"
+   },
+   "relationships": [
+    "modified",
+    "translated"
+   ],
+   "local_paths": [
+    "crates/merman-markup/src/url.rs"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/sanitize-url/LICENSE",
+     "sha256": "0984740e0c3d725c8044dec7edcefe1dbce180ef5a7bc710c251e19607000158",
+     "source_url": "https://raw.githubusercontent.com/braintree/sanitize-url/206cb8b942b10dad28dd3d31db3bf39e3fcdd7aa/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "repository",
+     "repository_id": "sanitize-url"
+    }
+   ],
+   "notice": "Merman's URL sanitization behavior is a source-backed Rust translation of sanitize-url."
+  },
+  {
+   "id": "unicode-linebreak",
+   "name": "unicode-linebreak",
+   "version": "0.1.5",
+   "source": {
+    "repository": "https://github.com/axelf4/unicode-linebreak",
+    "ref": "v0.1.5",
+    "commit": "829adeed3c07ed160c1c721b61806eb902a4c1f0",
+    "path": "."
+   },
+   "relationships": [
+    "copied",
+    "modified"
+   ],
+   "local_paths": [
+    "crates/merman-unicode-linebreak"
+   ],
+   "license_expression": "Apache-2.0",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/unicode-linebreak/LICENSE",
+     "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+     "source_url": "https://raw.githubusercontent.com/axelf4/unicode-linebreak/829adeed3c07ed160c1c721b61806eb902a4c1f0/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "pinned-file",
+     "path": "crates/merman-unicode-linebreak/UPSTREAM.json",
+     "sha256": "4eaeabeaf071ea342cbc92ddac9f2d255adb13c76dbda640c7a97d0ad5028874"
+    },
+    {
+     "type": "pinned-file",
+     "path": "crates/merman-unicode-linebreak/src/shared.rs",
+     "sha256": "e0c98ea10f78491f567e2a18bcb41b3f0ae01ce587d8b3a16ce0dc1097919109"
+    },
+    {
+     "type": "pinned-file",
+     "path": "crates/merman-unicode-linebreak/src/tables.rs",
+     "sha256": "1821b437dfb31164ce8180af3937ca42270f1edf963a2d2e41cbaaf999553c94"
+    },
+    {
+     "type": "pinned-file",
+     "path": "crates/merman-unicode-linebreak/LICENSE",
+     "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+   ],
+   "notice": "merman-unicode-linebreak is an Apache-2.0 fork of unicode-linebreak 0.1.5, preserving its published Unicode 15.0 generated tables and extending character iteration for cooperative cancellation. UPSTREAM.json records the exact v0.1.5 Git revision and crates.io archive SHA-256 3b09c83c3c29d37506a3e260c08c03743a6bb66a9cd432c6934ab501a190571f."
+  },
+  {
+   "id": "venn-js",
+   "name": "@upsetjs/venn.js",
+   "version": "2.0.0",
+   "source": {
+    "repository": "https://github.com/upsetjs/venn.js.git",
+    "ref": "v2.0.0",
+    "commit": "350c835aab4a92a7570963c28f725cf9f6e5f258",
+    "path": "src"
+   },
+   "relationships": [
+    "modified",
+    "translated"
+   ],
+   "local_paths": [
+    "crates/merman-render-charts/src/venn/solver.rs",
+    "crates/merman-render-charts/src/venn/theme/css_binding.rs"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/venn-js/LICENSE",
+     "sha256": "6a3508febf2cfccfee96597394543a6154a4bb0b1f91f28404be42c09e9fcb54",
+     "source_url": "https://raw.githubusercontent.com/upsetjs/venn.js/350c835aab4a92a7570963c28f725cf9f6e5f258/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "npm",
+     "path": "playground/package-lock.json",
+     "package_path": "node_modules/@upsetjs/venn.js",
+     "version": "2.0.0",
+     "integrity": "sha512-WbBhLrooyePuQ1VZxrJjtLvTc4NVfpOyKx0sKqioq9bX1C1m7Jgykkn8gLrtwumBioXIqam8DLxp88Adbue6Hw=="
+    }
+   ],
+   "notice": "The Venn family uses a modified Rust translation of the venn.js geometry and layout kernel."
+  },
+  {
+   "id": "wasm-minimal-protocol",
+   "name": "wasm-minimal-protocol",
+   "version": "0.2.1",
+   "source": {
+    "repository": "https://github.com/typst-community/wasm-minimal-protocol.git",
+    "ref": "wasm-minimal-protocol-0.2.1",
+    "commit": "b595eb790d9926dd91afc37d98c2e1fd3102cb2a",
+    "path": "crates/macro"
+   },
+   "relationships": [
+    "linked"
+   ],
+   "local_paths": [
+    "Cargo.lock",
+    "crates/merman-typst-plugin"
+   ],
+   "license_expression": "Unlicense",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/wasm-minimal-protocol/LICENSE",
+     "sha256": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+     "source_url": "https://raw.githubusercontent.com/typst-community/wasm-minimal-protocol/b595eb790d9926dd91afc37d98c2e1fd3102cb2a/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "cargo",
+     "path": "Cargo.lock",
+     "package": "wasm-minimal-protocol",
+     "version": "0.2.1",
+     "checksum": "3a68dc57cf1a4c4e99a8dbe5a7d76f37bfd7db89860b6797c027027acf6da50a"
+    }
+   ],
+   "notice": "The Typst WASM transport links wasm-minimal-protocol; its upstream license file is the Unlicense text."
+  },
+  {
+   "id": "tree-sitter-generator",
+   "name": "Tree-sitter",
+   "version": "0.27.2",
+   "source": {
+    "repository": "https://github.com/tree-sitter/tree-sitter.git",
+    "ref": "v0.27.2",
+    "commit": "3fb7be49145acfb07e33b61ed5689e2b6771b2e9",
+    "path": "."
+   },
+   "relationships": [
+    "copied",
+    "generated"
+   ],
+   "local_paths": [
+    "distribution/tree-sitter-mermaid"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/tree-sitter/LICENSE",
+     "sha256": "c5cfb43042b6b72045f4ba997834d0a7786d2793d91680868b5815b39f14fc78",
+     "source_url": "https://raw.githubusercontent.com/tree-sitter/tree-sitter/3fb7be49145acfb07e33b61ed5689e2b6771b2e9/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "repository",
+     "repository_id": "tree-sitter"
+    }
+   ],
+   "notice": "The language package uses the pinned generator and copies its generated support headers."
+  },
+  {
+   "id": "tree-sitter-templates",
+   "name": "Tree-sitter binding templates",
+   "version": "0.26.12",
+   "source": {
+    "repository": "https://github.com/tree-sitter/tree-sitter.git",
+    "ref": "v0.26.12",
+    "commit": "808e4b1fc06e269a107c4bd8bd936cc6fde18b00",
+    "path": "."
+   },
+   "relationships": [
+    "copied",
+    "modified"
+   ],
+   "local_paths": [
+    "distribution/tree-sitter-mermaid"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/tree-sitter/LICENSE",
+     "sha256": "c5cfb43042b6b72045f4ba997834d0a7786d2793d91680868b5815b39f14fc78",
+     "source_url": "https://raw.githubusercontent.com/tree-sitter/tree-sitter/808e4b1fc06e269a107c4bd8bd936cc6fde18b00/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "repository",
+     "repository_id": "tree-sitter-templates"
+    }
+   ],
+   "notice": "The language package retains modified C, Rust, and Node binding templates and the WASM build helper from Tree-sitter 0.26.12."
+  },
+  {
+   "id": "tree-sitter-mermaid-mermaid-baseline",
+   "name": "Mermaid (tree-sitter-mermaid baseline)",
+   "version": "11.16.1",
+   "source": {
+    "repository": "https://github.com/mermaid-js/mermaid.git",
+    "ref": "mermaid@11.16.1",
+    "commit": "7ecca0cd7f1658ef74f4e7e91f925724ef403bbf",
+    "path": "packages/mermaid"
+   },
+   "relationships": [
+    "behavior-reference",
+    "fixtures",
+    "translated"
+   ],
+   "local_paths": [
+    "distribution/tree-sitter-mermaid"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/mermaid/LICENSE",
+     "sha256": "ec9fb67dcb25eccc416ed56e1aab819222c805a2a4bfe4cb19e7556bf2ffde80",
+     "source_url": "https://raw.githubusercontent.com/mermaid-js/mermaid/7ecca0cd7f1658ef74f4e7e91f925724ef403bbf/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "pinned-file",
+     "path": "distribution/tree-sitter-mermaid/metadata/provenance.json",
+     "sha256": "113d3510e5ca70b259d36a0c6a8786d84d9f390987cfa749bcbaf874bf4a7d3b"
+    },
+    {
+     "type": "pinned-file",
+     "path": "distribution/tree-sitter-mermaid/metadata/derivations.json",
+     "sha256": "84de9f753fc4dfce6c6e19851652c46515190ef37d9ec931339ce20f92e317ab"
+    },
+    {
+     "type": "pinned-file",
+     "path": "distribution/tree-sitter-mermaid/test/fixtures/family-roots.json",
+     "sha256": "f01908fa91e368a074cba098296b595e283bb39df946c50038748606d656333d"
+    }
+   ],
+   "notice": "The language package retains the exact Mermaid 11.16.1 syntax baseline for its original 35 diagram families and their representative fixtures. Agentflow and Usecase additions are attributed separately to Mermaid 12.0.0; this component intentionally does not move with the repository baseline."
+  },
+  {
+   "id": "tree-sitter-mermaid-mermaid-12-new-families",
+   "name": "Mermaid (tree-sitter-mermaid Agentflow and Usecase additions)",
+   "version": "12.0.0",
+   "source": {
+    "repository": "https://github.com/mermaid-js/mermaid.git",
+    "ref": "mermaid@12.0.0",
+    "commit": "98a0945418c76238f15df2afaddbba4272656c3b",
+    "path": "packages/mermaid"
+   },
+   "relationships": [
+    "behavior-reference",
+    "fixtures",
+    "translated"
+   ],
+   "local_paths": [
+    "distribution/tree-sitter-mermaid/grammar/families/agentflow.js",
+    "distribution/tree-sitter-mermaid/grammar/families/usecase.js",
+    "distribution/tree-sitter-mermaid/test/corpus/families/agentflow.txt",
+    "distribution/tree-sitter-mermaid/test/corpus/families/usecase.txt",
+    "distribution/tree-sitter-mermaid/test/fixtures/family-roots.json"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/mermaid/LICENSE",
+     "sha256": "ec9fb67dcb25eccc416ed56e1aab819222c805a2a4bfe4cb19e7556bf2ffde80",
+     "source_url": "https://raw.githubusercontent.com/mermaid-js/mermaid/98a0945418c76238f15df2afaddbba4272656c3b/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "pinned-file",
+     "path": "distribution/tree-sitter-mermaid/metadata/provenance.json",
+     "sha256": "113d3510e5ca70b259d36a0c6a8786d84d9f390987cfa749bcbaf874bf4a7d3b"
+    },
+    {
+     "type": "pinned-file",
+     "path": "distribution/tree-sitter-mermaid/metadata/derivations.json",
+     "sha256": "84de9f753fc4dfce6c6e19851652c46515190ef37d9ec931339ce20f92e317ab"
+    },
+    {
+     "type": "pinned-file",
+     "path": "distribution/tree-sitter-mermaid/test/fixtures/family-roots.json",
+     "sha256": "f01908fa91e368a074cba098296b595e283bb39df946c50038748606d656333d"
+    }
+   ],
+   "notice": "The language package translates Agentflow and Usecase syntax from the pinned Mermaid 12.0.0 source and carries source-backed editor corpus cases. Existing diagram-family derivations retain their separately recorded Mermaid 11.16.1 source identity."
+  },
+  {
+   "id": "tree-sitter-mermaid-zenuml-baseline",
+   "name": "ZenUML Core (tree-sitter-mermaid baseline)",
+   "version": "3.50.1",
+   "source": {
+    "repository": "https://github.com/mermaid-js/zenuml-core.git",
+    "ref": "v3.50.1",
+    "commit": "38404ccc14243ed54ab45b804b2eb6f2ca73af36",
+    "path": "."
+   },
+   "relationships": [
+    "behavior-reference",
+    "fixtures",
+    "translated"
+   ],
+   "local_paths": [
+    "distribution/tree-sitter-mermaid"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/zenuml-core/LICENSE",
+     "sha256": "d4a77cbf1dc0975cd4be7266972dc6d3a6c6d68d43235384d6e4b6f12934e978",
+     "source_url": "https://raw.githubusercontent.com/mermaid-js/zenuml-core/38404ccc14243ed54ab45b804b2eb6f2ca73af36/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "pinned-file",
+     "path": "distribution/tree-sitter-mermaid/metadata/provenance.json",
+     "sha256": "113d3510e5ca70b259d36a0c6a8786d84d9f390987cfa749bcbaf874bf4a7d3b"
+    },
+    {
+     "type": "pinned-file",
+     "path": "distribution/tree-sitter-mermaid/metadata/derivations.json",
+     "sha256": "84de9f753fc4dfce6c6e19851652c46515190ef37d9ec931339ce20f92e317ab"
+    },
+    {
+     "type": "pinned-file",
+     "path": "distribution/tree-sitter-mermaid/test/fixtures/family-roots.json",
+     "sha256": "f01908fa91e368a074cba098296b595e283bb39df946c50038748606d656333d"
+    }
+   ],
+   "notice": "The language package follows the exact ZenUML Core 3.50.1 companion baseline and carries its representative wrapper fixture; this component intentionally does not move with the repository baseline."
+  },
+  {
+   "id": "monaqa-tree-sitter-mermaid",
+   "name": "monaqa/tree-sitter-mermaid",
+   "version": "0.0.2",
+   "source": {
+    "repository": "https://github.com/monaqa/tree-sitter-mermaid.git",
+    "ref": "master",
+    "commit": "90ae195b31933ceb9d079abfa8a3ad0a36fee4cc",
+    "path": "."
+   },
+   "relationships": [
+    "behavior-reference"
+   ],
+   "local_paths": [
+    "distribution/tree-sitter-mermaid"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/tree-sitter-mermaid-monaqa/LICENSE",
+     "sha256": "40e46efcec726e70cc95c553ac377674f0a5d2eec6089483ba237af7dae4c54c",
+     "source_url": "https://raw.githubusercontent.com/monaqa/tree-sitter-mermaid/90ae195b31933ceb9d079abfa8a3ad0a36fee4cc/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "repository",
+     "repository_id": "monaqa-tree-sitter-mermaid"
+    }
+   ],
+   "notice": "The language package uses this grammar as the fixed downstream editor compatibility reference; it is not the public CST schema authority."
+  },
+  {
+   "id": "pappasam-tree-sitter-mermaid",
+   "name": "pappasam/tree-sitter-mermaid",
+   "version": "0.1.0",
+   "source": {
+    "repository": "https://github.com/pappasam/tree-sitter-mermaid.git",
+    "ref": "main",
+    "commit": "1a11e2d8cf11afcfdb768f537c1a9bde294c24f9",
+    "path": "."
+   },
+   "relationships": [
+    "behavior-reference",
+    "modified"
+   ],
+   "local_paths": [
+    "distribution/tree-sitter-mermaid"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/tree-sitter-mermaid-pappasam/LICENSE",
+     "sha256": "66f5a051ab96d2bb3ecccf32f6db1d97245dfcee2f0563de3e3267e827717061",
+     "source_url": "https://raw.githubusercontent.com/pappasam/tree-sitter-mermaid/1a11e2d8cf11afcfdb768f537c1a9bde294c24f9/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "repository",
+     "repository_id": "pappasam-tree-sitter-mermaid"
+    },
+    {
+     "type": "pinned-file",
+     "path": "distribution/tree-sitter-mermaid/metadata/derivations.json",
+     "sha256": "84de9f753fc4dfce6c6e19851652c46515190ef37d9ec931339ce20f92e317ab"
+    }
+   ],
+   "notice": "The language package modifies selected grammar helpers and Flowchart/Mindmap seeds; metadata/derivations.json records each local path and source range."
+  },
+  {
+   "id": "singularity-tree-sitter-mermaid",
+   "name": "singularity-parser-mermaid",
+   "version": "0.9.1",
+   "source": {
+    "repository": "https://github.com/singularity-ng/singularity-parser-mermaid.git",
+    "ref": "main",
+    "commit": "f5ac2752fbf0f74f9c836014b87e511303d2abae",
+    "path": "."
+   },
+   "relationships": [
+    "behavior-reference"
+   ],
+   "local_paths": [
+    "distribution/tree-sitter-mermaid"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/tree-sitter-mermaid-singularity/LICENSE",
+     "sha256": "601f9a3a5d582af11bd0386a3352435f8765b1d35bee882e5dc7ebb29cf3b540",
+     "source_url": "https://raw.githubusercontent.com/singularity-ng/singularity-parser-mermaid/f5ac2752fbf0f74f9c836014b87e511303d2abae/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "repository",
+     "repository_id": "singularity-tree-sitter-mermaid"
+    }
+   ],
+   "notice": "The language package retains this implementation as an additional behavior reference for grammar and query coverage."
+  },
+  {
+   "id": "zenuml-core",
+   "name": "ZenUML Core",
+   "version": "3.50.1",
+   "source": {
+    "repository": "https://github.com/mermaid-js/zenuml-core.git",
+    "ref": "v3.50.1",
+    "commit": "38404ccc14243ed54ab45b804b2eb6f2ca73af36",
+    "path": "."
+   },
+   "relationships": [
+    "behavior-reference",
+    "copied",
+    "modified",
+    "translated"
+   ],
+   "local_paths": [
+    "crates/merman-core-sequence/src/zenuml",
+    "crates/merman-render-sequence/assets/zenuml",
+    "crates/merman-render-sequence/src/zenuml"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/zenuml-core/LICENSE",
+     "sha256": "d4a77cbf1dc0975cd4be7266972dc6d3a6c6d68d43235384d6e4b6f12934e978",
+     "source_url": "https://raw.githubusercontent.com/mermaid-js/zenuml-core/38404ccc14243ed54ab45b804b2eb6f2ca73af36/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "repository",
+     "repository_id": "zenuml-core"
+    },
+    {
+     "type": "npm",
+     "path": "playground/package-lock.json",
+     "package_path": "node_modules/@zenuml/core",
+     "version": "3.50.1",
+     "integrity": "sha512-Q18BXvIfhRuGw0JfO4e+pltG04Phhv2E7n35EWTNSZKKH/HEkyE4Sh7KERb9dqaOfjOdRdKvLG0YekjK3fcDXw=="
+    }
+   ],
+   "notice": "Merman's ZenUML grammar, model, renderer, emoji/icon data, and behavior probes follow the admitted ZenUML Core 3.50.1 source baseline."
+  },
+  {
+   "id": "roxmltree-ego-tree",
+   "name": "ego-tree code in roxmltree",
+   "version": "roxmltree 0.21.2",
+   "source": {
+    "repository": "https://github.com/RazrFalcon/roxmltree",
+    "ref": "crates.io:roxmltree@0.21.2",
+    "commit": "b04f75f6a0d17c6248de3eb1b1013bf1bbac44ae",
+    "path": "src/lib.rs"
+   },
+   "relationships": [
+    "linked"
+   ],
+   "local_paths": [
+    "Cargo.lock",
+    "crates/merman-render/Cargo.toml",
+    "crates/merman-render-core/Cargo.toml",
+    "crates/merman-render-graph/Cargo.toml",
+    "vendor/usvg/Cargo.toml"
+   ],
+   "license_expression": "ISC",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/roxmltree-ego-tree/LICENSE-ISC",
+     "sha256": "c6a4ae2a0565d17ac7fccae808275596fc5959ffdf507107d001bc4669189e45",
+     "source_url": "https://raw.githubusercontent.com/causal-agent/ego-tree/v0.6.3/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "cargo",
+     "path": "Cargo.lock",
+     "package": "roxmltree",
+     "version": "0.21.2",
+     "checksum": "9da7f59328b09405b181fee1018925fad50f157afb43c0c0f5c522c256dd5907"
+    }
+   ],
+   "notice": "roxmltree identifies its tree structure as derived from ego-tree under ISC. This notice supplements the roxmltree crate licenses listed in the Rust dependency report."
+  },
+  {
+   "id": "usvg",
+   "name": "usvg",
+   "version": "0.50.0 with contextual fallback and font instances",
+   "source": {
+    "repository": "https://github.com/linebender/resvg",
+    "ref": "v0.50.0",
+    "commit": "5bdbae64eefadc4bf0caa56dcf91702037929086",
+    "path": "crates/usvg"
+   },
+   "relationships": [
+    "copied",
+    "modified",
+    "linked"
+   ],
+   "local_paths": [
+    "vendor/usvg"
+   ],
+   "license_expression": "Apache-2.0 OR MIT",
+   "selected_license": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/usvg/LICENSE-APACHE",
+     "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9",
+     "source_url": "https://raw.githubusercontent.com/linebender/resvg/5bdbae64eefadc4bf0caa56dcf91702037929086/crates/usvg/LICENSE-APACHE",
+     "source_path": "crates/usvg/LICENSE-APACHE",
+     "role": "license"
+    },
+    {
+     "path": "THIRD_PARTY_LICENSES/usvg/LICENSE-MIT",
+     "sha256": "f5d934dc281b44e0003ee461ac740b18b6629a454decd872c774d34e4ee0b21d",
+     "source_url": "https://raw.githubusercontent.com/linebender/resvg/5bdbae64eefadc4bf0caa56dcf91702037929086/crates/usvg/LICENSE-MIT",
+     "source_path": "crates/usvg/LICENSE-MIT",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "pinned-file",
+     "path": "vendor/usvg/UPSTREAM.md",
+     "sha256": "0674b0963895def3d9683b353a098dae286bba0f286b37d614fba5c359f0f275"
+    }
+   ],
+   "notice": "The Merman SVG parser retains the selected native font instance in shaping, outlines, and export evidence."
+  },
+  {
+   "id": "pele",
+   "name": "Pele",
+   "version": "1.13.0",
+   "source": {
+    "repository": "https://github.com/obsidianmd/pele",
+    "ref": "main",
+    "commit": "3a2f075ee0c3d914f0fad3545fc0f193693975ac",
+    "path": "src/layout"
+   },
+   "relationships": [
+    "translated"
+   ],
+   "local_paths": [
+    "crates/merman-layout-pele"
+   ],
+   "license_expression": "MIT",
+   "license_files": [
+    {
+     "path": "THIRD_PARTY_LICENSES/pele/LICENSE",
+     "sha256": "311bccc30de6f7b9cbfb64232bb0c911ccb2191abe316550813ae25b2c7925b9",
+     "source_url": "https://raw.githubusercontent.com/obsidianmd/pele/3a2f075ee0c3d914f0fad3545fc0f193693975ac/LICENSE",
+     "source_path": "LICENSE",
+     "role": "license"
+    }
+   ],
+   "locks": [
+    {
+     "type": "pinned-source",
+     "evidence": "crates/merman-layout-pele is an operation-faithful Rust translation of Pele's src/layout (layered.ts, compound.ts, components.ts, lanes.ts) at 3a2f075ee0c3d914f0fad3545fc0f193693975ac, verified bit-for-bit against Pele 1.13.0 by the differential fixtures under crates/merman-layout-pele/tests."
+    }
+   ],
+   "notice": "The merman-layout-pele crate contains a Rust source translation of Pele's Sugiyama-style layered layout engine (layered.ts, compound.ts, components.ts, lanes.ts)."
+  }
+ ]
 }

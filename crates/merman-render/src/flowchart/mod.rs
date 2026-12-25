@@ -13,6 +13,8 @@ pub(crate) mod dagre;
 pub mod elk;
 #[cfg(feature = "layout-shoal-flat")]
 use merman_render_flow::measured;
+#[cfg(feature = "layout-pele")]
+pub(crate) mod pele;
 #[cfg(feature = "layout-shoal-flat")]
 pub(crate) mod shoal;
 

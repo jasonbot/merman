@@ -2692,6 +2692,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "merman-layout-pele"
+version = "0.13.1"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "merman-layout-shoal"
 version = "0.13.1"
 
@@ -2775,6 +2783,7 @@ dependencies = [
  "merman-core",
  "merman-fixture-render-context",
  "merman-layout-elk",
+ "merman-layout-pele",
  "merman-layout-shoal",
  "merman-markup",
  "merman-model",

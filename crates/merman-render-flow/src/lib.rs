@@ -189,7 +189,8 @@ pub mod layout_config;
         feature = "layout-elk",
         feature = "layout-grid",
         feature = "layout-layered",
-        feature = "layout-shoal-flat"
+        feature = "layout-shoal-flat",
+        feature = "layout-pele"
     ),
     any(
         feature = "diagram-agentflow",

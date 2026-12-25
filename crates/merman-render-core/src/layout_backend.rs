@@ -37,6 +37,7 @@ pub enum GraphLayoutBackend {
     Layered,
     CoseBilkent,
     Shoal,
+    Pele,
     Swimlane,
     TidyTree,
 }
@@ -60,6 +61,7 @@ impl GraphLayoutBackend {
             Self::Grid => "grid",
             Self::Layered => "layered",
             Self::Shoal => "shoal",
+            Self::Pele => "pele",
             Self::Swimlane => "swimlane",
             Self::TidyTree => "tidy-tree",
         }
@@ -74,6 +76,7 @@ impl GraphLayoutBackend {
             Self::Layered => Some(RenderCapability::LayoutLayered),
             Self::CoseBilkent => Some(RenderCapability::LayoutCytoscape),
             Self::Shoal => Some(RenderCapability::LayoutShoal),
+            Self::Pele => Some(RenderCapability::LayoutPele),
         }
     }
 

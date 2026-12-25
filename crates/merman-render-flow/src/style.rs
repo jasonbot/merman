@@ -592,7 +592,8 @@ impl<'a> FlowchartLayoutClassStyles<'a> {
         feature = "layout-elk",
         feature = "layout-grid",
         feature = "layout-layered",
-        feature = "layout-shoal-flat"
+        feature = "layout-shoal-flat",
+        feature = "layout-pele"
     ))]
     pub(crate) fn apply_box_metrics(
         &mut self,

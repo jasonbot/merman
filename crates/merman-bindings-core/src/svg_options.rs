@@ -124,16 +124,18 @@ pub enum LayoutBackendOption {
     #[serde(rename = "cose-bilkent", alias = "cytoscape")]
     Cytoscape,
     Shoal,
+    Pele,
     Grid,
     Layered,
 }
 
 impl LayoutBackendOption {
-    pub(super) const ALL: [Self; 6] = [
+    pub(super) const ALL: [Self; 7] = [
         Self::Dagre,
         Self::Elk,
         Self::Cytoscape,
         Self::Shoal,
+        Self::Pele,
         Self::Grid,
         Self::Layered,
     ];
@@ -157,6 +159,7 @@ impl LayoutBackendOption {
             Self::Elk => "elk",
             Self::Cytoscape => "cose-bilkent",
             Self::Shoal => "shoal",
+            Self::Pele => "pele",
             Self::Grid => "grid",
             Self::Layered => "layered",
         }
@@ -168,6 +171,7 @@ impl LayoutBackendOption {
             Self::Elk => CapabilityKey::LayoutElk,
             Self::Cytoscape => CapabilityKey::LayoutCytoscape,
             Self::Shoal => CapabilityKey::LayoutShoal,
+            Self::Pele => CapabilityKey::LayoutPele,
             Self::Grid => CapabilityKey::LayoutGrid,
             Self::Layered => CapabilityKey::LayoutLayered,
         }

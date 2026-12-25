@@ -2,7 +2,7 @@
 
 # Capability Surface v1
 
-Semantic digest: `sha256:1adeedc1fe979f2b31914679ea4987efb72e21d5ce46124a0ac2b2a42699326c`
+Semantic digest: `sha256:1a6c49b9c3f493c8fa2c86260c8d581028f36c9533749d9c13c2a91982a63296`
 
 ## Public Leaves
 
@@ -20,6 +20,7 @@ Semantic digest: `sha256:1adeedc1fe979f2b31914679ea4987efb72e21d5ce46124a0ac2b2a
 | `layout-elk` | `Engine` | `native`, `web`, `typst` | `svg` | Enable Mermaid ELK-backed layout behavior. |
 | `layout-grid` | `Engine` | `native`, `web` | `svg` | Select Mermaid Grid for Flowchart, Swimlane, Agentflow, Class, ER, Mindmap, Requirement, State, and Usecase SVG layout. |
 | `layout-layered` | `Engine` | `native`, `web` | `svg` | Select Mermaid Layered for Flowchart, Swimlane, Agentflow, Class, ER, Mindmap, Requirement, State, and Usecase SVG layout. |
+| `layout-pele` | `Engine` | `native`, `web` | `svg` | Select the Pele Sugiyama layout engine for Flowchart and Agentflow SVG layout. |
 | `layout-shoal` | `Engine` | `native`, `typst`, `web` | none | Prefer Shoal by default when available for Flowchart, Agentflow, Architecture, C4, Class, State, ER, Requirement, Swimlane, and Usecase diagrams, or route Block edges on the existing grid. The lean-flowchart Cargo entry point supports layout-shoal and layout-shoal-flat. |
 | `markdown` | `Tool` | `native` | none | Compile CLI Markdown batch conversion. |
 | `math` | `Engine` | `native`, `web` | `svg` | Render Mermaid math labels with the selected math engine. |

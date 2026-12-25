@@ -442,6 +442,8 @@ fn layout_value_parser() -> impl TypedValueParser<Value = String> {
         "elk",
         #[cfg(feature = "layout-shoal")]
         "shoal",
+        #[cfg(feature = "layout-pele")]
+        "pele",
         #[cfg(feature = "layout-cytoscape")]
         "cose-bilkent",
         #[cfg(feature = "diagram-mindmap")]

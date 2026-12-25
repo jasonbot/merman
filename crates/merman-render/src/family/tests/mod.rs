@@ -1264,6 +1264,11 @@ fn session_report_accounts_for_every_metered_layout_family() {
             "---\nconfig:\n  layout: shoal\n---\nflowchart LR\nA --> B",
             DiagramFamilyId::FLOWCHART,
         ),
+        #[cfg(feature = "layout-pele")]
+        (
+            "---\nconfig:\n  layout: pele\n---\nflowchart LR\nA --> B",
+            DiagramFamilyId::FLOWCHART,
+        ),
         (
             "---\nconfig:\n  layout: tidy-tree\n---\nmindmap\n  Root\n    First child\n    Second child\n",
             DiagramFamilyId::MINDMAP,
@@ -4406,6 +4411,11 @@ fn edge_geometry_json_family_cases_match_actual_svg_coordinates() {
         (
             "shoal_nested",
             "---\nconfig:\n  layout: shoal\n  htmlLabels: false\n---\nflowchart LR\nsubgraph Outer\n A((Circle)) -->|inner| B{Diamond}\nend\nB -->|outer| C[End]",
+        ),
+        #[cfg(feature = "layout-pele")]
+        (
+            "pele_nested",
+            "---\nconfig:\n  layout: pele\n  htmlLabels: false\n---\nflowchart LR\nsubgraph Outer\n A((Circle)) -->|inner| B{Diamond}\nend\nB -->|outer| C[End]",
         ),
         (
             "swimlane_nested",

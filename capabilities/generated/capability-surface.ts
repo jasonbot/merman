@@ -2,7 +2,7 @@
 // Source: capabilities/feature-surface-v1.json. Do not edit directly.
 
 export const CAPABILITY_DESCRIPTOR_SCHEMA_VERSION = 1 as const;
-export const CAPABILITY_DESCRIPTOR_DIGEST = "sha256:1adeedc1fe979f2b31914679ea4987efb72e21d5ce46124a0ac2b2a42699326c" as const;
+export const CAPABILITY_DESCRIPTOR_DIGEST = "sha256:1a6c49b9c3f493c8fa2c86260c8d581028f36c9533749d9c13c2a91982a63296" as const;
 
 export const TARGETS = [
   {
@@ -147,6 +147,18 @@ export const CAPABILITIES = [
   {
     "description": "Select Mermaid Layered for Flowchart, Swimlane, Agentflow, Class, ER, Mindmap, Requirement, State, and Usecase SVG layout.",
     "id": "layout-layered",
+    "implications": [
+      "svg"
+    ],
+    "kind": "engine",
+    "targets": [
+      "native",
+      "web"
+    ]
+  },
+  {
+    "description": "Select the Pele Sugiyama layout engine for Flowchart and Agentflow SVG layout.",
+    "id": "layout-pele",
     "implications": [
       "svg"
     ],
@@ -689,6 +701,7 @@ export const CAPABILITY_IDS = [
   "layout-elk",
   "layout-grid",
   "layout-layered",
+  "layout-pele",
   "layout-shoal",
   "markdown",
   "math",

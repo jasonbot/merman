@@ -814,6 +814,7 @@ impl CliError {
             };
             match cap_id {
                 "layout-shoal" => cli == "shoal",
+                "layout-pele" => cli == "pele",
                 "layout-dagre" => cli == "dagre",
                 "layout-elk" => cli == "elk" || cli == "flowchart-elk" || cli.starts_with("elk."),
                 "layout-cytoscape" => cli == "cose-bilkent" || cli == "cytoscape",

@@ -124,6 +124,8 @@ macro_rules! native_sdk_artifact_contract {
                 )
             ))]
             $crate::CapabilityKey::LayoutShoal,
+            #[cfg(feature = "layout-pele")]
+            $crate::CapabilityKey::LayoutPele,
             #[cfg(feature = "math")]
             $crate::CapabilityKey::Math,
             #[cfg(all(feature = "outlined-svg", not(target_arch = "wasm32")))]

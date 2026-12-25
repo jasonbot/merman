@@ -14,6 +14,7 @@ pub enum RenderCapability {
     LayoutLayered,
     ParitySvg,
     RoughSvg,
+    LayoutPele,
 }
 
 impl RenderCapability {
@@ -28,6 +29,7 @@ impl RenderCapability {
             Self::LayoutLayered => 1 << 6,
             Self::ParitySvg => 1 << 7,
             Self::RoughSvg => 1 << 8,
+            Self::LayoutPele => 1 << 9,
         }
     }
 
@@ -42,6 +44,7 @@ impl RenderCapability {
             Self::LayoutLayered => "layout-layered",
             Self::ParitySvg => "parity-svg",
             Self::RoughSvg => "rough-svg",
+            Self::LayoutPele => "layout-pele",
         }
     }
 }
@@ -54,7 +57,8 @@ const ALL_RENDER_CAPABILITY_BITS: u16 = RenderCapability::LayoutCytoscape.bit()
     | RenderCapability::LayoutGrid.bit()
     | RenderCapability::LayoutLayered.bit()
     | RenderCapability::ParitySvg.bit()
-    | RenderCapability::RoughSvg.bit();
+    | RenderCapability::RoughSvg.bit()
+    | RenderCapability::LayoutPele.bit();
 
 /// Operation-level permission for optional renderer capabilities.
 ///

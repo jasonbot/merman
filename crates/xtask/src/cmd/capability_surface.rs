@@ -41,6 +41,7 @@ const CAPABILITY_BIT_IDS: &[&str] = &[
     "draw-list",
     "parity-svg",
     "rough-svg",
+    "layout-pele",
 ];
 const GENERATED_OUTPUTS: &[(&str, ArtifactKind)] = &[
     (

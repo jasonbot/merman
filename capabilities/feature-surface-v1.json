@@ -160,6 +160,17 @@
       }
     },
     {
+      "id": "layout-pele",
+      "kind": "engine",
+      "description": "Select the Pele Sugiyama layout engine for Flowchart and Agentflow SVG layout.",
+      "targets": ["native", "web"],
+      "implications": ["svg"],
+      "absence": {
+        "error_id": "missing-capability",
+        "contract": "An explicit Pele request for Flowchart or Agentflow requires layout-pele. An absent or host-denied engine returns a typed missing-capability error. Other families reject Pele as an unsupported layout backend."
+      }
+    },
+    {
       "id": "math",
       "kind": "engine",
       "description": "Render Mermaid math labels with the selected math engine.",

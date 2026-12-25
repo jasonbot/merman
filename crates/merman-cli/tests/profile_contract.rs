@@ -719,6 +719,7 @@ fn expected_layouts(capabilities: &BTreeSet<&str>) -> impl Iterator<Item = &'sta
         ("dagre", capabilities.contains("layout-dagre")),
         ("elk", capabilities.contains("layout-elk")),
         ("shoal", capabilities.contains("layout-shoal")),
+        ("pele", capabilities.contains("layout-pele")),
         ("cose-bilkent", capabilities.contains("layout-cytoscape")),
         ("tidy-tree", cfg!(feature = "diagram-mindmap")),
         ("grid", capabilities.contains("layout-grid")),

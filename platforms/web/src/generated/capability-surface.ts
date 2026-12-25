@@ -2,7 +2,7 @@
 // Source: capabilities/feature-surface-v1.json. Do not edit directly.
 
 export const CAPABILITY_DESCRIPTOR_SCHEMA_VERSION = 1 as const;
-export const CAPABILITY_DESCRIPTOR_DIGEST = "sha256:1adeedc1fe979f2b31914679ea4987efb72e21d5ce46124a0ac2b2a42699326c" as const;
+export const CAPABILITY_DESCRIPTOR_DIGEST = "sha256:1a6c49b9c3f493c8fa2c86260c8d581028f36c9533749d9c13c2a91982a63296" as const;
 
 export const WEB_CAPABILITIES = [
   {
@@ -64,6 +64,13 @@ export const WEB_CAPABILITIES = [
   },
   {
     "id": "layout-layered",
+    "implications": [
+      "svg"
+    ],
+    "kind": "engine"
+  },
+  {
+    "id": "layout-pele",
     "implications": [
       "svg"
     ],
@@ -273,6 +280,7 @@ export const WEB_CAPABILITY_IDS = [
   "layout-elk",
   "layout-grid",
   "layout-layered",
+  "layout-pele",
   "layout-shoal",
   "math",
   "parity-svg",

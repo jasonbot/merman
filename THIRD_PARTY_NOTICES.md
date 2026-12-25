@@ -105,7 +105,7 @@ Components: `cose-base-v1`, `cose-base-v2`, `cytoscape`, `cytoscape-cose-bilkent
 
 Conservative repository source archive inventory covering every translated, copied, linked, embedded, fixture, and behavior-reference component recorded here.
 
-Components: `beautiful-mermaid`, `cose-base-v1`, `cose-base-v2`, `cytoscape`, `cytoscape-cose-bilkent`, `cytoscape-fcose`, `d3-hierarchy`, `d3-path`, `d3-sankey`, `d3-shape`, `dagre`, `dompurify`, `eclipse-elk`, `elkjs`, `fmin`, `graphlib`, `grok-build`, `krilla`, `krilla-icc-profiles`, `krilla-svg`, `layout-base-v1`, `layout-base-v2`, `mermaid`, `mermaid-ascii`, `mermaid-rs-renderer`, `monaqa-tree-sitter-mermaid`, `non-layered-tidy-tree-layout`, `pappasam-tree-sitter-mermaid`, `resvg`, `resvg-iir-blur`, `rough-rs`, `roughjs`, `roxmltree-ego-tree`, `sanitize-url`, `singularity-tree-sitter-mermaid`, `tree-sitter-generator`, `tree-sitter-mermaid-mermaid-12-new-families`, `tree-sitter-mermaid-mermaid-baseline`, `tree-sitter-mermaid-zenuml-baseline`, `tree-sitter-templates`, `unicode-linebreak`, `usvg`, `venn-js`, `wasm-minimal-protocol`, `zenuml-core`.
+Components: `beautiful-mermaid`, `cose-base-v1`, `cose-base-v2`, `cytoscape`, `cytoscape-cose-bilkent`, `cytoscape-fcose`, `d3-hierarchy`, `d3-path`, `d3-sankey`, `d3-shape`, `dagre`, `dompurify`, `eclipse-elk`, `elkjs`, `fmin`, `graphlib`, `grok-build`, `krilla`, `krilla-icc-profiles`, `krilla-svg`, `layout-base-v1`, `layout-base-v2`, `mermaid`, `mermaid-ascii`, `mermaid-rs-renderer`, `monaqa-tree-sitter-mermaid`, `non-layered-tidy-tree-layout`, `pappasam-tree-sitter-mermaid`, `pele`, `resvg`, `resvg-iir-blur`, `rough-rs`, `roughjs`, `roxmltree-ego-tree`, `sanitize-url`, `singularity-tree-sitter-mermaid`, `tree-sitter-generator`, `tree-sitter-mermaid-mermaid-12-new-families`, `tree-sitter-mermaid-mermaid-baseline`, `tree-sitter-mermaid-zenuml-baseline`, `tree-sitter-templates`, `unicode-linebreak`, `usvg`, `venn-js`, `wasm-minimal-protocol`, `zenuml-core`.
 
 ### `tree-sitter-mermaid-source`
 
@@ -622,6 +622,22 @@ The language package modifies selected grammar helpers and Flowchart/Mindmap see
 - Local evidence: `distribution/tree-sitter-mermaid`
 - Legal files:
   - [`THIRD_PARTY_LICENSES/tree-sitter-mermaid-pappasam/LICENSE`](THIRD_PARTY_LICENSES/tree-sitter-mermaid-pappasam/LICENSE) (license, SHA-256 `66f5a051ab96d2bb3ecccf32f6db1d97245dfcee2f0563de3e3267e827717061`)
+
+### Pele (`pele`)
+
+The merman-layout-pele crate contains a Rust source translation of Pele's Sugiyama-style layered layout engine (layered.ts, compound.ts, components.ts, lanes.ts).
+
+- Version: `1.13.0`
+- Source: <https://github.com/obsidianmd/pele>
+- Source ref: `main`
+- Source commit: `3a2f075ee0c3d914f0fad3545fc0f193693975ac`
+- Source path: `src/layout`
+- Relationship: `translated`
+- License expression: `MIT`
+- Artifact scopes: `source-archive`
+- Local evidence: `crates/merman-layout-pele`
+- Legal files:
+  - [`THIRD_PARTY_LICENSES/pele/LICENSE`](THIRD_PARTY_LICENSES/pele/LICENSE) (license, SHA-256 `311bccc30de6f7b9cbfb64232bb0c911ccb2191abe316550813ae25b2c7925b9`)
 
 ### RaTeX (`ratex`)
 

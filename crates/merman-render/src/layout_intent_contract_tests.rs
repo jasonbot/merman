@@ -19,9 +19,10 @@ fn engine(site: serde_json::Value) -> MermaidEngine {
 
 #[test]
 fn explicit_backend_matrix_checks_planning_and_preparation() {
-    use RenderCapability::{LayoutCytoscape, LayoutDagre, LayoutElk, LayoutShoal};
+    use RenderCapability::{LayoutCytoscape, LayoutDagre, LayoutElk, LayoutPele, LayoutShoal};
     for (backend, capability) in [
         ("shoal", LayoutShoal),
+        ("pele", LayoutPele),
         ("dagre", LayoutDagre),
         ("elk", LayoutElk),
         ("cose-bilkent", LayoutCytoscape),
@@ -47,12 +48,14 @@ fn explicit_backend_matrix_checks_planning_and_preparation() {
                 .unwrap()
                 .into_presentation();
             let supported = match family {
-                Id::FLOWCHART | Id::CLASS | Id::MINDMAP => true,
+                Id::FLOWCHART => true,
+                Id::CLASS | Id::MINDMAP => backend != "pele",
                 Id::EVENT_MODELING | Id::C4 => backend == "shoal",
                 _ => false,
             };
             let compiled = match capability {
                 LayoutShoal => crate::layout_shoal_available(),
+                LayoutPele => cfg!(feature = "layout-pele"),
                 LayoutDagre => crate::layout_dagre_available(),
                 LayoutElk => crate::layout_elk_available(),
                 LayoutCytoscape => crate::layout_cytoscape_available(),
@@ -145,6 +148,32 @@ fn implicit_and_explicit_shoal_across_the_family_catalog() {
                 matches!(strict, Err(Error::UnsupportedLayoutBackend {backend: "shoal", diagram_type}) if diagram_type == name),
                 "{name}"
             );
+        }
+    }
+}
+
+#[test]
+fn explicit_pele_across_the_family_catalog() {
+    let explicit = crate::test_support::presentation_config(json!({"layout": "pele"}));
+    for (family, variant) in
+        diagram_family_identities().filter(|(family, _)| family.selector.is_some())
+    {
+        let name = variant.id;
+        let supported = family.id == Id::AGENTFLOW || matches!(name, "flowchart" | "flowchart-v2");
+        assert_eq!(
+            layout_backend::resolve(family.id, name, &explicit)
+                .is_ok_and(|backend| backend == GraphLayoutBackend::Pele),
+            supported,
+            "{name}"
+        );
+        if !supported && name != "flowchart-elk" {
+            let strict = layout_backend::resolve(family.id, name, &explicit);
+            if matches!(family.id, Id::FLOWCHART | Id::AGENTFLOW) {
+                assert!(
+                    matches!(strict, Err(Error::UnsupportedLayoutBackend {backend: "pele", diagram_type}) if diagram_type == name),
+                    "{name}"
+                );
+            }
         }
     }
 }

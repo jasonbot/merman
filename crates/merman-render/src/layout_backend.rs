@@ -156,6 +156,20 @@ pub(crate) fn resolve(
             });
         }
     }
+    if requested == "pele" {
+        if supports_pele(family, diagram_type) {
+            return Ok(Backend::Pele);
+        }
+        if matches!(
+            family,
+            DiagramFamilyId::FLOWCHART | DiagramFamilyId::AGENTFLOW
+        ) {
+            return Err(Error::UnsupportedLayoutBackend {
+                backend: "pele",
+                diagram_type: diagram_type.to_owned(),
+            });
+        }
+    }
 
     let elk = if !strict && requested == "elk.layered" {
         None
@@ -229,6 +243,8 @@ fn resolve_explicit_v13(
         "cose-bilkent" => return Err(unsupported("cose-bilkent")),
         "shoal" if supports_shoal(family, diagram_type) => Backend::Shoal,
         "shoal" => return Err(unsupported("shoal")),
+        "pele" if supports_pele(family, diagram_type) => Backend::Pele,
+        "pele" => return Err(unsupported("pele")),
         "tidy-tree" | "tree" if family == DiagramFamilyId::MINDMAP => Backend::TidyTree,
         "tidy-tree" | "tree" => return Err(unsupported("tidy-tree")),
         "grid" => return Err(unsupported("grid")),
@@ -246,6 +262,12 @@ fn resolve_explicit_v13(
         }
         _ => return Ok(None),
     }))
+}
+
+pub(crate) fn supports_pele(family: DiagramFamilyId, diagram_type: &str) -> bool {
+    family == DiagramFamilyId::AGENTFLOW
+        || (family == DiagramFamilyId::FLOWCHART
+            && matches!(diagram_type, "flowchart" | "flowchart-v2"))
 }
 
 pub(crate) fn supports_shoal(family: DiagramFamilyId, diagram_type: &str) -> bool {

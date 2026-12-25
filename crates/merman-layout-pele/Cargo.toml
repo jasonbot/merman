@@ -1,0 +1,20 @@
+[package]
+name = "merman-layout-pele"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+description = "Rust port of Pele's Sugiyama-style layered layout engine for measured directed graphs."
+documentation = "https://docs.rs/merman-layout-pele"
+readme = "README.md"
+keywords = ["mermaid", "graph", "layout", "diagrams"]
+categories = ["algorithms", "visualization"]
+
+[dependencies]
+
+[dev-dependencies]
+serde.workspace = true
+# float_roundtrip: fixture coordinates must parse bit-exactly.
+serde_json = { workspace = true, features = ["float_roundtrip"] }
