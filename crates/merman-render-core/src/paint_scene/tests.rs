@@ -1966,12 +1966,16 @@ fn compact_scene_hoists_typography_but_keeps_baselines_on_text() {
     let svg = compact_test_svg(&scene(&[], &[compact_group(&items)]));
     let xml = roxmltree::Document::parse(&svg).unwrap();
     let group = xml.root_element().last_element_child().unwrap();
-    let [central, middle, alphabetic] = group
+    // Multi-run text splits into one anchored <text> per run (SVGView drops <tspan> x/y).
+    let children = group
         .children()
         .filter(roxmltree::Node::is_element)
-        .collect::<Vec<_>>()
-        .try_into()
-        .unwrap();
+        .collect::<Vec<_>>();
+    assert_eq!(children.len(), 5);
+    let [central_one, central_two, middle_one, middle_two, alphabetic] =
+        children.try_into().unwrap();
+    let central = [central_one, central_two];
+    let middle = [middle_one, middle_two];
     for (attribute, shared, override_value) in [
         ("font-family", r#""A & B""#, "monospace"),
         ("font-size", "16px", "12.5px"),
@@ -1981,20 +1985,38 @@ fn compact_scene_hoists_typography_but_keeps_baselines_on_text() {
         ("fill", "#0E2037", "#FAFAFF"),
     ] {
         assert_eq!(group.attribute(attribute), Some(shared));
-        assert_eq!(central.attribute(attribute), None);
-        assert_eq!(middle.attribute(attribute), None);
+        assert!(
+            central
+                .iter()
+                .all(|node| node.attribute(attribute).is_none())
+        );
+        assert!(
+            middle
+                .iter()
+                .all(|node| node.attribute(attribute).is_none())
+        );
         assert_eq!(alphabetic.attribute(attribute), Some(override_value));
     }
     for attribute in ["dominant-baseline", "alignment-baseline"] {
         assert_eq!(group.attribute(attribute), None);
-        assert_eq!(central.attribute(attribute), Some("central"));
-        assert_eq!(middle.attribute(attribute), Some("middle"));
-        // Alphabetic is the SVG default: the writer omits the attribute.
-        assert_eq!(alphabetic.attribute(attribute), None);
         assert!(
             central
-                .children()
-                .all(|span| span.has_tag_name("tspan") && span.attribute(attribute).is_none())
+                .iter()
+                .all(|node| node.attribute(attribute) == Some("central"))
+        );
+        assert!(
+            middle
+                .iter()
+                .all(|node| node.attribute(attribute) == Some("middle"))
+        );
+        // Alphabetic is the SVG default: the writer omits the attribute.
+        assert_eq!(alphabetic.attribute(attribute), None);
+        // Split runs leave no tspans behind.
+        assert!(
+            central
+                .iter()
+                .chain(&middle)
+                .all(|node| !node.has_tag_name("tspan") && node.first_element_child().is_none())
         );
     }
     assert_eq!(alphabetic.attribute("fill-opacity"), Some("0.5"));

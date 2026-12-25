@@ -1457,22 +1457,43 @@ impl<'a, 'id> SceneSvgWriter<'a, 'id> {
         // each tspan's own x/y, but renderers that drop positionless <text> (SVGView) keep
         // the runs visible.
         let anchor = text.runs[0].position;
-        self.open_text(
-            TextPosition(Some(point([anchor[0], anchor[1] + text.runs[0].dy])?)),
-            text.anchor,
-            text.baseline,
-            text.style,
-            text.text_length,
-            attributes,
-        )?;
-        for run in text.runs {
-            self.elements(1)?;
-            let [left, top] = point([run.position[0], run.position[1] + run.dy])?;
-            self.emit(format_args!(r#"<tspan x="{left}" y="{top}">"#))?;
-            self.text_content(run.text)?;
-            self.write_str("</tspan>")?;
+        if text.runs.len() == 1 {
+            self.open_text(
+                TextPosition(Some(point([anchor[0], anchor[1] + text.runs[0].dy])?)),
+                text.anchor,
+                text.baseline,
+                text.style,
+                text.text_length,
+                attributes,
+            )?;
+            for run in text.runs {
+                self.elements(1)?;
+                let [left, top] = point([run.position[0], run.position[1] + run.dy])?;
+                self.emit(format_args!(r#"<tspan x="{left}" y="{top}">"#))?;
+                self.text_content(run.text)?;
+                self.write_str("</tspan>")?;
+            }
+            return self.write_str("</text>");
         }
-        self.write_str("</text>")
+        // Renderers that ignore <tspan> position attributes (SVGView) would stack every run
+        // at the parent's position, so multi-run text splits into one anchored <text> per
+        // run. Every run carries an absolute position and the group shares one style, so
+        // conformant renderers produce identical output; textLength stays on the first
+        // chunk, as it is on the parent today.
+        for (index, run) in text.runs.iter().enumerate() {
+            self.elements(1)?;
+            self.open_text(
+                TextPosition(Some(point([run.position[0], run.position[1] + run.dy])?)),
+                text.anchor,
+                text.baseline,
+                text.style,
+                text.text_length.filter(|_| index == 0),
+                attributes,
+            )?;
+            self.text_content(run.text)?;
+            self.write_str("</text>")?;
+        }
+        Ok(())
     }
 
     fn open_text(
@@ -2019,6 +2040,73 @@ mod tests {
                 // (0,0)->(50,80), (10,5)->(60,60), (0,10)->(70,80).
                 assert!(svg.contains("M50 80L60 60L70 80Z"), "{svg}");
             },
+        );
+    }
+
+    #[test]
+    fn multi_run_text_splits_into_anchored_text_elements() {
+        let runs = [
+            SceneTextRun {
+                text: "First",
+                position: [10.0, 20.0],
+                dy: 4.0,
+            },
+            SceneTextRun {
+                text: "Second",
+                position: [10.0, 35.0],
+                dy: 0.0,
+            },
+        ];
+        let items = [SceneItem::TextRuns(SceneTextRuns {
+            runs: &runs,
+            anchor: SceneTextAnchor::Start,
+            baseline: SceneTextBaseline::Alphabetic,
+            style: SceneTextStyle {
+                families: &[SceneFontFamily::Generic(GenericFontFamily::SansSerif)],
+                size: 14.0,
+                weight: None,
+                style: FontStyle::Normal,
+                fill: BLACK,
+            },
+            text_length: None,
+            reserved_bounds: None,
+        })];
+        let groups = [SceneGroup {
+            id: None,
+            role: SceneRole::Node,
+            effects: None,
+            interaction: None,
+            items: &items,
+        }];
+        let scene = PaintScene {
+            viewport: SceneViewport {
+                view_box: SceneBox {
+                    x: 0.0,
+                    y: 0.0,
+                    width: 100.0,
+                    height: 100.0,
+                },
+                width: 100.0,
+                height: 100.0,
+                canvas: None,
+            },
+            metadata: SceneMetadata {
+                title: None,
+                description: None,
+            },
+            markers: &[],
+            groups: &groups,
+        };
+        let policy = RenderResourcePolicy::unbounded_for_trusted_input();
+        let meter = OperationWorkMeter::new(policy);
+        let svg = write_svg(&scene, scope(), &meter).unwrap();
+        assert!(!svg.contains("<tspan"), "{svg}");
+        assert_eq!(svg.matches("<text ").count(), 2, "{svg}");
+        assert!(svg.contains(r#"<text x="10" y="24" "#), "{svg}");
+        assert!(svg.contains(r#"<text x="10" y="35" "#), "{svg}");
+        assert!(
+            svg.contains(">First</text>") && svg.contains(">Second</text>"),
+            "{svg}"
         );
     }
 
