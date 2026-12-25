@@ -723,4 +723,36 @@ mod compact {
         let themed_root = themed.render_svg(&root).expect("themed root step");
         assert_eq!(themed_root.svg(), themed_scoped.svg());
     }
+
+    #[cfg(feature = "layout-pele")]
+    #[test]
+    fn pele_compact_paints_opaque_edge_label_backplates() {
+        let themed = Renderer::builder()
+            .fast_defaults()
+            .with_theme_preset(merman::theme::BuiltinPreset::Monograph, None)
+            .with_default_layout(LayoutBackend::Pele)
+            .build()
+            .unwrap();
+        let source = "---\nconfig:\n  flowchart:\n    curve: linear\n---\nflowchart TD\n  A[Write mermaid] -->|label| B[Ship it]\n  B --> A";
+        let svg = themed.render_svg(source).expect("themed pele render");
+        assert_eq!(svg.output_profile(), NativeCompact);
+        // Non-canonical routes can't cut shaft windows, so the translucent Auto
+        // backplate paints opaque to hide the stroke beneath the caption.
+        assert!(svg.svg().contains("edge-label\"><rect"), "{}", svg.svg());
+        assert!(
+            !svg.svg().contains("edge-label\"><rect fill-opacity")
+                && !svg.svg().contains("fill-opacity=\"0.8"),
+            "{}",
+            svg.svg()
+        );
+
+        // Themes that resolve the default curve to a step variant stay in compact:
+        // Pele's stepped routes round corners with quadratics at render time.
+        let stepped = themed
+            .render_svg(
+                "---\nconfig:\n  layout: pele\n---\nflowchart TD\n  A[W] -->|l| B[S]\n  B --> A",
+            )
+            .expect("themed pele step render");
+        assert_eq!(stepped.output_profile(), NativeCompact);
+    }
 }

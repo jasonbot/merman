@@ -367,12 +367,18 @@ impl<'a> Captions<'a> {
             .map_or(gap, |plate| gap.union(plate.bounds));
         let default_ink = &ctx.compatibility.node_text_color;
         let edge_style = ctx.edge_style_plan.edge_for(edge.key)?;
+        // Canonical-axis routes cut shaft windows under translucent backplates;
+        // other routes can't cut curves, so the translucent plate (its fill is the
+        // sampled surface) paints opaque to hide the stroke the same way.
+        let opaque_plate = !ctx.layout.route_contract.is_canonical_axis();
         let (ink, plate) = if let Some(native) = native {
             let ink = adaptive_edge_label_ink(edge_style, Some(native.backdrop), default_ink)
                 .unwrap_or(default_ink);
             let plate = native.backplate.map(|plate| {
                 let mut fill = solid_color(plate.fill);
-                fill.alpha *= plate.fill_opacity;
+                if !opaque_plate {
+                    fill.alpha *= plate.fill_opacity;
+                }
                 SceneRect {
                     bounds: scene_box(plate.bounds),
                     radius: plate.radius,

@@ -876,11 +876,13 @@ fn render_scene<T>(
                 {
                     if let Some(stepped) = pele_smooth {
                         let (route_request, _) = charged_edge_route_request(ctx, edge, hierarchy)?;
-                        let route =
-                            pele_smooth_painted_route(route_request, &mut scratch, pele_axis)
-                                .ok_or_else(|| {
-                                    unsupported(meter, "flowchart-pele-smooth-painted-route")
-                                })?;
+                        let route = pele_smooth_painted_route(
+                            route_request,
+                            &mut scratch,
+                            pele_axis,
+                            stepped,
+                        )
+                        .ok_or_else(|| unsupported(meter, "flowchart-pele-smooth-painted-route"))?;
                         append_smoothed_route(route, &mut commands, meter, translation)?
                     } else {
                         let route =
