@@ -362,6 +362,7 @@ impl<'a> Captions<'a> {
         let cutout = native
             .as_ref()
             .and_then(|paint| paint.backplate)
+            // Translucent plates widen the edge cutout beyond the text bounds.
             .filter(|plate| plate.fill_opacity < 1.0)
             .map_or(gap, |plate| gap.union(plate.bounds));
         let default_ink = &ctx.compatibility.node_text_color;
