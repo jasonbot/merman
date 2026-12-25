@@ -1195,7 +1195,10 @@ impl<'a, 'id> SceneSvgWriter<'a, 'id> {
     }
 
     fn text(&mut self, text: SceneText<'_>, attributes: &GroupAttributes<'_>) -> Result<()> {
-        let position = TextPosition(Some((point(text.position)?, finite(text.dy)?)));
+        // Bake the line offset into the absolute y: renderers without dy-on-text and
+        // dominant-baseline support (androidsvg, SVGView) would anchor the text one offset high.
+        let [x, y] = text.position;
+        let position = TextPosition(Some(point([x, y + text.dy])?));
         self.open_text(
             position,
             text.anchor,
@@ -1226,9 +1229,8 @@ impl<'a, 'id> SceneSvgWriter<'a, 'id> {
         )?;
         for run in text.runs {
             self.elements(1)?;
-            let [left, top] = point(run.position)?;
-            let dy = finite(run.dy)?;
-            self.emit(format_args!(r#"<tspan x="{left}" y="{top}" dy="{dy}">"#))?;
+            let [left, top] = point([run.position[0], run.position[1] + run.dy])?;
+            self.emit(format_args!(r#"<tspan x="{left}" y="{top}">"#))?;
             self.text_content(run.text)?;
             self.write_str("</tspan>")?;
         }
@@ -1246,10 +1248,10 @@ impl<'a, 'id> SceneSvgWriter<'a, 'id> {
     ) -> Result<()> {
         let size = positive(text_style.size)?;
         let text_length = text_length.map(positive).transpose()?;
+        // Alphabetic is the SVG default baseline: omitting both attributes renders identically
+        // in conformant renderers and gives non-conformant ones nothing to misinterpret.
         let baseline_attributes = match baseline {
-            SceneTextBaseline::Alphabetic => {
-                r#" dominant-baseline="alphabetic" alignment-baseline="alphabetic""#
-            }
+            SceneTextBaseline::Alphabetic => "",
             SceneTextBaseline::Central => {
                 r#" dominant-baseline="central" alignment-baseline="central""#
             }
@@ -1257,11 +1259,8 @@ impl<'a, 'id> SceneSvgWriter<'a, 'id> {
                 r#" dominant-baseline="middle" alignment-baseline="middle""#
             }
         };
-        if let Some(([left, top], dy)) = position.0 {
-            self.number_attributes(
-                "<text",
-                &[(r#" x=""#, left), (r#"" y=""#, top), (r#"" dy=""#, dy)],
-            )?;
+        if let Some([left, top]) = position.0 {
+            self.number_attributes("<text", &[(r#" x=""#, left), (r#"" y=""#, top)])?;
         } else {
             self.write_str("<text")?;
         }
@@ -1346,7 +1345,7 @@ fn cached_font_families_attr<'c>(
         .as_str())
 }
 
-struct TextPosition(Option<([CanonicalNumber; 2], CanonicalNumber)>);
+struct TextPosition(Option<[CanonicalNumber; 2]>);
 
 struct ViewBox([CanonicalNumber; 4]);
 

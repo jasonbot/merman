@@ -14,7 +14,7 @@ const SVG: &str = concat!(
     r#"<path d="M0 -2 L5 0 L0 2 Z" fill="black"/></marker></defs>"#,
     r##"<g clip-path="url(#window)"><rect x="-6" y="4" width="50" height="7" fill="black"/></g>"##,
     r##"<path d="M12 25 Q45 15 78 25" fill="none" stroke="black" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>"##,
-    r#"<text x="39" y="44" dy="2" font-family="Cousine" font-size="13px" font-style="normal" text-anchor="middle" dominant-baseline="alphabetic" alignment-baseline="alphabetic" textLength="62" lengthAdjust="spacingAndGlyphs">Alpha &amp; Beta</text></svg>"#,
+    r#"<text x="39" y="46" font-family="Cousine" font-size="13px" font-style="normal" text-anchor="middle" textLength="62" lengthAdjust="spacingAndGlyphs">Alpha &amp; Beta</text></svg>"#,
 );
 
 fn solid(color: Color) -> SolidFill {
